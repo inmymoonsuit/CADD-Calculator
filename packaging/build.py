@@ -760,13 +760,25 @@ def locate_output(edition_dir: Path, name: str, mode: str) -> tuple[Path, Path]:
 # --- checking and packing ---------------------------------------------------------------
 
 
+PREFERENCES_FILE = "preferences/preferences.json"
+"""Where ``--smoke-test=DIR`` keeps the app's preferences, relative to DIR (ADR-0025 §6)."""
+NATIVE_SCHEME_PLATFORMS = ("win32", "darwin")
+"""Where the smoke report must name the colour scheme it showed (ADR-0025 §10)."""
+
+
 def smoke_test(exe: Path, output: Path, branding: Branding, runs: int) -> dict[str, object]:
-    """Start the built app ``runs`` times with --smoke-test and check what it reports."""
+    """Start the built app ``runs`` times with --smoke-test and check what it reports.
+
+    Starting from an empty report folder, the first run saves a preference and the later
+    ones must load it back, so at least two runs are made (ADR-0025 §10).
+    """
     report_dir = output.with_name(f"{output.name}.smoke-test")
-    shutil.rmtree(report_dir, ignore_errors=True)
-    env = {k: v for k, v in os.environ.items() if k != "CADDCALC_BRANDING"}
+    shutil.rmtree(report_dir, ignore_errors=True)  # and its preferences/ with it
+    hidden = ("CADDCALC_BRANDING", "CADDCALC_CONFIG_DIR")
+    env = {k: v for k, v in os.environ.items() if k not in hidden}
     times = []
-    for _ in range(max(1, runs)):
+    problems = []
+    for run in range(max(2, runs)):
         started = time.perf_counter()
         result = subprocess.run(
             [str(exe), f"--smoke-test={report_dir}"], env=env, timeout=180, check=False
@@ -774,8 +786,11 @@ def smoke_test(exe: Path, output: Path, branding: Branding, runs: int) -> dict[s
         times.append(round(time.perf_counter() - started, 2))
         if result.returncode:
             raise BuildError(f"{exe} --smoke-test exited with {result.returncode}")
-    report = json.loads((report_dir / "smoke-test.json").read_text(encoding="utf-8"))
-    problems = []
+        report = json.loads((report_dir / "smoke-test.json").read_text(encoding="utf-8"))
+        problems += [
+            f"run {run + 1}: {problem}"
+            for problem in preference_problems(report, run, report_dir, sys.platform)
+        ]
     if report["name"] != PRODUCT_NAME or report["edition"] != branding.edition:
         problems.append(
             f"shows {report['name']!r} ({report['edition']}), "
@@ -818,6 +833,47 @@ def smoke_test(exe: Path, output: Path, branding: Branding, runs: int) -> dict[s
     if problems:
         raise BuildError(f"smoke test failed: {'; '.join(problems)}")
     return {"start_to_exit_s": times, "report_dir": str(report_dir), **report}
+
+
+def preference_problems(
+    report: Mapping[str, object], run: int, report_dir: Path, platform: str
+) -> list[str]:
+    """Return what's wrong with one smoke run's ``preferences`` report (ADR-0025 §10).
+
+    Args:
+        report: The run's ``smoke-test.json``.
+        run: The run's index. Run 0 starts with no file, loads ``system`` and saves
+            ``dark``; every later run must load that ``dark`` back and save nothing.
+        report_dir: The run's DIR, which the file must stay inside.
+        platform: ``sys.platform``. The colour scheme shown is required only where Qt
+            sets it natively.
+    """
+    prefs = report.get("preferences")
+    if not isinstance(prefs, dict):
+        return ["the report has no preferences"]
+    problems = []
+    file = prefs.get("file")
+    if not isinstance(file, str):
+        problems.append(f"the preferences file is {file!r}, not a file in {report_dir}")
+    elif not (report_dir / file).resolve().is_relative_to(report_dir.resolve()):
+        problems.append(f"the preferences file {file!r} is outside {report_dir}")
+    elif file != PREFERENCES_FILE:
+        problems.append(f"the preferences file is {file!r}, expected {PREFERENCES_FILE!r}")
+    elif not (report_dir / file).is_file():
+        problems.append(f"the preferences file {file!r} wasn't written")
+    loaded = prefs.get("loaded")
+    scheme = loaded.get("appearance.color_scheme") if isinstance(loaded, dict) else None
+    expected, saves = ("system", True) if run == 0 else ("dark", False)
+    if scheme != expected:
+        problems.append(f"loaded the colour scheme {scheme!r}, expected {expected!r}")
+    if prefs.get("saved") is not saves:
+        problems.append(f"saved is {prefs.get('saved')!r}, expected {saves}")
+    if platform in NATIVE_SCHEME_PLATFORMS:
+        shown = prefs.get("color_scheme")
+        wanted = ("light", "dark") if run == 0 else ("dark",)
+        if shown not in wanted:
+            problems.append(f"showed the colour scheme {shown!r}, expected one of {wanted}")
+    return problems
 
 
 INNO_SCRIPT = Path(__file__).resolve().parent / "windows" / "CADDCalculator.iss"

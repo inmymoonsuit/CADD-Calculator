@@ -77,6 +77,19 @@ publishing there is switched on: then `pipx install cadd-calculator`, or
 
 ## Removing the app
 
-* **Windows:** Settings > Apps > Installed apps, then CADD Calculator > Uninstall.
+* **Windows:** Settings > Apps > Installed apps, then CADD Calculator > Uninstall. If you
+  used the zip, delete its folder.
 * **macOS:** move the app to the Trash.
-* **Linux:** delete the AppImage.
+* **Linux:** delete the AppImage, or the folder you unpacked the `.tar.gz` into.
+
+This leaves your [preferences](getting-started.md#preferences), so a reinstall keeps
+them. To remove them too, delete their folder:
+
+* **Windows:** `%APPDATA%\CADD Calculator`
+* **macOS:** `~/Library/Application Support/CADD Calculator`
+* **Linux:** `~/.config/cadd-calculator`, or `cadd-calculator` in `$XDG_CONFIG_HOME` if
+  you've set it
+* **Flatpak, once it's on Flathub:** `flatpak uninstall --delete-data
+  io.github.inmymoonsuit.CADDCalculator` removes the app and its preferences together.
+
+If you set `CADDCALC_CONFIG_DIR`, the app keeps them in that folder instead.

@@ -92,7 +92,24 @@ def test_the_policy_page_claims_only_what_is_true_today() -> None:
     assert "Anyone given write access later\nmust turn it on first" in text
     assert "Every change reaches `main` through review" not in text
     assert "the Trash" in text and "the Bin" not in text
-    assert "AppImage" not in text and "Flatpak" not in text, "they don't exist yet (d4)"
+    assert "Flatpak, once it's on Flathub" in text, "it isn't offered yet (d4)"
+
+
+def test_removing_the_app_gives_the_same_preferences_folders_on_both_pages() -> None:
+    """ADR-0025 §10: uninstalling leaves the file, so both pages say where it is."""
+    folders = (
+        r"`%APPDATA%\CADD Calculator`",
+        "`~/Library/Application Support/CADD Calculator`",
+        "`~/.config/cadd-calculator`",
+        "flatpak uninstall --delete-data",
+        "delete the AppImage, or the folder you unpacked the `.tar.gz` into",
+    )
+    for page in (POLICY, ROOT / "docs" / "user" / "installing.md"):
+        removing = page.read_text(encoding="utf-8").split("## Removing the app")[1]
+        missing = [folder for folder in folders if folder not in removing]
+        assert not missing, f"{page.name} doesn't give {missing}"
+    privacy = POLICY.read_text(encoding="utf-8").split("## Privacy")[1].split("\n## ")[0]
+    assert "saves your preferences in one small file on your computer" in privacy
 
 
 def test_the_lgpl_rebuild_route_builds_without_syncing() -> None:

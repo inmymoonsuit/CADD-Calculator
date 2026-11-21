@@ -359,6 +359,62 @@ def test_windows_version_resources_get_four_numbers(build_script: ModuleType) ->
     assert build_script.numeric_version("2.3.4.5.6") == "2.3.4.5"
 
 
+def smoke_prefs(scheme: str, saved: bool, shown: str | None, **extra: object) -> dict[str, Any]:
+    """Return a smoke report's ``preferences``, as the app writes them (ADR-0025 §10)."""
+    prefs = {
+        "file": "preferences/preferences.json",
+        "loaded": {"appearance.color_scheme": scheme},
+        "saved": saved,
+        "color_scheme": shown,
+    }
+    return {"preferences": prefs | extra}
+
+
+@pytest.mark.gui
+def test_build_checks_the_smoke_runs_save_and_reload_a_preference(
+    build_script: ModuleType, tmp_path: Path
+) -> None:
+    check = build_script.preference_problems
+    (tmp_path / "preferences").mkdir()
+    (tmp_path / "preferences" / "preferences.json").write_text("{}", encoding="utf-8")
+    assert check(smoke_prefs("system", True, "light"), 0, tmp_path, "win32") == []
+    assert check(smoke_prefs("dark", False, "dark"), 1, tmp_path, "darwin") == []
+    assert check(smoke_prefs("dark", False, None), 2, tmp_path, "linux") == [], (
+        "Linux needn't say what it showed"
+    )
+    assert check(smoke_prefs("system", True, "light"), 1, tmp_path, "linux") == [
+        "loaded the colour scheme 'system', expected 'dark'",
+        "saved is True, expected False",
+    ], "a later run must load what run 1 saved"
+    assert check(smoke_prefs("dark", False, "light"), 1, tmp_path, "win32") == [
+        "showed the colour scheme 'light', expected one of ('dark',)"
+    ]
+    assert check(smoke_prefs("system", True, None), 0, tmp_path, "darwin") == [
+        "showed the colour scheme None, expected one of ('light', 'dark')"
+    ]
+    assert check({}, 0, tmp_path, "linux") == ["the report has no preferences"]
+
+
+@pytest.mark.gui
+@pytest.mark.parametrize(
+    ("file", "problem"),
+    [
+        (None, "not a file in"),
+        ("../preferences.json", "is outside"),
+        (str(Path.home() / "preferences.json"), "is outside"),
+        ("preferences.json", "expected 'preferences/preferences.json'"),
+        ("preferences/preferences.json", "wasn't written"),
+    ],
+)
+def test_build_refuses_a_preferences_file_outside_the_smoke_folder(
+    build_script: ModuleType, tmp_path: Path, file: str | None, problem: str
+) -> None:
+    report = smoke_prefs("system", True, "light", file=file)
+    problems = build_script.preference_problems(report, 0, tmp_path / "smoke", "win32")
+    assert len(problems) == 1
+    assert problem in problems[0]
+
+
 @pytest.mark.gui
 @pytest.mark.usefixtures("build_script")
 def test_placeholder_pack_is_a_valid_pack(tmp_path: Path) -> None:
