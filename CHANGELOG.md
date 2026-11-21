@@ -20,6 +20,11 @@ All notable changes are recorded here. The format follows
 - The command line never reads saved preferences, so a script's output never depends on
   them.
 - The packaged app's smoke test saves a preference and reads it back in the next run.
+- Every formula step is now checked against an exact reference: each method, on its
+  defaults and 40 seeded inputs, re-evaluated to 50 digits, must agree within 1e-12
+  (ADR-0004, amendments). The worst step loses about 63 units in the last place.
+- A Coalton calculation engine was evaluated and not adopted; the note is
+  `docs/dev/research/coalton-engine.md`.
 
 ### Fixed
 - Under a folder whose name has a comma, the app couldn't start: Qt found no platform

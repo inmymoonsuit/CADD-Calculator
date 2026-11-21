@@ -79,3 +79,27 @@ The front ends show the method, status, references, and a disclaimer next to eve
 * `Context.given`, `calc` and `record` refuse a second value for the same output with a
   `SpecError`: the second silently replaced the first, and the work then showed a step
   whose value wasn't the result. The cloud review of ADR-0018's m1 found it.
+
+### 2026-11-21: a third check, each step's rounding against an exact reference (maintainer)
+
+The two checks above find a wrong formula: a published example, or the legacy workbook's
+value. Neither says how much a formula's binary64 evaluation loses on the way. Adopted on
+the maintainer's word, after CouplerCADD's numerical work showed the method (exact
+references, planted faults):
+
+* **`tests/test_exact_reference.py`** re-evaluates every formula step of every method,
+  on its defaults and on 40 seeded inputs each, from the exact values of the floats the
+  step was computed from, to 50 significant digits (`tests/reference_math.py`: the same
+  formula text, `decimal` arithmetic, series for the elementary functions, no `math`).
+  Each step must be within 1e-12 of its exact value, relative, or 1e-12 in base units
+  near zero. Every function `core.expr` offers is swept on its own too, so one no
+  calculator uses yet is checked.
+* **Measured when adopted:** 2,480 steps in eleven calculators; the worst lost 1.4e-14
+  relative (about 63 units in the last place), in the course method's setback
+  `tand(A/2)*(R + T)`. The converters compute in code, with no formula step to check.
+* **Planted faults, eight of eight caught:** a tangent taken in radians, subtraction as
+  addition, `asind` as `acos`, π to six digits, a sine one part in 2^30 off, the
+  reference's own π and cosine wrong, and a check that skips every step.
+* **What it can't do:** it evaluates the formula as written, so a wrong formula or
+  coefficient passes it; that stays the published examples' and golden values' job. It
+  isn't a verification status: a method's status still rests on its cited sources.
