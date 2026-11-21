@@ -10,6 +10,14 @@ This is the short version. The *why* is in the [ADRs](decisions/README.md).
 │  gui.branding: optional branding packs, no Qt imports (ADR-0011)         │
 └──────────────────────────────────┬────────────────────────────────────────┘
                                    ▼
+┌────────── caddcalc.preferences  (stdlib only, no Qt; ADR-0025) ──────────┐
+│  model.py   Preference, Choice, the registry, the Preferences snapshot,  │
+│             and the file's codec (preferences.json, schema 1)            │
+│  paths.py   config_dir: the folder, from the platform, env and home      │
+│  store.py   PreferenceStore: one file, atomic writes, problems as values │
+│  read by the GUI only (gui.preference_keys declares its keys)            │
+└──────────────────────────────────┬────────────────────────────────────────┘
+                                   ▼
 ┌────────────── caddcalc.calculators.<domain>  (stdlib only) ──────────────┐
 │  sheet_metal: BendAllowance, FormedSegmentFlatLength, VDieOpening,       │
 │               TruncatedConeLayout                                        │
@@ -76,10 +84,12 @@ tests (a golden or worked example per method).
 The full rule set is in [engineering-guidelines.md](engineering-guidelines.md).
 
 
-* Layers import only downward: CLI, then GUI, then calculators, then core. Function-level
+* Layers import only downward: CLI, then GUI, then preferences, then calculators, then
+  core. Function-level
   imports count too (`uv run lint-imports`).
 * `caddcalc.core` and `caddcalc.calculators` import nothing outside the standard library,
-  and they and `gui.branding` never import Qt.
+  and they, `caddcalc.preferences`, `gui.preference_keys` and `gui.branding` never import
+  Qt. The CLI never imports `caddcalc.preferences` (ADR-0025 M1).
 * Every method of every built-in calculator runs on its defaults, and every step renders.
 * A method that is `verified` or flagged `legacy` has at least one reference.
 * Legacy methods reproduce the spreadsheet values to 1e-12 relative.

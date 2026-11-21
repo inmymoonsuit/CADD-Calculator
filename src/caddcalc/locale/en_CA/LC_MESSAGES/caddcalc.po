@@ -104,8 +104,16 @@ msgstr ""
 msgid "Close (Esc)"
 msgstr ""
 
+#: src/caddcalc/gui/preference_keys.py
+msgid "Color scheme"
+msgstr ""
+
 #: src/caddcalc/calculators/conversions/domain.py
 msgid "Conversions"
+msgstr ""
+
+#: src/caddcalc/gui/preference_keys.py
+msgid "Dark"
 msgstr ""
 
 #: src/caddcalc/calculators/conversions/converters.py
@@ -118,6 +126,10 @@ msgstr ""
 
 #: src/caddcalc/calculators/sheet_metal/bends.py
 msgid "Flat-pattern length of one segment, dimensioned to the outside, with a bend at one or both ends."
+msgstr ""
+
+#: src/caddcalc/gui/preference_keys.py
+msgid "Follows your computer's light or dark setting."
 msgstr ""
 
 #: src/caddcalc/calculators/conversions/converters.py
@@ -140,6 +152,14 @@ msgstr ""
 
 #: src/caddcalc/calculators/conversions/converters.py
 msgid "Length"
+msgstr ""
+
+#: src/caddcalc/gui/preference_keys.py
+msgid "Light"
+msgstr ""
+
+#: src/caddcalc/gui/preference_keys.py
+msgid "Match system"
 msgstr ""
 
 #: src/caddcalc/calculators/conversions/domain.py
@@ -200,6 +220,15 @@ msgstr ""
 msgid "Suggested female (V) die opening for air bending on a press brake."
 msgstr ""
 
+#: src/caddcalc/preferences/model.py
+#, python-brace-format
+msgid "The saved value of {key} isn't one this version knows, so it's back to its default."
+msgstr ""
+
+#: src/caddcalc/preferences/paths.py
+msgid "There's no folder to save your preferences in, so changes this session won't be saved."
+msgstr ""
+
 #: src/caddcalc/calculators/geometry/triangles.py
 msgid "Triangle (three sides)"
 msgstr ""
@@ -230,6 +259,24 @@ msgstr ""
 #: src/caddcalc/gui/welcome.py
 #, python-brace-format
 msgid "Welcome to {product}"
+msgstr ""
+
+#: src/caddcalc/preferences/store.py
+msgid "Your preferences couldn't be read, so changes this session won't be saved."
+msgstr ""
+
+#: src/caddcalc/preferences/store.py
+msgid "Your preferences couldn't be saved, so this change lasts for this session only."
+msgstr ""
+
+#: src/caddcalc/preferences/model.py
+msgid ""
+"Your preferences file couldn't be read as preferences, so this session uses the defaults. It will"
+" be set aside when you next change a preference."
+msgstr ""
+
+#: src/caddcalc/preferences/model.py
+msgid "Your preferences were saved by a newer version, so changes this session won't be saved."
 msgstr ""
 
 #. 1/2 inch alone, spoken.

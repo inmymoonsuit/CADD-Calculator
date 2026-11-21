@@ -114,21 +114,24 @@ root_package = "caddcalc"
 include_external_packages = true
 
 [[tool.importlinter.contracts]]
-name = "Layers: CLI, then GUI, then calculators, then core"
+name = "Layers: CLI, then GUI, then preferences, then calculators, then core"
 type = "layers"
 layers = [
     "caddcalc.cli",
     "caddcalc.gui",
+    "caddcalc.preferences",
     "caddcalc.calculators",
     "caddcalc.core",
 ]
 
 [[tool.importlinter.contracts]]
-name = "Core, calculators, the branding loader, and the style modules never import Qt"
+name = "Core, calculators, preferences, the branding loader, and the style modules never import Qt"
 type = "forbidden"
 source_modules = [
     "caddcalc.core",
     "caddcalc.calculators",
+    "caddcalc.preferences",
+    "caddcalc.gui.preference_keys",
     "caddcalc.gui.branding",
     "caddcalc.gui.style_tokens",
     "caddcalc.gui.ui_style",
@@ -136,3 +139,12 @@ source_modules = [
     "caddcalc.gui.window_layout",
 ]
 forbidden_modules = ["PySide6", "shiboken6"]
+
+# Indirect imports are allowed: `caddcalc gui` hands over to the GUI, which reads them.
+# The behaviour test in tests/test_preferences.py backs it (ADR-0025 §7).
+[[tool.importlinter.contracts]]
+name = "The CLI never reads saved preferences"
+type = "forbidden"
+source_modules = ["caddcalc.cli"]
+forbidden_modules = ["caddcalc.preferences"]
+allow_indirect_imports = true

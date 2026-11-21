@@ -9,13 +9,15 @@ itself is wrong, change it here in its own pull request, with an ADR if it matte
 
 ## 1. Architecture and boundaries
 
-1. **Layers.** `caddcalc.core` is at the bottom, then `caddcalc.calculators`, then the
-   front ends (`caddcalc.gui`, then `caddcalc.cli`). A module imports only from its own
+1. **Layers.** `caddcalc.core` is at the bottom, then `caddcalc.calculators`, then
+   `caddcalc.preferences` (ADR-0025), then the front ends (`caddcalc.gui`, then
+   `caddcalc.cli`). A module imports only from its own
    layer or the layers below it, and that includes imports inside functions.
    **[CI: import-linter]** (ADR-0003)
 2. **Dependencies.** `core` and `calculators` use only the Python standard library.
    **[CI: test]** Adding a third-party dependency anywhere needs an ADR.
-3. **Qt stays in the GUI.** `core`, `calculators`, and `gui.branding` never import Qt.
+3. **Qt stays in the GUI.** `core`, `calculators`, `preferences`, `gui.preference_keys`,
+   and `gui.branding` never import Qt.
    **[CI: import-linter]**
 4. **Single responsibility per layer.** Engineering logic (formulas, units, validation,
    the precedence of shared settings) lives in `core` and `calculators`. Front ends only
@@ -52,7 +54,8 @@ itself is wrong, change it here in its own pull request, with an ADR if it matte
    effects, and no module-level mutable state except caches with an explicit way to clear
    them, and the display language, which a front end chooses once at startup with
    `core.i18n.use()` (ADR-0020). Pass dependencies in (a registry, branding, display
-   preferences, a plugin entry-point source) rather than reaching for globals.
+   preferences, the saved `Preferences` snapshot, a plugin entry-point source) rather
+   than reaching for globals.
 5. **Errors.**
    * Raise specific exceptions from the `CaddCalcError` hierarchy, and catch only what
      you can handle. Each kind of error has one meaning: `InputError` for user input

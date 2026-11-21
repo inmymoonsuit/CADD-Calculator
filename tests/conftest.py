@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 from collections.abc import Iterator
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -22,6 +23,24 @@ def _source_language() -> Iterator[None]:
     i18n.use(())
     yield
     i18n.use(())
+
+
+@pytest.fixture(autouse=True)
+def _preferences_in_tmp(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """Every test keeps saved preferences in its own folder, never the user's profile.
+
+    The override points the store at ``tmp_path``, and every variable a platform's folder
+    comes from points inside it too, so even a path resolved without the override lands
+    there (ADR-0025 §6; the guard is in ``test_preferences.py``). On Windows the home
+    folder is ``USERPROFILE``, not ``HOME``.
+    """
+    profile = tmp_path / "profile"
+    monkeypatch.setenv("CADDCALC_CONFIG_DIR", str(tmp_path / "preferences"))
+    monkeypatch.setenv("APPDATA", str(profile / "AppData" / "Roaming"))
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(profile / ".config"))
+    monkeypatch.setenv("HOME", str(profile))
+    monkeypatch.setenv("USERPROFILE", str(profile))
+    return tmp_path
 
 
 @pytest.fixture(autouse=True)
