@@ -18,7 +18,7 @@ The output goes to `builds/generic/` (git-ignored):
 |---|---|
 | `CADDCalculator-<version>-generic-windows-x64/` | the app folder. Run `CADDCalculator.exe`. |
 | `…-windows-x64.zip` | the same folder zipped, for handing out (`--archive`) |
-| `…-windows-x64.smoke-test/` | `smoke-test.json` and a `window.png` screenshot (`--smoke-test`) |
+| `…-windows-x64.smoke-test/` | `smoke-test.json`, a `window.png` screenshot, and the runs' `preferences/` (`--smoke-test`) |
 | `…-windows-x64.build.json` | size, build time, tool versions, startup times |
 | `work/` | pyside6-deploy's spec, the log, and Nuitka's compilation report |
 
@@ -233,6 +233,21 @@ and art.
    couldn't), the number of reference tables loaded, the catalogs the app finds
    (`catalogs`), that Qt loads its own catalog from the build (`qt_catalog`), and that
    the app knew it was packaged.
+
+   It also checks the app saves and reloads a preference, inside DIR and never in the
+   real profile (ADR-0025 §10). The report folder starts empty and there are at least two
+   runs. Each report's `preferences` has:
+   * `file`: the file, relative to DIR. It must be `preferences/preferences.json`, inside
+     DIR, and written.
+   * `loaded`: what the run read. Run 1 must load `appearance.color_scheme` `system`;
+     every later run must load the `dark` that run 1 saved.
+   * `saved`: true for run 1, which writes `dark` without showing it, and false after.
+   * `color_scheme`: the scheme the run showed. On Windows and macOS, run 1 must report
+     `light` or `dark` and later runs `dark`. It isn't checked on Linux, where offscreen
+     runs ignore the request (ADR-0025 §6).
+
+   The report also has `theme_style`, the Qt style, and `theme_scheme`; they're recorded,
+   not checked. `CADDCALC_BRANDING` and `CADDCALC_CONFIG_DIR` are cleared for the runs.
 
 `--mode onefile` builds a single self-extracting executable instead. It works, branded too,
 but starts about 0.9 s slower and unpacks to a temp folder on every start, which

@@ -87,6 +87,9 @@ computers, now or in the background, and it has no telemetry
 even include Qt's network module. None of the third-party components it bundles sends data
 anywhere ([third-party notices](../../THIRD_PARTY_NOTICES.md)).
 
+The app saves your preferences in one small file on your computer, and nothing is sent
+anywhere. Where it is, and how to remove it, is below.
+
 ## Removing the app
 
 * **Windows (installer):** Settings > Apps > Installed apps, then CADD Calculator >
@@ -94,4 +97,16 @@ anywhere ([third-party notices](../../THIRD_PARTY_NOTICES.md)).
   Uninstall, which opens the same list. The installer adds no separate uninstall shortcut.
 * **Windows (zip):** delete the folder.
 * **macOS:** move the app to the Trash.
-* **Linux:** delete the folder.
+* **Linux:** delete the AppImage, or the folder you unpacked the `.tar.gz` into.
+
+This leaves your preferences, so a reinstall keeps them. To remove them too, delete their
+folder:
+
+* **Windows:** `%APPDATA%\CADD Calculator`
+* **macOS:** `~/Library/Application Support/CADD Calculator`
+* **Linux:** `~/.config/cadd-calculator`, or `cadd-calculator` in `$XDG_CONFIG_HOME` if
+  you've set it
+* **Flatpak, once it's on Flathub:** `flatpak uninstall --delete-data
+  io.github.inmymoonsuit.CADDCalculator` removes the app and its preferences together.
+
+If you set `CADDCALC_CONFIG_DIR`, the app keeps them in that folder instead.

@@ -49,6 +49,13 @@ uv run caddcalc-gui
   you type over them, each with its own unit picker; see
   [Family settings](calculators/sheet-metal.md#family-settings).
 
+## Preferences
+
+**File > Preferences…** sets how the app looks: **Match system** (the default) follows
+your computer's light or dark setting, or choose **Light** or **Dark**. A choice applies
+at once and is saved, so the app opens the same way next time. It's kept in one small
+file on your computer; [Removing the app](installing.md#removing-the-app) says where.
+
 ## The command line
 
 ```bash
