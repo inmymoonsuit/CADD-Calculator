@@ -43,6 +43,7 @@ welcome_ink = "ink"        # welcome pane text over art: the same in both themes
 welcome_paper = "white"    #   since the art is; the screen picks the one that reads
 field_border = "slate"     # a result field's default 1 px border
 focus_ring = "focus_blue"  # keyboard focus, never an outline colour
+link = "crimson"           # links, where the fallback style draws them (ADR-0025 §8)
 
 [dark]
 background = "ink"
@@ -75,3 +76,4 @@ welcome_ink = "ink"
 welcome_paper = "white"
 field_border = "slate"
 focus_ring = "focus_blue"
+link = "amber"             # crimson is too faint on ink

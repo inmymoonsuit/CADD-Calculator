@@ -25,6 +25,7 @@ from PySide6.QtCore import (
 from PySide6.QtGui import (
     QAction,
     QColor,
+    QFont,
     QFontDatabase,
     QFontMetricsF,
     QGuiApplication,
@@ -287,6 +288,10 @@ def _settings_boundary[**P](
     return guarded
 
 
+PAGE_TITLE_POINTS = 16
+"""The calculator page's title size, in points."""
+
+
 class MainWindow(QMainWindow):
     """The main window: calculators and their families on the left; a page on the right.
 
@@ -436,7 +441,11 @@ class MainWindow(QMainWindow):
         self.copy_all_action.setShortcutContext(Qt.ShortcutContext.WindowShortcut)
         self.copy_all_action.triggered.connect(self._copy_all)
         self.addAction(self.copy_all_action)
-        QGuiApplication.styleHints().colorSchemeChanged.connect(self._on_color_scheme_changed)
+        self.app_actions.theme.changed.connect(self._on_color_scheme_changed)
+        # Saved preferences' problems, each told once a session (ADR-0025 §5).
+        self.app_actions.session.noticed.connect(self.statusBar().showMessage)
+        if notices := self.app_actions.session.notices:
+            self.statusBar().showMessage(" ".join(notices))
 
         # It opens on the first built-in calculator: a plugin's calculator in a built-in
         # family can sort above it, and its code runs only once it's chosen.
@@ -472,7 +481,12 @@ class MainWindow(QMainWindow):
         self.tree.currentItemChanged.connect(self._on_tree_changed)
 
         self.title = QLabel()
-        self.title.setStyleSheet("font-size: 16pt; font-weight: 600;")
+        # A font, not a style sheet: a style sheet keeps the palette it was polished with
+        # when the scheme changes (ADR-0025 §8).
+        title_font = QFont(self.title.font())
+        title_font.setPointSizeF(PAGE_TITLE_POINTS)
+        title_font.setWeight(QFont.Weight.DemiBold)
+        self.title.setFont(title_font)
         self.summary = QLabel()
         self.summary.setWordWrap(True)
 

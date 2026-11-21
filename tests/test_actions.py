@@ -32,15 +32,15 @@ def test_each_command_carries_its_macos_menu_role() -> None:
     assert actions.quit.menuRole() is QAction.MenuRole.QuitRole
     assert actions.quit.shortcuts() == QKeySequence.keyBindings(QKeySequence.StandardKey.Quit)
     assert actions.welcome.menuRole() is QAction.MenuRole.NoRole
-    assert actions.preferences is None, "there are no preferences yet"
+    assert actions.preferences.menuRole() is QAction.MenuRole.PreferencesRole
 
 
-def test_menus_list_only_the_commands_that_exist() -> None:
+def test_menus_list_file_then_help() -> None:
     from caddcalc.gui.actions import AppActions
 
     actions = AppActions()
     assert [(t, [a.text() for a in items]) for t, items in actions.menus()] == [
-        ("&File", ["E&xit"]),
+        ("&File", ["&Preferences…", "E&xit"]),
         ("&Help", ["&Welcome Screen", "&About CADD Calculator"]),
     ]
 
@@ -50,7 +50,7 @@ def test_the_main_window_shows_the_shared_commands() -> None:
 
     window = open_window()
     assert menu_layout(window) == [
-        ("&File", ["E&xit"]),
+        ("&File", ["&Preferences…", "E&xit"]),
         ("&Help", ["&Welcome Screen", "&About CADD Calculator"]),
     ]
     shared = AppActions(window.branding)

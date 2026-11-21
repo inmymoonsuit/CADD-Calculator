@@ -55,6 +55,10 @@ msgstr ""
 msgid "Angle"
 msgstr ""
 
+#: src/caddcalc/gui/preferences/dialog.py
+msgid "Appearance"
+msgstr ""
+
 #: src/caddcalc/calculators/geometry/shapes.py
 msgid "Arc and sector"
 msgstr ""
@@ -138,6 +142,10 @@ msgstr ""
 msgid "Geometry"
 msgstr ""
 
+#: src/caddcalc/gui/preferences/dialog.py
+msgid "High contrast is on in your system's settings, so the system chooses the colors."
+msgstr ""
+
 #: src/caddcalc/calculators/sheet_metal/cone.py
 msgid "Inside radius, outside radius, and sweep angle of the flat pattern for a cone frustum."
 msgstr ""
@@ -170,12 +178,20 @@ msgstr ""
 msgid "Organization logo"
 msgstr ""
 
+#: src/caddcalc/gui/preferences/dialog.py
+msgid "Pages"
+msgstr ""
+
 #: src/caddcalc/calculators/geometry/shapes.py
 msgid "Perimeter, area, and diagonal of a rectangle."
 msgstr ""
 
 #: src/caddcalc/calculators/geometry/triangles.py
 msgid "Perimeter, area, and the three angles of a triangle, from its three sides."
+msgstr ""
+
+#: src/caddcalc/gui/preferences/dialog.py
+msgid "Preferences"
 msgstr ""
 
 #: src/caddcalc/calculators/geometry/shapes.py

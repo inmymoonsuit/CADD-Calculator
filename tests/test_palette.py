@@ -41,6 +41,7 @@ PAIRS = [
     ("welcome_ink", "welcome_paper", 4.5),
     ("field_border", "background", 3.0),
     ("focus_ring", "background", 3.0),
+    ("link", "background", 4.5),
 ]
 
 

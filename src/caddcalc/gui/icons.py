@@ -21,6 +21,8 @@ ASSETS = Path(__file__).parent / "assets"
 TABLER_DIR = ASSETS / "icons" / "tabler" / "outline"
 SIZES = (16, 20, 24, 32, 48)
 Scheme = Literal["light", "dark"]
+DARK_BELOW = 128
+"""A window lightness, out of 255, below which the palette is dark."""
 
 
 @cache
@@ -38,16 +40,16 @@ def role_color(role: str, scheme: Scheme) -> str:
 
 
 def current_scheme() -> Scheme:
-    """Light or dark, following the system setting when Qt knows it."""
+    """Light or dark, as the app's palette draws it.
+
+    The palette, not Qt's hint: some styles report Dark while drawing light, and the
+    ``Theme``, the one writer of the scheme, may draw it with a palette of its own
+    (ADR-0025 §8).
+    """
     app = QGuiApplication.instance()
     if not isinstance(app, QGuiApplication):
         return "light"
-    scheme = app.styleHints().colorScheme()
-    if scheme == Qt.ColorScheme.Dark:
-        return "dark"
-    if scheme == Qt.ColorScheme.Light:
-        return "light"
-    return "dark" if app.palette().window().color().lightness() < 128 else "light"
+    return "dark" if app.palette().window().color().lightness() < DARK_BELOW else "light"
 
 
 def svg_source(name: str, color: str) -> bytes:

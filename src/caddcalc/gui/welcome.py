@@ -758,7 +758,9 @@ class WelcomeScreen(QWidget):
         self.border.raise_()
 
         self._apply_theme()
-        QGuiApplication.styleHints().colorSchemeChanged.connect(self._on_color_scheme_changed)
+        actions.theme.changed.connect(self._on_color_scheme_changed)
+        # Its shortcut works while the card is up; the card has no menus (ADR-0025 §9).
+        self.addAction(actions.preferences)
 
     @property
     def art_source(self) -> str:

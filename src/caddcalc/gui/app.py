@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 import traceback
@@ -16,15 +17,20 @@ if TYPE_CHECKING:
 
     from caddcalc.gui.actions import AppActions
     from caddcalc.gui.branding import Branding
+    from caddcalc.gui.preferences import PreferenceSession
     from caddcalc.gui.welcome import WelcomeScreen
     from caddcalc.gui.window import MainWindow
+    from caddcalc.preferences import PreferenceProblem
 
 SMOKE_TEST_FLAG = "--smoke-test"
 """``--smoke-test[=DIR]``: start, show the welcome screen and the window, then quit with 0.
 
 Packaged builds are checked with it (``packaging/build.py --smoke-test``). With a DIR it
-also writes ``smoke-test.json`` and a ``window.png`` screenshot there.
+also writes ``smoke-test.json`` and a ``window.png`` screenshot there, and keeps the
+preferences in ``DIR/preferences/``; without one, it keeps them in memory (ADR-0025 §6).
 """
+SMOKE_SAVES = "dark"
+"""What a smoke run that loaded Match system saves, without applying it (ADR-0025 §10)."""
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -56,10 +62,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     from caddcalc import __version__
     from caddcalc.gui.actions import AppActions
     from caddcalc.gui.branding import PRODUCT_NAME, active_branding
+    from caddcalc.gui.preference_keys import REGISTRY
+    from caddcalc.gui.preferences import PreferenceSession
     from caddcalc.gui.regional import install_translations
     from caddcalc.gui.text_units import scaled_font
+    from caddcalc.gui.theme import Theme
     from caddcalc.gui.welcome import WelcomeScreen
     from caddcalc.gui.window_layout import system_text_scale
+    from caddcalc.preferences import PreferenceStore
 
     args, smoke_test, report_dir = _split_smoke_test(list(sys.argv[1:] if argv is None else argv))
     branding = active_branding()
@@ -85,9 +95,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     # An error nothing caught is shown, not lost; a smoke test just writes it out.
     restore_hook = None if smoke_test else install_error_hook(app)
     try:
+        # The saved scheme is applied before the first window, so nothing flashes.
+        path, problem = _preferences_path(smoke_test, report_dir)
+        theme = Theme(app)
+        session = PreferenceSession(PreferenceStore(path, REGISTRY), theme, app)
+        session.tell([] if problem is None else [problem])
+        session.load()
+        app.processEvents()  # delivers the scheme, and the theme's check of it
         # The welcome screen shows first and paints, so startup is never blank; the main
         # window is built after it (ADR-0015 §1, amendments).
-        actions = AppActions(branding, app)
+        actions = AppActions(branding, app, preferences=session)
         welcome = WelcomeScreen(branding, actions)
         startup = _Startup(app, branding, actions, welcome, smoke_test=smoke_test)
         if startup.failed:  # not even the main window's shell; it has said so
@@ -101,14 +118,15 @@ def main(argv: Sequence[str] | None = None) -> int:
             else:
                 ready = time.perf_counter() - started
                 window = startup.main_window()
-                _write_smoke_report(report_dir, app, window, branding, welcome, ready)
+                _write_smoke_report(report_dir, app, window, branding, welcome, ready, session)
                 status = 0
         else:
             welcome.show()
             app.processEvents()
             QTimer.singleShot(0, startup.build_main_window)
             status = int(app.exec())
-        _dispose(app, welcome, startup.window, actions, translator)
+        theme.restore()  # the style and palette, as main() found them
+        _dispose(app, welcome, startup.window, actions, session, theme, translator)
     finally:
         if restore_hook is not None:
             restore_hook()
@@ -371,6 +389,26 @@ def _dispose(app: QApplication, *objects: object) -> None:
     app.sendPostedEvents(None, QEvent.Type.DeferredDelete)
 
 
+def _preferences_path(
+    smoke_test: bool, report_dir: Path | None
+) -> tuple[Path | None, PreferenceProblem | None]:
+    """Return the preferences file, or None to keep them in memory, and why there's none.
+
+    A smoke run keeps them in its DIR, or in memory, never in the user's profile.
+    """
+    from caddcalc.gui.preference_keys import FOLDER_NAMES
+    from caddcalc.preferences import FILE_NAME, config_dir
+
+    if smoke_test:
+        return (None if report_dir is None else report_dir / "preferences" / FILE_NAME), None
+    try:
+        home: Path | None = Path.home()
+    except RuntimeError:  # no home folder can be found
+        home = None
+    folder, problem = config_dir(sys.platform, os.environ, home, FOLDER_NAMES)
+    return (None if folder is None else folder / FILE_NAME), problem
+
+
 def _split_smoke_test(args: list[str]) -> tuple[list[str], bool, Path | None]:
     """Remove ``--smoke-test[=DIR]`` from ``args``. Qt gets the rest."""
     rest: list[str] = []
@@ -393,6 +431,7 @@ def _write_smoke_report(
     branding: Branding,
     welcome: WelcomeScreen,
     ready_seconds: float,
+    session: PreferenceSession,
 ) -> None:
     from caddcalc import __version__
     from caddcalc.core import i18n
@@ -424,8 +463,31 @@ def _write_smoke_report(
         "packaged": packaged_app_dir() is not None,
         "qt_platform": app.platformName(),
         "main_to_ready_s": round(ready_seconds, 3),
+        "preferences": _smoke_preferences(report_dir, session),
+        "theme_style": app.style().name(),
+        "theme_scheme": session.theme.scheme,
     }
     (report_dir / "smoke-test.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+
+
+def _smoke_preferences(report_dir: Path, session: PreferenceSession) -> dict[str, object]:
+    """Return what the run loaded and showed; a run that loaded Match system saves Dark.
+
+    It saves without applying, so the next run shows it (ADR-0025 §10).
+    """
+    from caddcalc.gui.preference_keys import COLOR_SCHEME, REGISTRY
+
+    path = session.store.path
+    loaded = {pref.key: session.values.get(pref) for pref in REGISTRY}
+    saved = False
+    if session.values.get(COLOR_SCHEME) == "system":
+        saved = path is not None and session.store.write(COLOR_SCHEME, SMOKE_SAVES) is None
+    return {
+        "file": None if path is None else path.relative_to(report_dir).as_posix(),
+        "loaded": loaded,
+        "saved": saved,
+        "color_scheme": session.theme.scheme,
+    }
 
 
 def _loads_qt_catalog() -> bool:
