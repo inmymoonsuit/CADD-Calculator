@@ -51,6 +51,13 @@ def qt(monkeypatch: pytest.MonkeyPatch) -> Iterator[Any]:
     """
     monkeypatch.setenv("QT_QPA_PLATFORM", os.environ.get("QT_QPA_PLATFORM", "offscreen"))
     widgets = pytest.importorskip("PySide6.QtWidgets")
+    from caddcalc.gui.qt_paths import missing_plugin_folder
+
+    # KI-034: an environment variable, so the apps the tests start in a subprocess
+    # find the plugins too.
+    folder = missing_plugin_folder()
+    if folder is not None:
+        monkeypatch.setenv("QT_PLUGIN_PATH", str(folder))
     from PySide6.QtCore import QEvent
     from PySide6.QtGui import QClipboard
 

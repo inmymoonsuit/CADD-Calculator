@@ -9,6 +9,22 @@ or missing safeguard. **Low** means a limitation or cosmetic problem.
 
 ## Open
 
+### KI-034: Qt finds no plugins under a folder whose name has a comma (Low, worked around)
+
+* **Symptom.** Under `H:\_01_Work, Projects, and Development\…`, every start of Qt showed
+  "This application failed to start because no Qt platform plugin could be initialized",
+  the app and the GUI tests alike (2026-11-21, after the maintainer's folders moved).
+* **Cause.** Qt reads its plugin folder from PySide6's configuration and cuts the path
+  at its first comma: `QLibraryInfo.path(PluginsPath)` gave `H:/_01_Work/plugins`
+  (PySide6 6.12, measured). Without a platform plugin, Qt can't start.
+* **Workaround.** `gui/qt_paths.py`: when Qt's folder doesn't exist and PySide6 has its
+  own, the app adds it with `QCoreApplication.addLibraryPath` before the application
+  exists, and the `qt` test fixture sets `QT_PLUGIN_PATH`, so apps the tests start in a
+  subprocess find it too. A packaged build places its plugins itself and is unaffected
+  unless installed under such a folder, which isn't measured yet.
+* **Test.** `tests/test_qt_paths.py`.
+* **Remove when** PySide6 reads a path with a comma whole; report it upstream.
+
 ### KI-001: Legacy cone sheet uses two diameter bases (High until resolved)
 
 *Lesson 4 - Cone Spread Sheet* computes the radii from the diameters as given, but the
