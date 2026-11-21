@@ -64,6 +64,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     args, smoke_test, report_dir = _split_smoke_test(list(sys.argv[1:] if argv is None else argv))
     branding = active_branding()
 
+    from caddcalc.gui.qt_paths import add_missing_plugin_folder
+
+    add_missing_plugin_folder()  # KI-034
     app = QApplication.instance() or QApplication([sys.argv[0], *args])
     if not isinstance(app, QApplication):
         raise TypeError("a non-widget Qt application already exists; the GUI needs QApplication")
