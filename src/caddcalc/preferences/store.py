@@ -98,7 +98,7 @@ class PreferenceStore:
             return None, None
         except OSError:
             message = _(
-                "Your preferences couldn't be read, so changes this session won't be saved."
+                "Your preferences couldn't be read, so this session starts from the defaults."
             )
             return None, PreferenceProblem("unreadable", None, message)
 

@@ -1,6 +1,7 @@
 # ADR-0025: Saved preferences, starting with light and dark
 
-* **Status:** **Accepted; not yet built** (maintainer, 2026-10-28). The maintainer asked
+* **Status:** **Accepted; built** (maintainer, 2026-10-28; built 2026-11-21, see the
+  amendment below). The maintainer asked
   for this ADR, drafted by the Calculator Engine lane with the other lanes' sections and
   reviewed by Support & Review (relayed by PM). Its amendments to other ADRs took effect
   on acceptance.
@@ -468,3 +469,45 @@ surface (guidelines §1.6). Before the first release they may change outright
 * A preference needs to be shared by the GUI and the CLI. That would revisit M1.
 * A pack needs its own defaults (M4), or a lab install needs a portable folder.
 * A preference outgrows one flat file, such as a list of recent files.
+
+## Amendments
+
+### 2026-11-21: as built (PM)
+
+The pilot was built in one batch, the lanes in parallel: Engine's E1 and E2, UI/UX's
+S1, S2, S4 and S5, and Packaging's smoke checks and user docs. It's as decided, except:
+
+* **`icons.current_scheme()` stays,** reading only the palette's window lightness, so
+  the scheme is the palette's, as §8 checks it. The `Theme` is the only thing that sets
+  a scheme, and the window and the welcome card reach its `changed` signal through
+  `AppActions.theme`, not by threading the `Theme` through every widget (§8 said
+  `current_scheme()` would go). `AppActions` without preferences makes a memory-only
+  session whose theme follows the system, so a window built alone behaves as before.
+* **S3 is deferred:** the window's HTML colours still come from `role_color` per scheme
+  and are rebuilt on each change, so both schemes show correctly, but they aren't classes
+  yet. The roadmap keeps it as its own item.
+* **The page title takes its size from a font, not a style sheet:** a widget with a
+  style sheet kept the old scheme's palette after a switch, which the switching test
+  caught (§8's sticky palettes).
+* **High contrast** is read through `styleHints().accessibility()`, which Qt has from
+  6.10. On 6.8 and 6.9 there's no check, so a Windows contrast theme there could take
+  the fallback.
+* **The dialog builds a `Choice` preference generically,** as a group of radio buttons,
+  and adds the mnemonics from the translated labels, so the definitions carry none.
+  `Theme.restore()` puts back the starting style and palette when `main()` ends.
+* **Preferences from the welcome card (§9's open question):** the card holds the
+  Preferences action, so its shortcut works there. That's `StandardKey.Preferences`,
+  plus Ctrl+, where the platform binds none, as on Windows.
+* **A file that can't be read when the app starts** gives the defaults for the session,
+  as §5 says, but each later change still re-reads the file and saves once it can be
+  read, rather than the session writing nothing. It's merged key by key (§5), so nothing
+  is lost, and the notice says only that the session starts from the defaults (S&R's
+  review).
+* **Each choice is judged afresh:** applying one leaves the fallback first, so a
+  platform that ignored Dark but honours Light shows Light natively (S&R's review).
+* **Deferred:** `test_installer.py`'s check that a silent uninstall keeps the file (the
+  uninstaller only acts on the real profile, which a test on a developer's machine
+  mustn't touch), and the recorded native check on each platform.
+* **Found on the way, KI-034:** under a folder whose name has a comma, Qt cut its plugin
+  and translations paths at the comma, so it couldn't start. `gui/qt_paths.py` works
+  around it.

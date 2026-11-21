@@ -193,7 +193,7 @@ def decode(
         return Preferences(), [corrupt_problem()]
     try:
         document = json.loads(data.decode("utf-8-sig"), parse_constant=_refuse_constant)
-    except ValueError:
+    except (ValueError, RecursionError):  # deep nesting within the size cap, too
         return Preferences(), [corrupt_problem()]
     if not isinstance(document, dict):
         return Preferences(), [corrupt_problem()]

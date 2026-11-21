@@ -276,7 +276,7 @@ msgid "Welcome to {product}"
 msgstr ""
 
 #: src/caddcalc/preferences/store.py
-msgid "Your preferences couldn't be read, so changes this session won't be saved."
+msgid "Your preferences couldn't be read, so this session starts from the defaults."
 msgstr ""
 
 #: src/caddcalc/preferences/store.py

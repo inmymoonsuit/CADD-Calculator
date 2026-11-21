@@ -496,9 +496,11 @@ def _loads_qt_catalog() -> bool:
     German stands for them all: Qt ships it, and the window would load a language's
     Qt catalog the same way, once we have a catalog of our own for it (ADR-0020 §1).
     """
-    from PySide6.QtCore import QLibraryInfo, QLocale, QTranslator
+    from PySide6.QtCore import QLocale, QTranslator
 
-    folder = QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)
+    from caddcalc.gui.qt_paths import translations_folder
+
+    folder = str(translations_folder())  # KI-034
     return bool(QTranslator().load(QLocale("de"), "qtbase", "_", folder))
 
 
@@ -508,9 +510,9 @@ def _qt_translations() -> dict[str, object]:
     It says where to look when ``qt_catalog`` fails on a platform (engineering log,
     2026-10-25).
     """
-    from PySide6.QtCore import QLibraryInfo
+    from caddcalc.gui.qt_paths import translations_folder
 
-    folder = Path(QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath))
+    folder = translations_folder()  # KI-034
     return {"folder": str(folder), "has_qtbase": any(folder.glob("qtbase_*.qm"))}
 
 

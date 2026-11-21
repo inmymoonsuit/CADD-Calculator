@@ -151,6 +151,7 @@ def test_an_invalid_value_takes_the_default_and_is_kept_raw_until_set() -> None:
         b'{"schema": 0, "preferences": {}}',
         b'{"schema": 1, "preferences": []}',
         b'{"schema": 1, "preferences": {"a.b": NaN}}',
+        b"[" * 200_000,  # nested past Python's recursion limit, within the size cap
         b" " * (MAX_BYTES + 1),
     ],
     ids=lambda data: repr(data[:24]),

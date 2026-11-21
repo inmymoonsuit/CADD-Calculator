@@ -81,11 +81,12 @@ has been checked. The suite starts with sheet metal and grows by domain.
       runtime libraries by name: libegl1, libgl1, libxkbcommon0, libfontconfig1 and
       libdbus-1-3.
 - [x] Third-party license notices in the app folder (KI-016): full texts in `licenses/`, vendored by `packaging/fetch_notices.py`
-- [ ] Light and dark, the pilot of saved preferences (ADR-0025): a Match
-      system, Light or Dark choice in a Preferences dialog, saved between runs, with
-      the window's ad-hoc HTML colors replaced by classes built from the UI palette
-      (`gui/assets/palette.toml`, [design/palette.md](design/palette.md)). Standard
-      controls keep each platform's native style.
+- [x] Light and dark, the pilot of saved preferences (ADR-0025, built 2026-11-21): a
+      Match system, Light or Dark choice in a Preferences dialog, saved between runs.
+      Standard controls keep each platform's native style.
+- [ ] The window's ad-hoc HTML colors replaced by classes built from the UI palette
+      (`gui/assets/palette.toml`, [design/palette.md](design/palette.md)); ADR-0025's
+      S3, deferred from the pilot. They already follow the scheme.
 - [ ] Later preferences, each added to ADR-0025's store by its own ADR's amendment: the
       welcome screen at startup (ADR-0015 W1), the window's geometry (ADR-0021), a text
       size (ADR-0023 C8), remembered pickers (ADR-0024 §6), the language (ADR-0020 §3).

@@ -148,8 +148,9 @@ class Theme(QObject):
         if not COLOR_SCHEME.kind.accepts(choice):
             raise UsageError(f"{choice!r} isn't a colour scheme; expected {COLOR_SCHEME.kind.ids}")
         self._choice = choice
+        # Judged afresh: a platform that ignored one choice may honour the next natively.
+        self._leave_fallback()
         if choice == "system":
-            self._leave_fallback()
             self._hints.unsetColorScheme()
         else:
             self._hints.setColorScheme(_REQUESTS[choice])
@@ -176,8 +177,8 @@ class Theme(QObject):
     def _settle(self) -> None:
         if self._choice == "system" or self.high_contrast:
             self._leave_fallback()
-        elif self._fallback or self._ignored():
-            self._enter_fallback()  # again if already in it: the choice may have changed
+        elif not self._fallback and self._ignored():
+            self._enter_fallback()
         scheme = current_scheme()
         if scheme != self._scheme:
             self._scheme = scheme

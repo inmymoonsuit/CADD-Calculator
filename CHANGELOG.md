@@ -7,10 +7,23 @@ All notable changes are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
-- ADR-0025 (saved preferences, starting with light and dark), accepted by the maintainer
-  on 2026-10-28, is in `docs/dev/decisions/`, with the amendments it makes to ADR-0003,
-  ADR-0009, ADR-0011, ADR-0013, ADR-0014, ADR-0015, ADR-0020, ADR-0021, ADR-0023 and
-  ADR-0024. Nothing is built yet.
+- **Saved preferences, starting with light and dark** (ADR-0025). File > Preferences…
+  (Ctrl+, on Windows, ⌘, on macOS) chooses Match system, Light or Dark. The choice
+  applies at once and is saved between runs in `preferences.json`, in
+  `%APPDATA%\CADD Calculator\` on Windows, `~/Library/Application Support/CADD
+  Calculator/` on macOS, and `~/.config/cadd-calculator/` on Linux, or wherever
+  `CADDCALC_CONFIG_DIR` points. Only a changed preference is saved. A broken file is set
+  aside as `preferences.json.bad` rather than overwritten, and a failed save keeps the
+  choice for the session and says so. Controls keep the platform's own look; where the
+  platform ignores the request, Light or Dark uses Qt's Fusion style in the app's
+  palette. High contrast always wins.
+- The command line never reads saved preferences, so a script's output never depends on
+  them.
+- The packaged app's smoke test saves a preference and reads it back in the next run.
+
+### Fixed
+- Under a folder whose name has a comma, the app couldn't start: Qt found no platform
+  plugin and no translations (KI-034).
 
 ## [0.1.0a3] - 2026-10-27
 

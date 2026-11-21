@@ -35,7 +35,7 @@ from importlib.metadata import version as dist_version
 from pathlib import Path
 
 import PySide6
-from PySide6.QtCore import QLibraryInfo, qVersion
+from PySide6.QtCore import qVersion
 
 from caddcalc import __version__
 from caddcalc.calculators import REFERENCE_TABLES
@@ -49,6 +49,7 @@ from caddcalc.gui.branding import (
     BrandingError,
     load_branding,
 )
+from caddcalc.gui.qt_paths import translations_folder
 from caddcalc.gui.welcome_style import STYLE_FILE, style
 from fetch_notices import NOTICES_DIR
 from fetch_notices import check as check_notices
@@ -470,7 +471,7 @@ def qt_catalogs_dir(translations: Path | None = None, package: Path | None = Non
         package: The PySide6 package folder; the running PySide6's when ``None``.
     """
     if translations is None:
-        translations = Path(QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath))
+        translations = translations_folder()  # KI-034
     if package is None:
         package = Path(PySide6.__file__).parent
     inside = translations.resolve().relative_to(package.resolve())
@@ -479,7 +480,7 @@ def qt_catalogs_dir(translations: Path | None = None, package: Path | None = Non
 
 def qt_catalogs() -> list[Path]:
     """Return Qt's ``qtbase`` catalogs, from the PySide6 the build runs with."""
-    folder = Path(QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath))
+    folder = translations_folder()  # KI-034
     return sorted(folder.glob(f"{QT_CATALOG}_*.qm"))
 
 
@@ -509,7 +510,7 @@ def nuitka_args(staged_pack: Path | None) -> list[str]:
     the compiled ``.mo`` ship; their ``.po`` and ``.pot`` sources stay in the sdist, for
     translators (Nuitka matches them by where they'd go, ``*`` crossing folders).
     """
-    qt_folder = Path(QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath))
+    qt_folder = translations_folder()  # KI-034
     args = [
         "--noinclude-qt-translations",
         f"--include-data-files={qt_folder / f'{QT_CATALOG}_*.qm'}={qt_catalogs_dir()}/",

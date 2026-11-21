@@ -11,11 +11,12 @@ from collections.abc import Sequence
 from importlib.resources.abc import Traversable
 from pathlib import Path
 
-from PySide6.QtCore import QCoreApplication, QLibraryInfo, QLocale, QTranslator
+from PySide6.QtCore import QCoreApplication, QLocale, QTranslator
 
 from caddcalc.core import i18n
 from caddcalc.core.errors import UsageError
 from caddcalc.core.formatting import POINT, NumberSymbols
+from caddcalc.gui.qt_paths import translations_folder
 
 
 def number_symbols(locale: QLocale | None = None) -> NumberSymbols:
@@ -65,7 +66,7 @@ def install_translations(
     i18n.use(ui_languages(chosen), directories=directories)
     translator = QTranslator(app)
     language = i18n.text_language()
-    folder = QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)
+    folder = str(translations_folder())  # KI-034
     if language != i18n.SOURCE_LANGUAGE and translator.load(
         QLocale(language), "qtbase", "_", folder
     ):
