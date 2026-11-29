@@ -1634,7 +1634,9 @@ rules unchanged:
   US customary.
 * **Generated output sets** carry the new dimensions: L³ and L⁴ follow the set's length
   as area does, and force, moment and force per length follow the set's system (lbf or
-  kip with inches or feet; N or kN with mm or m).
+  kip with inches or feet; N or kN with mm or m). The wind calculators declare psf as
+  their pressure output's unit, so their generated US set shows psf, never the stress
+  default ksi.
 * **A wind field offers pressure's units** (psf, Pa, kPa) while a stress field offers
   stress's (ksi, MPa): one dimension, two lists, as D2's per-field pickers allow.
 * **The wind methods' printed-units equations** (ADR-0026 §4) change no field: the

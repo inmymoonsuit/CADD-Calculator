@@ -1,10 +1,11 @@
 # ADR-0026: Structural members and loads: section properties, beam checks and ASCE 7 wind
 
-* **Status:** **Proposed** (2026-11-29). The maintainer approved starting the structural
-  calculators, ADR first (relayed by PM). Its amendments to ADR-0014, ADR-0019 and
-  ADR-0024 take effect when it's accepted.
+* **Status:** **Proposed, questions answered** (2026-11-29). The maintainer approved
+  starting the structural calculators, ADR first, and answered Q1 to Q4 the same day
+  (both relayed by PM). Its amendments to ADR-0014, ADR-0019 and ADR-0024 take effect
+  when it's accepted.
 * **Date:** 2026-11-29
-* **Deciders:** the maintainer; PM's working answers, recorded below as S1–S5
+* **Deciders:** the maintainer (Q1–Q4); PM's working answers, recorded below as S1–S5
 * **Drafted by:** Calculator Engine, from Support & Review's research (2026-11-29)
 * **Builds on:** ADR-0004 (formulas as data, verification status), ADR-0008 (licensing),
   ADR-0010 (methods and their order), ADR-0013 (domains), ADR-0014 (reference data and
@@ -56,10 +57,17 @@
   load-combination step (§2.4).
 * **A unit-coupled constant:** qz = 0.00256 … V² gives psf from mph; its SI form 0.613
   gives Pa from m/s, and the two disagree in the fourth digit (0.00256 is 0.6133 in SI).
+  ASCE 7-22 prints both forms of Eq. 26.10-1, and Eq. 29.3-1 gives F in both; Simiu
+  quotes 7-10's SI form (p. 49).
 * **Worked examples:** LibreTexts (Baker & Haynes, §10.4) and NASA TM X-73305 for
   sections; SkyCiv for a uniform-load deflection; Caltrans *Temporary Structures Manual*
-  App. A Ex. 1 for 7-16 qz and F; the AWC paper by Line and Coulbourne for 7-10 qz.
-  None is citable and free for 7-22, a round tube's J, a channel's centroid, an angle's
+  App. A Ex. 1 for 7-16 qz and F; for 7-10, the AWC paper by Line and Coulbourne (qz)
+  and Simiu, *Design of Buildings for Wind*, 2nd ed. (Wiley, 2011): Numerical Example
+  7.1.1, a solid freestanding wall (pp. 82–83; V 170 mph, Exposure C, Kh 0.85, Kzt 1.0,
+  Kd 0.85, G 0.85, Cf 1.21, As 45 × 15 ft: qh 53.5 psf, F 37.0 kips) and 7.1.2, a solid
+  sign (pp. 84–85; V 150 mph, Exposure B, Kh 0.62, Kd 0.85, G 0.85, Cf 1.7, As 10 × 50
+  ft: qh 30.4 psf, F 21.9 kips). ASCE 7-22 itself gives no numeric example. None is
+  citable and free for 7-22, a round tube's J, a channel's centroid, an angle's
   principal axes, or a cantilever's deflection.
 * **Licences:** the *Wood Handbook*, NASA TM X-73305 and MIL-HDBK-5J are US government
   works. ASCE 7, the AISC Manual, AISC 360 and Design Guide 9 are copyrighted: their
@@ -111,9 +119,13 @@ The full report, with every formula, clause table and source, is S&R's
 * **Geometry as drawn, sharp corners,** except the tube's stated corner radius. A
   sloped-flange channel is modelled at its average flange thickness, and the method
   says so.
-* **AISC's HSS conventions are never hidden factors.** Whether "AISC HSS design wall"
-  (0.93 t, corner radius 2 t, citing AISC 360 §B4.2) is offered is Q2; if it is, it's
-  its own method beside the geometry, with its own citation.
+* **"AISC HSS design wall" is built in the first build, as its own method** beside
+  geometry as drawn (Q2, the maintainer's choice): the rectangular and square tube
+  computed at AISC's design wall, 0.93 × the nominal wall for ERW tube, with an outside
+  corner radius of 2 × the wall, citing AISC 360 §B4.2 and the Manual. The exact wording
+  of each convention is confirmed at source when the method is written. AISC's
+  conventions are never hidden factors: the as-drawn method uses the wall and radius
+  entered.
 * **No shape table ships.** Shapes are computed from dimensions; test inputs are made up
   or are a few published dimensions used as facts, never derived from the AISC Shapes
   Database.
@@ -150,15 +162,23 @@ The full report, with every formula, clause table and source, is S&R's
   which cases the figure defines; where the resultant acts, and Case C's regions along
   a long sign, are left to the user or a later slice.
 * **An equation evaluated in its printed units.** Each method evaluates its equation in
-  the units the edition prints it in (V in mph, qz in psf for the US form), with the
-  printed constant, then converts the result to base units. The inputs and outputs are
-  still in whatever units the fields' pickers show. This is a narrow exception to
-  working in base units (AGENTS rule 3), allowed only for a source equation whose
-  constant carries units, and the step shows the equation as printed. Without it the
-  US worked examples would miss in the fourth digit. An SI method with 0.613 is added
-  only if an edition is found to print one. How a step converts its inputs into the
-  printed units is settled in the wind slice, with `Step.expression_unit` (ADR-0014,
-  amendments) as the precedent for the result's side.
+  the units the edition prints it in (V in mph, qz in psf), with the printed constant,
+  then converts the result to base units. The inputs and outputs are still in whatever
+  units the fields' pickers show. This is a narrow exception to working in base units
+  (AGENTS rule 3), allowed only for a source equation whose constant carries units, and
+  the step shows the equation as printed. Without it the US worked examples would miss
+  in the fourth digit.
+* **One form per edition: the US form,** 0.00256 with V in mph and qz in psf, named in
+  the method. 7-22 prints an SI form too (0.613, N/m² from m/s), and Simiu quotes
+  7-10's; it was considered and not taken, since the request's jurisdictions are all in
+  the US and every worked example is in US units. **The picker never chooses the
+  constant:** a V entered in m/s is converted to mph exactly, so switching V's unit
+  never changes the result.
+* **The conversions are steps.** V into mph, and the result from psf into base units,
+  are formula steps shown in the work, so the exact-reference test (ADR-0004,
+  amendments) re-evaluates them like any other step; none is hidden in code. How a step
+  states its expression's units is settled in the wind slice, with
+  `Step.expression_unit` (ADR-0014, amendments) as the precedent.
 
 ### 5. Materials (S2; amends ADR-0014)
 
@@ -178,8 +198,8 @@ the first calculator that uses it, with exact factors cited to NIST SP 811:
 
 | Dimension | Base unit | Units | How declared | First used |
 |---|---|---|---|---|
-| Section modulus (L³) | mm³ | mm³, cm³, in³ | `Derivation(LENGTH, 3)`, as area is | sections |
-| Second moment (L⁴) | mm⁴ | mm⁴, cm⁴, in⁴ | `Derivation(LENGTH, 4)` | sections |
+| Volume (L³) | mm³ | mm³, cm³, in³ | `Derivation(LENGTH, 3)`, as area is | sections (S, Z, Q) |
+| Length to the fourth power (L⁴) | mm⁴ | mm⁴, cm⁴, in⁴ | `Derivation(LENGTH, 4)` | sections (I, J) |
 | Force | N | N, kN, lbf, kip | declared; lbf exact from the pound and standard gravity | beams |
 | Moment | N·mm | N·mm, N·m, kN·m, lbf·in, lbf·ft, kip·in, kip·ft | declared: a derivation is a power of one dimension | beams |
 | Force per length | N/mm | N/m, kN/m, lbf/in, lbf/ft, kip/ft | declared | beams |
@@ -188,24 +208,35 @@ the first calculator that uses it, with exact factors cited to NIST SP 811:
 * **Pressure is stress:** the stress dimension gains psf and Pa; kPa and psi exist. A
   wind field's picker offers psf, Pa and kPa, a stress field ksi and MPa (ADR-0024 D2).
   The dimension's name in messages becomes "a stress or pressure" (ADR-0020).
+* **Dimensions are named by their quantity,** not by one use of it: a section modulus
+  is a volume, offered in mm³, cm³ and in³ by its field's picker.
 * **Coefficients are ratios;** heights, spans and deflections are lengths; E is a
   stress. None needs a new dimension.
 
 ### 7. Verification and editions (ADR-0004, ADR-0010)
 
-* **Every method starts `unverified`.** It becomes `verified` against a cited,
-  published worked example, as ADR-0004 defines it; whether an exact formula with none
-  can be verified another way is Q1. Candidates found: the LibreTexts
-  and NASA section examples, SkyCiv's uniform-load deflection, Caltrans' 7-16 qz and F,
-  and AWC's 7-10 qz.
+* **Every method starts `unverified`,** and becomes `verified` only against a cited,
+  published worked example, as ADR-0004 defines it. An exact formula with none stays
+  `unverified`, its independent checks recorded in its notes (Q1). Candidates found:
+  the LibreTexts and NASA section examples, SkyCiv's uniform-load deflection, Caltrans'
+  7-16 qz and F, AWC's 7-10 qz, and Simiu's 7-10 wall and sign (qz and F).
+* **7-22 ships `unverified`** until a published example is found; no guide is bought
+  for one (Q3).
 * **A rounded step in an example is followed as published.** Caltrans multiplies with
   qz rounded to 13.9 psf, giving 11,910 lb; unrounded it's 11,920 lb. The golden test
   states which it reproduces.
+* **A tolerance, where an example's own arithmetic can't be met, is stated with its
+  reason.** Simiu's wall gives F as 37.0 kips, but both 37.14, from the printed inputs,
+  and 37.1, from the rounded qh, miss it: its golden test takes about 0.3%, and says
+  why.
 * **Every formula step is also checked against its exact value** by the existing
   exact-reference test (ADR-0004, amendment of 2026-11-21), which covers new
   calculators with no change.
-* **Every result names its edition and clause.** Which edition a calculator lists
-  first, and so offers by default, is Q4.
+* **No default edition (Q4).** A wind calculator has no default method: the user
+  picks the edition every time, and every result names its edition and clause. It's
+  the first calculator to have none (today a run with no method takes the first): in
+  the GUI the result waits for the pick, and the CLI asks for `--method`. How the spec
+  declares it is settled in the wind slice.
 
 ### 8. What's out of scope
 
@@ -214,27 +245,28 @@ and calculation sheets: the request's items 4 to 7, each a later decision. Also:
 calculators, biaxial bending, shear deformation, fillets, and any steel or aluminum
 shape table.
 
-## Open questions (with the maintainer)
+## The maintainer's answers (2026-11-29, relayed by PM)
 
-Q1 to Q3 were put to the maintainer on 2026-11-29 with S&R's options; their answers are
-recorded here when they come. Q4 is Engine's, raised by §7.
+Q1 to Q3 were put to the maintainer with S&R's options, and Q4 beside them, which was
+Engine's. All four are decided:
 
-| # | Question | Options | Status |
+| # | Question | Decided | Options not taken |
 |---|---|---|---|
-| Q1 | An exact formula with no published worked example (a round tube's J, a channel's centroid, an angle's principal axes, a cantilever's deflection): can its method be `verified` on its cited formula plus an independent check, such as a second derivation or the closed form evaluated by a separate tool? | (a) yes, on the cited formula and an independent check; (b) no: it stays `unverified` until a published example turns up (ADR-0010 makes this the maintainer's call) | **Open** |
-| Q2 | Offer "AISC HSS design wall" (0.93 t, Ro = 2 t, citing AISC 360 §B4.2) as its own method? | (a) yes, a separate cited method beside the geometry; (b) geometry as drawn only | **Open** |
-| Q3 | A 7-22 worked example: none is citable and free. | (a) buy the ASCE Press guide to 7-22 for its Ch. 5 example; (b) ship 7-22 `unverified` | **Open** |
-| Q4 | Which edition comes first in a wind calculator, and so is its default? | (a) the newest, 7-22; (b) the newest verified one (7-16 until 7-22 has an example); (c) no default: the user picks the edition every time | **Open** |
+| Q1 | An exact formula with no published worked example (a round tube's J, a channel's centroid, an angle's principal axes, a cantilever's deflection): can its method be `verified` without one? | **No: it stays `unverified`,** with its independent checks recorded (§7). | `verified` on its cited formula plus an independent check |
+| Q2 | Offer "AISC HSS design wall" (0.93 t, Ro = 2 t, citing AISC 360 §B4.2)? | **Yes, in the first build, as its own cited method beside geometry as drawn (§2).** The maintainer's choice: the recommendation had been geometry only in the pilot. | Geometry as drawn only |
+| Q3 | A 7-22 worked example: none is citable and free. | **Ship 7-22 `unverified`** until one is found (§7). | Buy the ASCE Press guide to 7-22 for its Ch. 5 example |
+| Q4 | Which edition comes first in a wind calculator, and so is its default? | **None: the user picks the edition every time,** and every result names it (§7). | The newest, 7-22; the newest verified one |
 
 ## The build order
 
 1. **This ADR,** reviewed by S&R and accepted by the maintainer.
 2. **Units for sections:** L³ and L⁴, with their pickers and output sets (ADR-0024).
 3. **The section calculators** (the pilot), one shape at a time, rectangle and round
-   first.
+   first; the rectangular and square tube with both its methods, as drawn and AISC's
+   design wall.
 4. **Force, moment and force per length,** then the four beam calculators.
-5. **Velocity, psf and Pa,** then wind: 7-16 first (Caltrans verifies it), then 7-10
-   and 7-22 (its status by Q3).
+5. **Velocity, psf and Pa,** then wind: 7-16 and 7-10, each verifiable for qz and F
+   (Caltrans; AWC and Simiu), then 7-22, `unverified`.
 6. **E in the materials library,** by its own ADR-0014 checklist, when a review asks.
 
 ## Consequences
@@ -245,7 +277,9 @@ recorded here when they come. Q4 is Engine's, raised by §7.
 * A narrow exception to base-unit formulas, for printed dimensional constants, that
   reviews must keep narrow.
 * Three wind methods to maintain, and one more with each ASCE edition.
-* Several methods may stay `unverified` for want of a free published example (Q1, Q3).
+* Several methods stay `unverified` for want of a free published example (Q1, Q3).
+* The first calculator with no default method, which the spec, the GUI and the CLI
+  must allow (Q4).
 * The materials library gains a second reader; its schema change for E is deferred.
 
 ## Alternatives considered
@@ -261,6 +295,10 @@ recorded here when they come. Q4 is Engine's, raised by §7.
   avoid it.
 * **Evaluating the wind equations in base units with an SI constant:** the published US
   examples would miss in the fourth digit.
+* **The SI form beside the US form, as a second method per edition** (7-22 prints it):
+  the request's jurisdictions are all in the US, every worked example is in US units,
+  and a method chosen by the unit picked would make a result depend on its field's
+  unit.
 * **Pressure as its own dimension:** the same quantity as stress; per-field pickers
   already let each field offer its own units.
 * **A structural materials table of its own:** two tables would drift.
@@ -268,5 +306,5 @@ recorded here when they come. Q4 is Engine's, raised by §7.
 ## Revisit when
 
 * A review needs a load or check beyond these: embedment, biaxial bending, fillets.
-* ASCE publishes a new edition, or an SI form of the equation is found.
+* ASCE publishes a new edition, or a user outside the US needs the SI form.
 * A free worked example appears for an `unverified` method.

@@ -507,9 +507,10 @@ an entered value's typed unit should count instead goes with E-3.
 Once ADR-0026 is accepted, §5's closed set gains six dimensions, each a reviewed core
 change landing with the first calculator that uses it (ADR-0026 §6):
 
-* **Section modulus (L³) and second moment of area (L⁴):** `Derivation(LENGTH, 3)` and
+* **Volume (L³) and length to the fourth power (L⁴):** `Derivation(LENGTH, 3)` and
   `(LENGTH, 4)`, shown in the cube and fourth power of the chosen length, as area is in
-  its square. The long-numbers amendment of 2026-10-19 is checked for values of 10⁷ to
+  its square. They're named by their quantity: a section modulus is a volume, and a
+  second moment of area or a torsion constant is an L⁴. The long-numbers amendment of 2026-10-19 is checked for values of 10⁷ to
   10⁹ mm⁴ before they ship.
 * **Force** (N; N, kN, lbf, kip), **moment** (N·mm; N·mm, N·m, kN·m, lbf·in, lbf·ft,
   kip·in, kip·ft) and **force per length** (N/mm; N/m, kN/m, lbf/in, lbf/ft, kip/ft):
