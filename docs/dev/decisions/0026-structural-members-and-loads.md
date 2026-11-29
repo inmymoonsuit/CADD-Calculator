@@ -111,9 +111,9 @@ The full report, with every formula, clause table and source, is S&R's
 * **Geometry as drawn, sharp corners,** except the tube's stated corner radius. A
   sloped-flange channel is modelled at its average flange thickness, and the method
   says so.
-* **AISC's HSS conventions are not hidden factors.** If offered, "AISC HSS design wall"
-  (0.93 t, corner radius 2 t, citing AISC 360 §B4.2) is its own method beside the
-  geometry, with its own citation (Q2).
+* **AISC's HSS conventions are never hidden factors.** Whether "AISC HSS design wall"
+  (0.93 t, corner radius 2 t, citing AISC 360 §B4.2) is offered is Q2; if it is, it's
+  its own method beside the geometry, with its own citation.
 * **No shape table ships.** Shapes are computed from dimensions; test inputs are made up
   or are a few published dimensions used as facts, never derived from the AISC Shapes
   Database.
@@ -193,8 +193,9 @@ the first calculator that uses it, with exact factors cited to NIST SP 811:
 
 ### 7. Verification and editions (ADR-0004, ADR-0010)
 
-* **Every method starts `unverified`,** and becomes `verified` only against a cited,
-  published worked example, as ADR-0004 defines it. Candidates found: the LibreTexts
+* **Every method starts `unverified`.** It becomes `verified` against a cited,
+  published worked example, as ADR-0004 defines it; whether an exact formula with none
+  can be verified another way is Q1. Candidates found: the LibreTexts
   and NASA section examples, SkyCiv's uniform-load deflection, Caltrans' 7-16 qz and F,
   and AWC's 7-10 qz.
 * **A rounded step in an example is followed as published.** Caltrans multiplies with
@@ -203,8 +204,8 @@ the first calculator that uses it, with exact factors cited to NIST SP 811:
 * **Every formula step is also checked against its exact value** by the existing
   exact-reference test (ADR-0004, amendment of 2026-11-21), which covers new
   calculators with no change.
-* **Method order within a calculator:** the newest edition first, so the default is
-  the current code, and every result names its edition and clause (Q4).
+* **Every result names its edition and clause.** Which edition a calculator lists
+  first, and so offers by default, is Q4.
 
 ### 8. What's out of scope
 
@@ -213,14 +214,17 @@ and calculation sheets: the request's items 4 to 7, each a later decision. Also:
 calculators, biaxial bending, shear deformation, fillets, and any steel or aluminum
 shape table.
 
-## Questions for the maintainer
+## Open questions (with the maintainer)
 
-| # | Question | Recommended | Alternatives |
+Q1 to Q3 were put to the maintainer on 2026-11-29 with S&R's options; their answers are
+recorded here when they come. Q4 is Engine's, raised by §7.
+
+| # | Question | Options | Status |
 |---|---|---|---|
-| Q1 | An exact formula with no published worked example (a round tube's J, a channel's centroid, an angle's principal axes, a cantilever's deflection): can it be `verified`? | **No: it stays `unverified`,** with the exact-reference test and an independent check (a second derivation, or the drawn shape integrated numerically) recorded in its notes. `verified` keeps one meaning. | A new status between the two, which needs an ADR-0004 amendment; or `verified` on a cited formula plus an independent check |
-| Q2 | Offer "AISC HSS design wall" (0.93 t, Ro = 2 t) as a separate method? | **Not in the pilot.** Geometry as drawn first; add it when a review asks for AISC's tabulated values. | Offer it from the start |
-| Q3 | A 7-22 worked example: none is free. | **Ship 7-22 `unverified`,** its status saying why. | Buy the ASCE Press guide to 7-22 for its Ch. 5 example |
-| Q4 | Which edition comes first in a wind calculator, and so is its default? | **The newest, 7-22,** with the edition named in every result. | The newest verified one (7-16 until 7-22 has an example); or no default, the user picks every time |
+| Q1 | An exact formula with no published worked example (a round tube's J, a channel's centroid, an angle's principal axes, a cantilever's deflection): can its method be `verified` on its cited formula plus an independent check, such as a second derivation or the closed form evaluated by a separate tool? | (a) yes, on the cited formula and an independent check; (b) no: it stays `unverified` until a published example turns up (ADR-0010 makes this the maintainer's call) | **Open** |
+| Q2 | Offer "AISC HSS design wall" (0.93 t, Ro = 2 t, citing AISC 360 §B4.2) as its own method? | (a) yes, a separate cited method beside the geometry; (b) geometry as drawn only | **Open** |
+| Q3 | A 7-22 worked example: none is citable and free. | (a) buy the ASCE Press guide to 7-22 for its Ch. 5 example; (b) ship 7-22 `unverified` | **Open** |
+| Q4 | Which edition comes first in a wind calculator, and so is its default? | (a) the newest, 7-22; (b) the newest verified one (7-16 until 7-22 has an example); (c) no default: the user picks the edition every time | **Open** |
 
 ## The build order
 
@@ -230,7 +234,7 @@ shape table.
    first.
 4. **Force, moment and force per length,** then the four beam calculators.
 5. **Velocity, psf and Pa,** then wind: 7-16 first (Caltrans verifies it), then 7-10
-   and 7-22.
+   and 7-22 (its status by Q3).
 6. **E in the materials library,** by its own ADR-0014 checklist, when a review asks.
 
 ## Consequences
@@ -241,7 +245,7 @@ shape table.
 * A narrow exception to base-unit formulas, for printed dimensional constants, that
   reviews must keep narrow.
 * Three wind methods to maintain, and one more with each ASCE edition.
-* Several methods will stay `unverified` for want of a free published example.
+* Several methods may stay `unverified` for want of a free published example (Q1, Q3).
 * The materials library gains a second reader; its schema change for E is deferred.
 
 ## Alternatives considered
