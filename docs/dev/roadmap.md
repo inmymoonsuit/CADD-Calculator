@@ -118,8 +118,11 @@ has been checked. The suite starts with sheet metal and grows by domain.
 - **Tolerancing:** worst-case and RSS stack-ups, ISO 286 limits and fits, GD&T
   position-tolerance conversions (cite ASME Y14.5 by section; no copied tables)
 - **Fasteners:** tap drill and clearance hole sizes, thread pitch/major/minor diameters
-- **Structural drafting:** beam and section properties, weld size helpers. Steel shape
-  databases need a redistributable source.
+- **Structural members and loads (ADR-0026, proposed):** section properties of stock
+  shapes from their drawn dimensions (the pilot), cantilever and simple-span beam checks,
+  and ASCE 7 wind pressure and wall or sign force, one method per edition (7-10, 7-16,
+  7-22). No shape table ships: shapes are computed from dimensions. Weld size helpers
+  remain for later.
 - **Piping and ducting:** rolling offsets, miter cuts, transitions (more developments)
 - **Press brake:** tonnage, minimum flange length
 

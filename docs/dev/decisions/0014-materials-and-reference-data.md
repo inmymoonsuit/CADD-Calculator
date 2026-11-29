@@ -1178,3 +1178,18 @@ base units and as shown. "Existing references and `to_dict` keep working" above 
 one file, its preferences: how the app looks and behaves, never a family setting, a
 material, a gauge or a table (ADR-0025 M3). User or shop tables, even read-only, remain
 a separate decision, as §1 says.
+
+### 2026-11-29: one materials library for every domain (ADR-0026, proposed)
+
+Once ADR-0026 is accepted:
+
+* **The materials table is the app's, not Sheet Metal's.** Its entries are materials;
+  each domain reads the properties it uses. Structural members (ADR-0026) is its second
+  reader. Where the table and its module live once two domains read it is settled in
+  the slice that first adds a structural property.
+* **E (and G) join it later,** each value through §5's release checklist: public-domain
+  sources such as MIL-HDBK-5J, never MMPDS, which is copyrighted. Until then a beam
+  check takes E as an input with its source (ADR-0026 §3, §5).
+* **An allowable stress never joins it:** it depends on the design code and method, not
+  only on the material, so it stays an input with its source.
+* The phase-2 schema, the precedence rule and the derived-value provenance stand.

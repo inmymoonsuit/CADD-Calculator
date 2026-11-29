@@ -25,6 +25,9 @@ All notable changes are recorded here. The format follows
   (ADR-0004, amendments). The worst step loses about 63 units in the last place.
 - A Coalton calculation engine was evaluated and not adopted; the note is
   `docs/dev/research/coalton-engine.md`.
+- ADR-0026 (structural members and loads: section properties, beam checks and ASCE 7
+  wind), proposed, is in `docs/dev/decisions/`, with amendments to ADR-0014, ADR-0019 and
+  ADR-0024. Nothing is built yet.
 
 ### Fixed
 - Under a folder whose name has a comma, the app couldn't start: Qt found no platform

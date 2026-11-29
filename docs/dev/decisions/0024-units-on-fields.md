@@ -1622,3 +1622,21 @@ ADR-0025 is accepted. Nothing in this ADR changes with it:
   then each picker is the user's for the session, as §6 says.
 * **The command line** never follows a saved preference (ADR-0025 M1): `--unit`,
   `--output-set` and `--output-unit` stay the way to choose.
+
+### 2026-11-29: units on fields for structural members and loads (ADR-0026, proposed)
+
+Once ADR-0026 is accepted, its six dimensions (ADR-0019, amendments) take this ADR's
+rules unchanged:
+
+* **Each field gets its picker** for its dimension, and each calculator declares its
+  default units by §6's rule: the units of its primary source's worked example (inches
+  for the section examples; ft, mph, psf and lb for Caltrans' wind example), otherwise
+  US customary.
+* **Generated output sets** carry the new dimensions: L³ and L⁴ follow the set's length
+  as area does, and force, moment and force per length follow the set's system (lbf or
+  kip with inches or feet; N or kN with mm or m).
+* **A wind field offers pressure's units** (psf, Pa, kPa) while a stress field offers
+  stress's (ksi, MPa): one dimension, two lists, as D2's per-field pickers allow.
+* **The wind methods' printed-units equations** (ADR-0026 §4) change no field: the
+  inputs are read in the picked units and converted to the equation's, and the result
+  is shown in the output picker's unit.

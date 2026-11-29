@@ -501,3 +501,22 @@ an entered value's typed unit should count instead goes with E-3.
   parser still reads declarations, data, the command line's `NAME=VALUE` and plugins.
 * **U3, "input accepts all the common forms":** in a GUI field, it's the ft-in picker's
   grammar (ADR-0024 D7); the forms listed stay for the command line.
+
+### 2026-11-29: six new dimensions for structural members and loads (ADR-0026, proposed)
+
+Once ADR-0026 is accepted, §5's closed set gains six dimensions, each a reviewed core
+change landing with the first calculator that uses it (ADR-0026 §6):
+
+* **Section modulus (L³) and second moment of area (L⁴):** `Derivation(LENGTH, 3)` and
+  `(LENGTH, 4)`, shown in the cube and fourth power of the chosen length, as area is in
+  its square. The long-numbers amendment of 2026-10-19 is checked for values of 10⁷ to
+  10⁹ mm⁴ before they ship.
+* **Force** (N; N, kN, lbf, kip), **moment** (N·mm; N·mm, N·m, kN·m, lbf·in, lbf·ft,
+  kip·in, kip·ft) and **force per length** (N/mm; N/m, kN/m, lbf/in, lbf/ft, kip/ft):
+  declared. A derivation is a power of one dimension, and a product of two isn't
+  needed elsewhere, so no general dimensional algebra is added.
+* **Velocity** (m/s; m/s, km/h, ft/s, mph): declared.
+* **Stress gains psf and Pa,** for pressure, which is the same quantity; it stays one
+  dimension. Its name in messages becomes "a stress or pressure".
+* Every factor is exact and cited to NIST SP 811 (the lbf from the avoirdupois pound and
+  standard gravity, the mph as 0.44704 m/s), as §4 requires.
