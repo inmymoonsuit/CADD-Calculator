@@ -443,5 +443,14 @@ work and JSON)". The engine and the command line, as built:
   inside a value's text (`E=29000ksi@…`) was considered and not taken: a value's text has
   its own grammar of arithmetic and units, and a note's free text can't be told from it.
   A note for an input not given is refused, since a note goes with a value the user gave.
-* **The desktop app's field** is the slice's second part, UI/UX's; KI-035 is resolved when
-  it lands.
+* **The desktop app's field** (UI/UX, the slice's second part, which resolves KI-035):
+  each typed field has a **Source** button at the end of its row, which opens a one-line
+  note under the field, and a field with a note opens with it. The button is off, and the
+  note hidden with its text kept, while the field has no value of its own (inheriting, or
+  on its default). The note is checked by `checked_note` as the field's text is read: one
+  that can't be kept is outlined and listed with the input errors, and the run waits.
+  The text is kept per calculator and input for the session, and nothing saves it.
+  A note closed with its button goes with no run. A copy of the family value made by
+  unticking "Use … value" carries the field's note, as the engine allows. A choice
+  box's input (ADR-0024 §7) has no note yet: the maintainer's words were "any typed
+  input".

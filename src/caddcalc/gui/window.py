@@ -77,6 +77,7 @@ from caddcalc.core import (
     UnitSet,
     UsageError,
     ValueOrigin,
+    checked_note,
 )
 from caddcalc.core.formatting import (
     HEADED,
@@ -355,6 +356,14 @@ class MainWindow(QMainWindow):
         """Each shown field's unit picker, by parameter key; a unitless field has none."""
         self.unit_fixes: dict[str, tuple[QWidget, QLabel, QPushButton]] = {}
         """Each shown field's offer to move a unit typed in it into its picker (Q5)."""
+        self.source_fields: dict[str, tuple[QPushButton, QLineEdit]] = {}
+        """Each shown field's Source button and the note it opens, by parameter key."""
+        self.source_notes: dict[tuple[str, str], str] = {}
+        """The text of each field's source note, as typed, by (calculator id, key).
+
+        For the session only, as the values are (ADR-0013 B, amendments); a note goes with
+        the run only while its field has a value of its own.
+        """
         self.field_choices: dict[tuple[str, str], str] = {}
         """The unit or form each calculator field is picked in, by (calculator id, key),
         where it isn't its default: the user's pick, or one it followed (ADR-0024 §3)."""
@@ -858,12 +867,15 @@ class MainWindow(QMainWindow):
             old.blockSignals(True)  # removing a field mustn't edit it mid-rebuild
         for box in self.allowed_boxes.values():
             box.blockSignals(True)
+        for _button, note in self.source_fields.values():
+            note.blockSignals(True)
         while self.form.rowCount():
             self.form.removeRow(0)
         self.fields.clear()
         self.allowed_boxes.clear()
         self.pickers.clear()
         self.unit_fixes.clear()
+        self.source_fields.clear()
         self.inherit_boxes.clear()
         self.override_notes.clear()
 
@@ -912,6 +924,7 @@ class MainWindow(QMainWindow):
                 spacers.append(spacer)
             row = QVBoxLayout()
             row.addLayout(field)
+            self._add_source_note(calc, p, field, row)
             fix = QWidget()
             fix_row = QHBoxLayout(fix)
             fix_row.setContentsMargins(0, 0, 0, 0)
@@ -945,6 +958,53 @@ class MainWindow(QMainWindow):
         width = max((pk.sizeHint().width() for pk in self.pickers.values()), default=0)
         for spacer in spacers:
             spacer.setFixedWidth(width)
+
+    def _add_source_note(
+        self, calc: Calculator, p: Param, field: QHBoxLayout, row: QVBoxLayout
+    ) -> None:
+        """Add a field's Source button, and under the field the note it opens.
+
+        The note is the user's record of where the value came from, shown in the work and
+        the JSON (ADR-0013, amendments). It's open while its button is, which a field
+        with a note starts with, and only while the field has a value of its own.
+        """
+        button = QPushButton("Source")
+        button.setCheckable(True)
+        button.setAccessibleName(f"Source note for {p.label}")
+        note = QLineEdit()
+        note.setAccessibleName(f"Source of {p.label}")
+        note.setPlaceholderText("Where this value comes from, such as a code section or table")
+        text = self.source_notes.get((calc.id, p.key), "")
+        note.setText(text)
+        button.setChecked(bool(text))
+        button.toggled.connect(_slot(self._on_source_toggled, p.key))
+        note.textEdited.connect(_slot(self._on_source_edited, p.key))
+        note.editingFinished.connect(self.recompute)
+        note.hide()  # until _refresh_fields shows it
+        field.addWidget(button)
+        row.addWidget(note)
+        self.source_fields[p.key] = (button, note)
+
+    def _on_source_toggled(self, key: str, checked: bool) -> None:
+        """Open a field's note, ready to type in, or close it, keeping its text."""
+        self.recompute()
+        if checked:
+            self.source_fields[key][1].setFocus()
+
+    def _on_source_edited(self, key: str, text: str) -> None:
+        calc = self.calculator
+        if calc is not None:
+            self.source_notes[calc.id, key] = text
+
+    def _source_note(self, calc: Calculator, p: Param) -> str:
+        """Return the note a field's value carries: its text as checked, while it's open."""
+        shown = self.source_fields.get(p.key)
+        if shown is None or not shown[0].isChecked():
+            return ""
+        try:
+            return checked_note(self.source_notes.get((calc.id, p.key), ""))
+        except InputError:  # _refresh_fields has reported it, and the run waits for a fix
+            return ""
 
     def _add_allowed_row(self, calc: Calculator, p: Param) -> None:
         """Add an input that takes only certain values, as a choice box (ADR-0024 §7)."""
@@ -982,6 +1042,8 @@ class MainWindow(QMainWindow):
             stops.append(edit)
             if key in self.pickers:
                 stops.append(self.pickers[key])
+            if key in self.source_fields:
+                stops += list(self.source_fields[key])
             if key in self.inherit_boxes:
                 stops.append(self.inherit_boxes[key])
         stops += [*self.results.focus_chain(), self.output]
@@ -1521,14 +1583,18 @@ class MainWindow(QMainWindow):
             entry = own.get(p.key)
             if entry is not None and not self._inherits(calc, p):
                 inputs[p.key] = entry.base_value
-                if label := self._entry_label(calc, p, entry):
+                label = self._entry_label(calc, p, entry)
+                note = self._source_note(calc, p)
+                if label or note:
                     # A copy of an applied or derived value keeps its citation, or its table,
                     # so result checks see where it came from too.
                     reference = None
                     if entry.origin is EntryOrigin.FAMILY_COPY:
                         copied = entry.applied or entry.copied_from
                         reference = None if copied is None else _reference_of(copied)
-                    labels[p.key] = InputSource(SourceKind.EXPLICIT, label, reference=reference)
+                    labels[p.key] = InputSource(
+                        SourceKind.EXPLICIT, label, reference=reference, note=note
+                    )
                 if entry.origin is EntryOrigin.FAMILY_COPY:
                     source = entry.copied_from or entry.applied
                     if source is not None and source.note is not None:
@@ -1571,6 +1637,9 @@ class MainWindow(QMainWindow):
                 else None
             )
             edit.set_echo(None if typed is None else echo(typed, self.prefs))
+            has_own = entry is not None and not self._inherits(calc, p)
+            if source_problem := self._refresh_source(calc, p, own=has_own):
+                problems.append(source_problem)
             fix_row, fix_note, fix_button = self.unit_fixes[key]
             fix = None if pending is None else self._unit_fix(p, pending)
             fix_row.setVisible(fix is not None)
@@ -1600,6 +1669,30 @@ class MainWindow(QMainWindow):
             note.setText(text)
             note.setVisible(bool(text))
         return problems
+
+    def _refresh_source(self, calc: Calculator, p: Param, *, own: bool) -> str | None:
+        """Show a field's Source button and note; return why its note can't be kept.
+
+        A field with no value of its own, inheriting or on its default, has nothing for a
+        note to go with, so its button is off and its note hidden, its text kept.
+        """
+        button, note = self.source_fields[p.key]
+        button.setEnabled(own)
+        button.setToolTip(
+            "Note where this value comes from, shown in the work and the JSON."
+            if own
+            else "Give this input a value of its own to note where it comes from."
+        )
+        shown = own and button.isChecked()
+        note.setVisible(shown)
+        problem = None
+        if shown:
+            try:
+                checked_note(self.source_notes.get((calc.id, p.key), ""))
+            except InputError as exc:
+                problem = f"{p.label} source: {exc}"
+        _set_outline(note, error_outline() if problem else None)
+        return problem
 
     def recompute(self) -> None:
         """Run the calculator on the form's values, and show the result or the input errors.

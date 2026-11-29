@@ -10,8 +10,8 @@ All notable changes are recorded here. The format follows
 - **A source note on any value you enter** (KI-035): `caddcalc run … --source "E=AISC
   360-22, §A3"` puts your note of where an input came from beside it, in the inputs list
   ("entered, source: AISC 360-22, §A3") and in `--json` as its `source.note`. Any
-  calculator, any input you give; one line, at most 120 characters; never saved. The
-  desktop app's field for it follows.
+  calculator, any input you give; one line, at most 120 characters; never saved. In the
+  desktop app, a typed field's **Source** button opens the same note under it.
 - **Beam checks** (ADR-0026 §3), in the Structural members family: a cantilever with an end
   load or a uniform load, and a simple span with a point load anywhere or a uniform load.
   Each gives the greatest moment and shear, the bending stress, the deflection and where

@@ -116,8 +116,8 @@ allowable have no default:** the result waits until you enter both, so the ratio
 compares against a value nobody gave. The span, load and section start with illustrative
 values only. The smaller S gives the greatest stress; for an unsymmetric section, run it
 once with each face's S. Give each its source note, so the result says where it came
-from: `--source "E=…"` on the command line today, and a field in the desktop app to come
-(KI-035). **The stress ratio is a number,
+from: the field's **Source** button in the desktop app, or `--source "E=…"` on the
+command line. **The stress ratio is a number,
 never a verdict:** it compares σ with the allowable you gave, and says nothing about
 whether the member is adequate. That's a licensed engineer's call.
 

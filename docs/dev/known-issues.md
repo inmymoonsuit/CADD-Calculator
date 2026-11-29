@@ -9,23 +9,6 @@ or missing safeguard. **Low** means a limitation or cosmetic problem.
 
 ## Open
 
-### KI-035: A beam's E and allowable carry no source in the result (Medium)
-
-* **What.** ADR-0026 §3 has E and the allowable stress entered "each with its source".
-  A beam check takes both as numbers: the result, its work and its JSON give them as
-  entered, with no record of the handbook, code or report they came from.
-* **Why it matters.** An engineer reading a beam check can't tell where its E and its
-  allowable came from, and the stress ratio is only as good as the allowable.
-* **For now.** Neither has a default, so a run waits for the user's own. The engine and the
-  command line carry a source note on any entered input (`InputSource.note`, `--source
-  NAME=TEXT`), shown beside the input and in the JSON; the desktop app's field for it is
-  the slice's second part. This entry is resolved when that lands.
-* **Fix.** To be fixed by the input-source slice, before wind. The maintainer decided on
-  2026-11-29 to merge the beams with this entry, then build one source note for any typed
-  input: a field in the GUI and an option on the command line, shown in the work and the
-  JSON. Its slot is `InputSource.label` (ADR-0013 §5); wind's seven coefficients
-  (ADR-0026 §4) use it too.
-
 ### KI-034: Qt finds no plugins under a folder whose name has a comma (Low, worked around)
 
 * **Symptom.** Under `H:\_01_Work, Projects, and Development\…`, every start of Qt showed
@@ -314,6 +297,19 @@ gives a leg and an area of 0, its sine under the doubles' range (the cloud revie
 PR #2, in the code before it too).
 
 ## Resolved
+
+### KI-035: A beam's E and allowable carried no source in the result (resolved 2026-11-29)
+
+* **Symptom.** ADR-0026 §3 has E and the allowable stress entered "each with its source",
+  but a beam check took both as numbers: the result, its work and its JSON gave them as
+  entered, with no record of the handbook, code or report they came from.
+* **Fix.** The maintainer decided on 2026-11-29 on one source note for any typed input,
+  before wind. `InputSource.note`, beside its `label`, carries it, checked by
+  `core.checked_note`; `describe_source` shows it in the work ("entered, source: AISC
+  360-22, §A3") and the JSON gives it as `source.note`. The command line takes
+  `--source NAME=TEXT`; in the desktop app, a field's **Source** button opens the note
+  under it. Both are for the session only. ADR-0013's 2026-11-29 amendment has the design;
+  `tests/test_sources.py` and `tests/test_source_notes.py` cover it.
 
 ### KI-033: A family settings page could fail to build, at random (resolved 2026-10-27)
 

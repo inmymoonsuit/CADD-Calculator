@@ -35,6 +35,10 @@ uv run caddcalc-gui
   `1/8`, `1-3/16`, `2 × 1 3/16`. Results update as you type, and invalid fields are
   outlined in red. A unit typed into the field, such as `3 mm`, is refused, with a
   button that moves it into the picker. See [Units and precision](units-and-precision.md).
+* A value you type can say where it came from: its **Source** button opens a note under
+  the field, such as `AISC 360-22, §A3`, shown beside the input in the work. It's one
+  line of at most 120 characters, kept for the session only. The button is off while the
+  field takes a family value or its default, since there's no value of yours to note.
 * Switching a picker re-reads the number you typed in the new unit, so `25` stays 25,
   now in millimeters; switching back is the undo. A value you didn't type, such as a
   default, keeps its size and is shown converted. Your first switch of a length's
