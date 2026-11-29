@@ -79,3 +79,18 @@ caddcalc.cli ──▶ caddcalc.gui ──▶ caddcalc.preferences ──▶ cad
   allows the indirect import through `caddcalc gui`, which starts the GUI.
 * The import-linter contracts, `docs/dev/architecture.md`, and guidelines §1 change in
   the commit that adds the package (ADR-0025's E1), since they describe the code.
+
+### 2026-11-29: a libraries layer (ADR-0027)
+
+With ADR-0027 accepted, `caddcalc.libraries` sits between the calculators and core:
+
+```
+caddcalc.cli ──▶ caddcalc.gui ──▶ caddcalc.preferences ──▶ caddcalc.calculators ──▶ caddcalc.libraries ──▶ caddcalc.core
+```
+
+* It holds reference content and its definitions (materials, gauges; later threads and
+  fasteners), standard library only and Qt-free, and imports only `core`.
+* `core.refdata` keeps the mechanism, and gains the typed definitions the libraries use
+  (ADR-0027 §2). Core still holds no data of its own.
+* The import-linter contracts, `docs/dev/architecture.md` and guidelines §1 change in the
+  commit that adds the package, since they describe the code.

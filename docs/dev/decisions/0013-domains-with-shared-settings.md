@@ -466,3 +466,14 @@ work and JSON)". The engine and the command line, as built:
 * **`checked_note`** refuses a lone surrogate too (category Cs), as POSIX argv's
   `surrogateescape` makes of bytes that aren't UTF-8, which can't be printed or written as
   JSON (S&R's review).
+
+### 2026-11-29: library values in the derived slot (ADR-0027)
+
+With ADR-0027 accepted, §4's "derived" slot is fed by the shared libraries too, not only
+by Sheet Metal's own tables: a family's choice (a material and its conditions) resolves a
+library value into a shared setting, with its `InputSource` `DERIVED` and the table, its
+version and the value's source in `reference` (§5), so the result cites the library's
+version. The built-in source's value fills the slot; a plugin's value for the same
+property is a separate source the user selects, never substituted by load order (ADR-0027
+§5). An explicit value still wins, and a material with no value for a property a
+method reads gives §6's `no_applicable_value` note, the field taking an entered value.

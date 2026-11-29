@@ -12,6 +12,9 @@ All notable changes are recorded here. The format follows
   ("entered, source: AISC 360-22, §A3") and in `--json` as its `source.note`. Any
   calculator, any input you give; one line, at most 120 characters; never saved. In the
   desktop app, a typed field's **Source** button opens the same note under it.
+- ADR-0027 (shared reference libraries, in their own layer), accepted, is in
+  `docs/dev/decisions/`, with amendments to ADR-0003, ADR-0006, ADR-0013, ADR-0014 and
+  ADR-0026. Nothing is built yet.
 - **Beam checks** (ADR-0026 §3), in the Structural members family: a cantilever with an end
   load or a uniform load, and a simple span with a point load anywhere or a uniform load.
   Each gives the greatest moment and shear, the bending stress, the deflection and where

@@ -39,3 +39,4 @@ Start from [template.md](template.md). Number sequentially and never reuse numbe
 | [0024](0024-units-on-fields.md) | Units on fields | Accepted; built (stops 1–3) |
 | [0025](0025-saved-preferences.md) | Saved preferences, starting with light and dark | Accepted; built (the pilot) |
 | [0026](0026-structural-members-and-loads.md) | Structural members and loads: section properties, beam checks and ASCE 7 wind | Accepted; section properties and beam checks built |
+| [0027](0027-shared-reference-libraries.md) | Shared reference libraries, in their own layer | Accepted; not yet built |

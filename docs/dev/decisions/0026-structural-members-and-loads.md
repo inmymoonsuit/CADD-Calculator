@@ -408,3 +408,18 @@ between steps 4 and 5, before wind.
   input-source slice, before wind. The maintainer decided that day: merge the beams with
   the KI entry, then build one source note for any typed input, with a GUI field and a CLI
   option, shown in the work and the JSON (ADR-0013, amendments).
+
+### 2026-11-29: the beams read E from the library (ADR-0027)
+
+With ADR-0027 accepted, §5's "E (and G) join it later" is planned:
+
+* **Structural members gains a material choice,** as Sheet Metal has, from the shared
+  library, and E becomes its shared setting, derived from the material and its conditions
+  (ADR-0027 §5; ADR-0013 §4's derived slot). Each beam's elastic method declares
+  `reads=(materials.E,)`.
+* **E stays enterable,** and keeps no default: with no material chosen, or one with no E,
+  the run waits for the user's own value, with `no_applicable_value` where a chosen
+  material has none.
+* **The allowable stays an input** with its source note (KI-035's slice): 5J's strengths are
+  a material's, not a code's allowable stress, and never fill it.
+* G joins when a calculator reads it, such as a torsion check.

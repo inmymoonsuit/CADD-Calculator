@@ -1193,3 +1193,23 @@ With ADR-0026 accepted (2026-11-29):
 * **An allowable stress never joins it:** it depends on the design code and method, not
   only on the material, so it stays an input with its source.
 * The phase-2 schema, the precedence rule and the derived-value provenance stand.
+
+### 2026-11-29: the shared libraries' home and schema (ADR-0027)
+
+With ADR-0027 accepted, this ADR's reference data moves and grows:
+
+* **Its home:** `materials.toml` and `gauges.toml`, their loaders and `REFERENCE_TABLES` move
+  from Sheet Metal into the new `caddcalc.libraries` layer (ADR-0027 §1, §3; Q3 moves the
+  gauges now). Sheet Metal keeps its domain, choices, checks and wording. This settles
+  where the table lives, which the amendment above left open.
+* **Typed definitions in §1's mechanism:** `core.refdata` gains `PropertyDef`,
+  `ConditionDef` and two table kinds, a property set and a catalog; the loader checks every
+  value's property, unit, conditions and basis against them (ADR-0027 §2).
+* **§1's `Basis`** gains `B_BASIS` and `S_BASIS`, MIL-HDBK-5J's terms.
+* **§3's materials** gain conditions for product form and grain direction (L, LT), beside
+  temper and the thickness band, and the data of ADR-0027 §8: 6061's T4/T451 and
+  T6/T62/T651 strengths, 5052's O, H32 and H34 at S-basis, and E, Ec, G, μ and density, all
+  from MIL-HDBK-5J; AC 43.13-1B's bend radii for all six tempers. 6061-O keeps bend radii
+  only. No α (Q2) and no TO 1-1A-9 typical strength (Q1).
+* **M4 stands** for every library: all sources shown, checks on the conservative value.
+* **An allowable stress still never joins.**
