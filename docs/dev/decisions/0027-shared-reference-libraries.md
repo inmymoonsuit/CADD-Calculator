@@ -67,6 +67,7 @@ report, with every table and page, is S&R's "shared-libraries-research" of 2026-
 | Q1 | **MIL-HDBK-5J's A-, B- and S-basis values only.** TO 1-1A-9's "typical" strengths don't ship: their basis label is ambiguous. |
 | Q2 | **No α** until a tabulated public-domain value exists; 5J gives only curves. Users type α with its source. |
 | Q3 | **The gauge tables move into the libraries now,** with the materials: one rule for all reference data. |
+| Q4 | **Importable by CouplerCADD** (2026-11-29). The calculator may become the engineering-knowledge backbone of CouplerCADD's FEA work, so the libraries, the section properties and the units are a stable, documented Python interface another program can import, without the GUI (§7). |
 | Scope | **6061:** T4/T451 and T6/T62/T651, sheet and plate, L and LT, by thickness band; O with bend radii only, since 5J gives it no allowables. **5052:** O, H32 and H34. **E, Ec, G, μ and density** from 5J; **bend radii** from AC 43.13-1B Table 4-6. |
 
 ## Decision
@@ -195,6 +196,13 @@ caddcalc.cli ──▶ caddcalc.gui ──▶ caddcalc.preferences ──▶ cad
 * **E and G only from public-domain sources:** MIL-HDBK-5J, never MMPDS (Battelle,
   copyrighted).
 * **Every value cited,** with its basis and trust, through ADR-0014 §5's checklist.
+* **An interface another program can import (Q4).** `caddcalc.libraries`, the section
+  properties and the units registry are public surface (guidelines §1.6), importable by
+  another Python program, such as CouplerCADD's analysis code, with no Qt and no GUI.
+  Each value they return keeps its unit, basis and citation, so a caller can show where a
+  number came from. Changing them follows the public-surface rules; a test imports them
+  as an outside caller would. Heavy numerical solving stays the caller's
+  ([the Coalton note](../research/coalton-engine.md), 2026-11-29).
 
 ### 8. The data shipped (the maintainer's scope)
 
@@ -231,6 +239,8 @@ caddcalc.cli ──▶ caddcalc.gui ──▶ caddcalc.preferences ──▶ cad
 * A beam's E can come from the library, cited with its version, and still be typed.
 * A plugin can add materials or catalogs without touching the project's data or code.
 * The materials table's schema grows: conditions for direction and form, and two bases.
+* The libraries, sections and units become a contract with outside callers, CouplerCADD
+  first, so they change only by the public-surface rules.
 
 ## Alternatives considered
 

@@ -48,3 +48,28 @@ constraint-driven layouts, frame or truss analysis, large least-squares fits. Th
 coalton-linalg or the solver core as CouplerCADD does (Python the reference, the engine
 optional, a hand-back when it can't answer), with an ADR. None of today's calculators or
 the roadmap's next families (tolerancing, fasteners, piping offsets) is in that class.
+
+## Re-evaluated (2026-11-29)
+
+The maintainer asked whether the wider scope (structural members, ASCE 7 wind, a shared
+materials library, and the prospect of serving CouplerCADD's FEA work) changes this. It
+doesn't, for the calculator's own engine:
+
+* **Still closed-form.** Section properties, beam checks, wind, embedment, tolerance
+  stacks and thermal expansion each take microseconds; the materials library is data.
+  The first matrix calculators that might follow (a continuous beam, a small truss or
+  frame) have tens of unknowns, which pure Python solves at once.
+* **The costs stand:** about 74 MB more download, a process of about 230 MB, and SBCL
+  proven on Windows only, for an app with installers on every platform.
+* **The division of labour, made explicit:** CouplerCADD owns heavy solving (large FEA
+  meshes, sparse stiffness systems, buckling eigenvalues, least squares), which is what
+  [coalton-linalg](https://github.com/inmymoonsuit/coalton-linalg) provides;
+  [coalton-geometry](https://github.com/inmymoonsuit/coalton-geometry)'s splines and
+  nearest points serve CAD geometry, not these calculators. The calculator is the
+  engineering-knowledge layer: materials, sections, units, code-edition methods,
+  provenance and verification, in plain Python that CouplerCADD can import (ADR-0027,
+  Q4).
+
+**Revisit when,** sharpened: a calculator whose problem size outgrows pure Python, not
+merely one that uses a matrix. Then attach coalton-linalg as CouplerCADD does (Python
+the reference, the engine optional, a hand-back when it can't answer), with an ADR.
