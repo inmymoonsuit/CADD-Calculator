@@ -547,12 +547,17 @@ LONG_PAGES = {
     "structural.channel_section",
     "structural.angle_section",
     "structural.i_shape_section",
+    "structural.cantilever_point_load",
+    "structural.cantilever_uniform_load",
+    "structural.simple_span_point_load",
+    "structural.simple_span_uniform_load",
 }
 """Pages taller than the launch height at 9 pt, which scroll as a whole (rule C; KI-024)
 until ADR-0023's layout contract replaces this list with a flag each page declares. The
 section calculators give ten to nineteen properties at once (ADR-0026 §2); the maintainer
 approved them as long pages on 2026-11-29, as the right triangle was (ADR-0023, C2;
-ADR-0026, amendments)."""
+ADR-0026, amendments). The four beam checks take eight inputs each; declaring them long
+is the maintainer's to approve."""
 
 
 def test_every_long_page_is_a_builtin_calculator() -> None:

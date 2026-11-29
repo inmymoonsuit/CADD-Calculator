@@ -11,6 +11,7 @@ SP 811 = NIST Special Publication 811, 2008 Edition, Appendix B.8; it's public d
 only its factors are used here.
 LibreTexts = Baker & Haynes, Engineering Statics: Open and Interactive, §10.4 (CC BY-NC-SA
 4.0): only its numbers are used, as cited facts.
+SkyCiv = a commercial tutorial's worked example: only its numbers are used, as cited facts.
 """
 
 from __future__ import annotations
@@ -35,8 +36,8 @@ from caddcalc.calculators.sheet_metal import (
     TruncatedConeLayout,
 )
 from caddcalc.calculators.sheet_metal.common import EDD5_BEND_ALLOWANCE, MH31_FIG13
-from caddcalc.calculators.structural import IShapeSection
-from caddcalc.calculators.structural.common import LIBRETEXTS_I_SHAPE
+from caddcalc.calculators.structural import IShapeSection, SimpleSpanUniformLoad
+from caddcalc.calculators.structural.common import LIBRETEXTS_I_SHAPE, SKYCIV_UNIFORM
 from caddcalc.core import Calculator, Dimension, Reference, Verification, parse_quantity
 from caddcalc.core.formatting import (
     CopyForm,
@@ -200,6 +201,25 @@ def test_libretexts_10_4_1_i_shape() -> None:
     assert result.outputs["ix"] / inch4 == printed(226, 0)
 
 
+def test_skyciv_simple_span_uniform_load_deflection() -> None:
+    """SkyCiv's worked example: a simply supported span of 10 m under 10 kN/m.
+
+    With E 200 GPa and I 0.0015 m⁴, its midspan deflection is 4.34 mm, printed to the
+    hundredth of a millimetre. The section modulus and allowable don't enter it.
+    """
+    result = SimpleSpanUniformLoad().run(
+        {
+            "span": parse_quantity("10", Dimension.LENGTH, "m"),
+            "load": parse_quantity("10", Dimension.FORCE_PER_LENGTH, "kN/m"),
+            "modulus": parse_quantity("200", Dimension.STRESS, "GPa"),
+            "inertia": 0.0015 * 1000.0**4,  # m⁴ in mm⁴, the base unit
+            "section_modulus": 1.0,
+            "allowable": 1.0,
+        }
+    )
+    assert result.outputs["deflection"] == printed(4.34, 2)
+
+
 VERIFIED: dict[tuple[str, str], tuple[str, Reference, str]] = {
     ("sheet_metal.bend_allowance", "course"): (
         "test_mh31_fig13_soft_steel_part",
@@ -239,19 +259,26 @@ VERIFIED: dict[tuple[str, str], tuple[str, Reference, str]] = {
         LIBRETEXTS_I_SHAPE,
         "for Ix",
     ),
+    ("structural.simple_span_uniform_load", "elastic"): (
+        "test_skyciv_simple_span_uniform_load_deflection",
+        SKYCIV_UNIFORM,
+        "for δ",
+    ),
 }
 """Each verified method, by calculator: the test of the published worked example that runs
 through that calculator, the method's reference to its source, and the scope its status
 writes, which is all the example covers (ADR-0010, amendments). No other method is
 verified: the cones (KI-001, KI-007), the V-die rules (KI-003, KI-004), the fixed
 K-factor's flat length of a segment, the Geometry calculators, and every section but the
-I-shape's Ix have no such example (ADR-0026, Q1)."""
+I-shape's Ix, and every beam but the uniformly loaded simple span's δ have no such example
+(ADR-0026, Q1)."""
 
 LOCATED = {
     MH31_FIG13: ("13", "Fig. 13,"),
     EDD5_BEND_ALLOWANCE: ("19.12", "Fig. 19.12,"),
     SP811_B8: ("B.8", "Appendix B.8,"),
     LIBRETEXTS_I_SHAPE: ("10.4.1", "Example 10.4.1,"),
+    SKYCIV_UNIFORM: ("uniform load", "SkyCiv's worked example,"),
 }
 """Where each source's example is: in its citation, and as its method's note names it."""
 

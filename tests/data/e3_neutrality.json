@@ -9518,6 +9518,1132 @@ null,
 "structural.angle_section|as_drawn|mm|.|x100.0 thickness": {
 "sha256": "b25bbf24c7e85e45984d6b0be1e019448bd60dc701f76a8ade02bb1d655b6199"
 },
+"structural.cantilever_point_load|elastic|in|,|defaults": {
+"inputs": {
+"allowable": "24,0 ksi",
+"inertia": "10,0000 in⁴",
+"load": "500,000 lbf",
+"modulus": "29000,0 ksi",
+"section_modulus": "3,00000 in³",
+"span": "60,0000 in"
+},
+"method_notes": [
+"Euler-Bernoulli small deflection of a prismatic beam: shear deformation is left out, which matters for a short, deep beam and for wood (the Wood Handbook's Eq. 9-2 adds a term for it).",
+"Bending is about a principal axis of the section only; an angle bent about another axis bends both ways at once, which this doesn't model.",
+"E, I, S and the allowable stress are yours to enter, each from a source you cite. The stress ratio is σ over that allowable: a number to compare, not a pass or a fail.",
+"Not verified: no published worked example runs through this calculator in the tests yet (ADR-0010). Each step is checked against its exact value, and the shape's area, centroid, second moments and plastic moduli against the drawn shape integrated numerically, in the tests (ADR-0026, Q1)."
+],
+"notes": [],
+"outputs": {
+"deflection": {
+"copies": {
+"full": "0.124137931",
+"shown": "0,1241",
+"value": "0.1241",
+"with_unit": "0.1241 in"
+},
+"shown": "0,1241 in",
+"spoken": "0,1241 inches"
+},
+"moment": {
+"copies": {
+"full": "30000",
+"shown": "30000,0",
+"value": "30000.0",
+"with_unit": "30000.0 lbf·in"
+},
+"shown": "30000,0 lbf·in",
+"spoken": "30000,0 pound-force inches"
+},
+"ratio": {
+"copies": {
+"full": "0.4166666667",
+"shown": "0,4167",
+"value": "0.4167",
+"with_unit": "0.4167"
+},
+"shown": "0,4167",
+"spoken": "0,4167"
+},
+"shear": {
+"copies": {
+"full": "500",
+"shown": "500,000",
+"value": "500.000",
+"with_unit": "500.000 lbf"
+},
+"shown": "500,000 lbf",
+"spoken": "500,000 pounds-force"
+},
+"stress": {
+"copies": {
+"full": "10",
+"shown": "10,0",
+"value": "10.0",
+"with_unit": "10.0 ksi"
+},
+"shown": "10,0 ksi",
+"spoken": "10,0 kips per square inch"
+}
+},
+"steps": [
+[
+"P·L",
+"500,000·60,0000",
+"30000,0 lbf·in"
+],
+[
+"P",
+"500,000",
+"500,000 lbf"
+],
+[
+"M/S",
+"30000,0/3,00000",
+"10,0 ksi"
+],
+[
+"sigma/Fa",
+"10,0/24,0",
+"0,4167"
+],
+[
+"P·L^3/(3·E·I)",
+"500,000·60,0000^3/(3·29000,0·10,0000)",
+"0,1241 in"
+]
+],
+"tsv": "M\tMaximum moment\t30000,0\tlbf·in\nV\tMaximum shear\t500,000\tlbf\nsigma\tBending stress\t10,0\tksi\nratio\tStress ratio\t0,4167\t\ndelta\tMaximum deflection\t0,1241\tin\n"
+},
+"structural.cantilever_point_load|elastic|in|,|low allowable": {
+"error": "Allowable stress (Fa) must be greater than 0 ksi"
+},
+"structural.cantilever_point_load|elastic|in|,|low inertia": {
+"error": "Second moment of area (I) must be greater than 0 in⁴"
+},
+"structural.cantilever_point_load|elastic|in|,|low load": {
+"error": "Point load (P) must be greater than 0 lbf"
+},
+"structural.cantilever_point_load|elastic|in|,|low modulus": {
+"error": "Elastic modulus (E) must be greater than 0 ksi"
+},
+"structural.cantilever_point_load|elastic|in|,|low section_modulus": {
+"error": "Section modulus (S) must be greater than 0 in³"
+},
+"structural.cantilever_point_load|elastic|in|,|low span": {
+"error": "Span (L) must be greater than 0 in"
+},
+"structural.cantilever_point_load|elastic|in|,|x0.01 allowable": {
+"sha256": "9691c280d0871d35fffb1e14321cc0f824c98bed33d1382f3d600d992470d50c"
+},
+"structural.cantilever_point_load|elastic|in|,|x0.01 inertia": {
+"sha256": "f285aa8b48be987e00fef39063146ba0df053bf11db183f632fe80f4f2d31a45"
+},
+"structural.cantilever_point_load|elastic|in|,|x0.01 load": {
+"sha256": "98b08f18f425109032e450f7b69bf591d0e7e536a955248308422018e5522c1a"
+},
+"structural.cantilever_point_load|elastic|in|,|x0.01 modulus": {
+"sha256": "bbcc1b6dfddfeb32fd843143dc051950fefbcfc7152fcdd7fda23368867446fd"
+},
+"structural.cantilever_point_load|elastic|in|,|x0.01 section_modulus": {
+"sha256": "2ba4d4bdefda9032f4386461f8b45ce11c94a64eec365467548c65236d9b2b7f"
+},
+"structural.cantilever_point_load|elastic|in|,|x0.01 span": {
+"sha256": "d94e0c5d6f062c31bd2d2d3fc5f4426195b5a48e93215608fa40e2764ee8a195"
+},
+"structural.cantilever_point_load|elastic|in|,|x0.1 allowable": {
+"sha256": "e516640114d9015ad324e8be74c798e488136e17532628899915cb5135611f2c"
+},
+"structural.cantilever_point_load|elastic|in|,|x0.1 inertia": {
+"sha256": "676c016935f3878e5e149a931440a7962992fe2b81c85ff9a385d16b928bbfd2"
+},
+"structural.cantilever_point_load|elastic|in|,|x0.1 load": {
+"sha256": "4b457d3a06a9aada3be9358937f1f80656cd4ae2ad93d14333e5ad877429230f"
+},
+"structural.cantilever_point_load|elastic|in|,|x0.1 modulus": {
+"sha256": "bd16f8e6575192d43a6ef3439a69646e8c9bc9f438a9c3d50a892101f52742ba"
+},
+"structural.cantilever_point_load|elastic|in|,|x0.1 section_modulus": {
+"sha256": "842b1beb0eb6d2b99cffb152d01fd4484407b129c3985a5fbdc60a0969801454"
+},
+"structural.cantilever_point_load|elastic|in|,|x0.1 span": {
+"sha256": "deaa8de5e6655b9057c19f57d363fde8dbde00155bdf678d9023f39c4df32104"
+},
+"structural.cantilever_point_load|elastic|in|,|x10.0 allowable": {
+"sha256": "6e5acca1f30d75daa60a3fb951a21a11bff61018a60f2291d042eeb01938bb10"
+},
+"structural.cantilever_point_load|elastic|in|,|x10.0 inertia": {
+"sha256": "10105bad39226e6383c55d18122f9fb8ab43b11f7db2f9ea78c11dadec71f1a3"
+},
+"structural.cantilever_point_load|elastic|in|,|x10.0 load": {
+"sha256": "691cdb9647d643b50b1e2a8f0f8b28eebd55bdaf527bd0af74fa745b20d8537a"
+},
+"structural.cantilever_point_load|elastic|in|,|x10.0 modulus": {
+"sha256": "7b110fec5a968ad758fc2c8a94b67ec37f7ed96a3cbf87b77175bba476eab88e"
+},
+"structural.cantilever_point_load|elastic|in|,|x10.0 section_modulus": {
+"sha256": "42c424f29f241d6aee11afd1e03773274f55167b49e897053e786d4d94a8b46f"
+},
+"structural.cantilever_point_load|elastic|in|,|x10.0 span": {
+"sha256": "00e36f88f18aa4e3ef78929344ce1c61c3dd3a774ea0ea2dd78dad186c27db07"
+},
+"structural.cantilever_point_load|elastic|in|,|x100.0 allowable": {
+"sha256": "a99df23b18ce7d896e906af11e3ceffefd9a5b98559e5f832be5aed20880040c"
+},
+"structural.cantilever_point_load|elastic|in|,|x100.0 inertia": {
+"sha256": "a43c0a270a98c16cac214fbb930fa2ddefbc77a20115b69765a3798cc67d6936"
+},
+"structural.cantilever_point_load|elastic|in|,|x100.0 load": {
+"sha256": "794d001bee55654f3481811fa5d26c0766b4aea27e3b5731fb0f8ad233b8e76f"
+},
+"structural.cantilever_point_load|elastic|in|,|x100.0 modulus": {
+"sha256": "8814398efef6a97c24ea274906ea94e26b9caef696da2874bb55d3402ed0a839"
+},
+"structural.cantilever_point_load|elastic|in|,|x100.0 section_modulus": {
+"sha256": "04afe12fa3f85dc8e049688f110efaf0459e1f5c5f3604344f2b1f08fe4a3234"
+},
+"structural.cantilever_point_load|elastic|in|,|x100.0 span": {
+"sha256": "f5b66ad8b005f6d30e070daf6b96b1885ce91216b08e8225ce5f1f6a51956aeb"
+},
+"structural.cantilever_point_load|elastic|in|.|defaults": {
+"cli": "Cantilever, end load - Elastic, small deflection\n\nInputs\n  L      Span                             60.0000 in  (default)\n  P      Point load                       500.000 lbf  (default)\n  E      Elastic modulus                  29000.0 ksi  (default)\n  I      Second moment of area            10.0000 in⁴  (default)\n  S      Section modulus                  3.00000 in³  (default)\n  Fa     Allowable stress                 24.0 ksi  (default)\n\nWork\n  M = P·L\n    = 500.000·60.0000\n    = 30000.0 lbf·in\n  V = P\n    = 500.000\n    = 500.000 lbf\n  sigma = M/S\n        = 30000.0/3.00000\n        = 10.0 ksi\n  ratio = sigma/Fa\n        = 10.0/24.0\n        = 0.4167\n  delta = P·L^3/(3·E·I)\n        = 500.000·60.0000^3/(3·29000.0·10.0000)\n        = 0.1241 in\n\nResults\n  M      Maximum moment                   30000.0 lbf·in\n  V      Maximum shear                    500.000 lbf\n  sigma  Bending stress                   10.0 ksi\n  ratio  Stress ratio                     0.4167\n  delta  Maximum deflection               0.1241 in\n\nMethod status: unverified. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
+"inputs": {
+"allowable": "24.0 ksi",
+"inertia": "10.0000 in⁴",
+"load": "500.000 lbf",
+"modulus": "29000.0 ksi",
+"section_modulus": "3.00000 in³",
+"span": "60.0000 in"
+},
+"method_notes": [
+"Euler-Bernoulli small deflection of a prismatic beam: shear deformation is left out, which matters for a short, deep beam and for wood (the Wood Handbook's Eq. 9-2 adds a term for it).",
+"Bending is about a principal axis of the section only; an angle bent about another axis bends both ways at once, which this doesn't model.",
+"E, I, S and the allowable stress are yours to enter, each from a source you cite. The stress ratio is σ over that allowable: a number to compare, not a pass or a fail.",
+"Not verified: no published worked example runs through this calculator in the tests yet (ADR-0010). Each step is checked against its exact value, and the shape's area, centroid, second moments and plastic moduli against the drawn shape integrated numerically, in the tests (ADR-0026, Q1)."
+],
+"notes": [],
+"outputs": {
+"deflection": {
+"copies": {
+"full": "0.124137931",
+"shown": "0.1241",
+"value": "0.1241",
+"with_unit": "0.1241 in"
+},
+"shown": "0.1241 in",
+"spoken": "0.1241 inches"
+},
+"moment": {
+"copies": {
+"full": "30000",
+"shown": "30000.0",
+"value": "30000.0",
+"with_unit": "30000.0 lbf·in"
+},
+"shown": "30000.0 lbf·in",
+"spoken": "30000.0 pound-force inches"
+},
+"ratio": {
+"copies": {
+"full": "0.4166666667",
+"shown": "0.4167",
+"value": "0.4167",
+"with_unit": "0.4167"
+},
+"shown": "0.4167",
+"spoken": "0.4167"
+},
+"shear": {
+"copies": {
+"full": "500",
+"shown": "500.000",
+"value": "500.000",
+"with_unit": "500.000 lbf"
+},
+"shown": "500.000 lbf",
+"spoken": "500.000 pounds-force"
+},
+"stress": {
+"copies": {
+"full": "10",
+"shown": "10.0",
+"value": "10.0",
+"with_unit": "10.0 ksi"
+},
+"shown": "10.0 ksi",
+"spoken": "10.0 kips per square inch"
+}
+},
+"steps": [
+[
+"P·L",
+"500.000·60.0000",
+"30000.0 lbf·in"
+],
+[
+"P",
+"500.000",
+"500.000 lbf"
+],
+[
+"M/S",
+"30000.0/3.00000",
+"10.0 ksi"
+],
+[
+"sigma/Fa",
+"10.0/24.0",
+"0.4167"
+],
+[
+"P·L^3/(3·E·I)",
+"500.000·60.0000^3/(3·29000.0·10.0000)",
+"0.1241 in"
+]
+],
+"tsv": "M\tMaximum moment\t30000.0\tlbf·in\nV\tMaximum shear\t500.000\tlbf\nsigma\tBending stress\t10.0\tksi\nratio\tStress ratio\t0.4167\t\ndelta\tMaximum deflection\t0.1241\tin\n"
+},
+"structural.cantilever_point_load|elastic|in|.|low allowable": {
+"error": "Allowable stress (Fa) must be greater than 0 ksi"
+},
+"structural.cantilever_point_load|elastic|in|.|low inertia": {
+"error": "Second moment of area (I) must be greater than 0 in⁴"
+},
+"structural.cantilever_point_load|elastic|in|.|low load": {
+"error": "Point load (P) must be greater than 0 lbf"
+},
+"structural.cantilever_point_load|elastic|in|.|low modulus": {
+"error": "Elastic modulus (E) must be greater than 0 ksi"
+},
+"structural.cantilever_point_load|elastic|in|.|low section_modulus": {
+"error": "Section modulus (S) must be greater than 0 in³"
+},
+"structural.cantilever_point_load|elastic|in|.|low span": {
+"error": "Span (L) must be greater than 0 in"
+},
+"structural.cantilever_point_load|elastic|in|.|x0.01 allowable": {
+"sha256": "c4c4b1b698cf11f87890cec8a94ad983aba8e00d46c55177eec1a74252a60e37"
+},
+"structural.cantilever_point_load|elastic|in|.|x0.01 inertia": {
+"sha256": "8645ce70353885fd608052fcc6629ac40b82ad3ae392eebcc91a22739e239e1b"
+},
+"structural.cantilever_point_load|elastic|in|.|x0.01 load": {
+"sha256": "9443249607e73cfba3fd4b7cba1aff17206156a226f2e25fe45aecbc2630ac6b"
+},
+"structural.cantilever_point_load|elastic|in|.|x0.01 modulus": {
+"sha256": "66d5549602d3f4ff3aa34961639d92c03c52e89b2409cdd1fbacd741f3da673c"
+},
+"structural.cantilever_point_load|elastic|in|.|x0.01 section_modulus": {
+"sha256": "bc995171dfe4cdf6eb8fd2acdcd0439db28333a7044466580823efaaa2006876"
+},
+"structural.cantilever_point_load|elastic|in|.|x0.01 span": {
+"sha256": "707d0c1e92a95898b0e55c0340713610ed65b763b8ecab3b968812d3102d7d5a"
+},
+"structural.cantilever_point_load|elastic|in|.|x0.1 allowable": {
+"sha256": "c2e3ad80f521c12c55eafeaf4ee3fcfb28ea0ad770e590a307efaaa8eac5d7cf"
+},
+"structural.cantilever_point_load|elastic|in|.|x0.1 inertia": {
+"sha256": "2f9c0b24198e5b4bdfaa5566af65b60c0f5f44076c19771a1b92a82e63a973d6"
+},
+"structural.cantilever_point_load|elastic|in|.|x0.1 load": {
+"sha256": "b6414f2f072d3c5620f2e1227438d95da394a0c018906d6b59b2b73bcc70bd7f"
+},
+"structural.cantilever_point_load|elastic|in|.|x0.1 modulus": {
+"sha256": "68b4d3ac9e3ac71d03cc0cb1066dd5ab8d76b59bcee87224fa5bf9cdbe0ffaf8"
+},
+"structural.cantilever_point_load|elastic|in|.|x0.1 section_modulus": {
+"sha256": "e796820bc18fdce81853f879e3c3f59817ea8686d257e58c36316c0c2e7b5ccd"
+},
+"structural.cantilever_point_load|elastic|in|.|x0.1 span": {
+"sha256": "87855e3cf0d502aadff67b67fe0a3562ddcd6ec342dd73d69c60478c35744041"
+},
+"structural.cantilever_point_load|elastic|in|.|x10.0 allowable": {
+"sha256": "f9e72bd4c2376e45d46efd1152615f77f56945d98188f05d544ff88a83602d13"
+},
+"structural.cantilever_point_load|elastic|in|.|x10.0 inertia": {
+"sha256": "f5f58f1a3101285fb7f0ac04960baa2cbdab78c7e355d3a5fd876a7ce6a497e6"
+},
+"structural.cantilever_point_load|elastic|in|.|x10.0 load": {
+"sha256": "562e63cddf795c09184ef255e38193424890f67888a39f7def1459439ef82aee"
+},
+"structural.cantilever_point_load|elastic|in|.|x10.0 modulus": {
+"sha256": "0d03e03c58e927b3d43fb0c968e7eba62883672e1a6b41fd7fd63ea2e4b249aa"
+},
+"structural.cantilever_point_load|elastic|in|.|x10.0 section_modulus": {
+"sha256": "aaa58595bc0053d8ea1747713bc28781ad63ddc10da91694169a7477c49bcbf6"
+},
+"structural.cantilever_point_load|elastic|in|.|x10.0 span": {
+"sha256": "7d7d9341a8cc9df7e23e40ac2a4303f91d6b39e47e7a02b2b92592cc96a9b836"
+},
+"structural.cantilever_point_load|elastic|in|.|x100.0 allowable": {
+"sha256": "3a37e479bbf4687ffaf0057f1453b98458a008bec3a52708800b0167850aa759"
+},
+"structural.cantilever_point_load|elastic|in|.|x100.0 inertia": {
+"sha256": "060c67175d653c111ca2c9667c6f7c8abf9269e469ada42bf347cc0bdafcc6ec"
+},
+"structural.cantilever_point_load|elastic|in|.|x100.0 load": {
+"sha256": "55e0dc5820eaad6e556976db8084df9358f4a8115d50eee3aa059fc5c395fc69"
+},
+"structural.cantilever_point_load|elastic|in|.|x100.0 modulus": {
+"sha256": "bf87b67e1244e00a33008e3c1805339546b68ef1ebdd32e34b3ab315624d6450"
+},
+"structural.cantilever_point_load|elastic|in|.|x100.0 section_modulus": {
+"sha256": "df48e66b89902d7aa090d929ea9ac2a0bc1b0b1466b49d47d3c19e9c1910091b"
+},
+"structural.cantilever_point_load|elastic|in|.|x100.0 span": {
+"sha256": "a44f8a2a995c49de801b6848af0ef55e881b0cefb5a20427ddb3b7b718fb2952"
+},
+"structural.cantilever_point_load|elastic|mm|.|defaults": {
+"cli": "Cantilever, end load - Elastic, small deflection\n\nInputs\n  L      Span                             1524.0000 mm  (default)\n  P      Point load                       2224.11 N  (default)\n  E      Elastic modulus                  199948.0 MPa  (default)\n  I      Second moment of area            4162310 mm⁴  (default)\n  S      Section modulus                  49161.2 mm³  (default)\n  Fa     Allowable stress                 165.5 MPa  (default)\n\nWork\n  M = P·L\n    = 2224.11·1524.0000\n    = 3389540 N·mm\n  V = P\n    = 2224.11\n    = 2224.11 N\n  sigma = M/S\n        = 3389540/49161.2\n        = 68.9 MPa\n  ratio = sigma/Fa\n        = 68.9/165.5\n        = 0.4167\n  delta = P·L^3/(3·E·I)\n        = 2224.11·1524.0000^3/(3·199948.0·4162310)\n        = 3.1531 mm\n\nResults\n  M      Maximum moment                   3389540 N·mm\n  V      Maximum shear                    2224.11 N\n  sigma  Bending stress                   68.9 MPa\n  ratio  Stress ratio                     0.4167\n  delta  Maximum deflection               3.1531 mm\n\nMethod status: unverified. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
+"inputs": {
+"allowable": "165.5 MPa",
+"inertia": "4162310 mm⁴",
+"load": "2224.11 N",
+"modulus": "199948.0 MPa",
+"section_modulus": "49161.2 mm³",
+"span": "1524.0000 mm"
+},
+"method_notes": [
+"Euler-Bernoulli small deflection of a prismatic beam: shear deformation is left out, which matters for a short, deep beam and for wood (the Wood Handbook's Eq. 9-2 adds a term for it).",
+"Bending is about a principal axis of the section only; an angle bent about another axis bends both ways at once, which this doesn't model.",
+"E, I, S and the allowable stress are yours to enter, each from a source you cite. The stress ratio is σ over that allowable: a number to compare, not a pass or a fail.",
+"Not verified: no published worked example runs through this calculator in the tests yet (ADR-0010). Each step is checked against its exact value, and the shape's area, centroid, second moments and plastic moduli against the drawn shape integrated numerically, in the tests (ADR-0026, Q1)."
+],
+"notes": [],
+"outputs": {
+"deflection": {
+"copies": {
+"full": "3.153103448",
+"shown": "3.1531",
+"value": "3.1531",
+"with_unit": "3.1531 mm"
+},
+"shown": "3.1531 mm",
+"spoken": "3.1531 millimeters"
+},
+"moment": {
+"copies": {
+"full": "3389544.871",
+"shown": "3389540",
+"value": "3389540",
+"with_unit": "3389540 N·mm"
+},
+"shown": "3389540 N·mm",
+"spoken": "3389540 newton millimeters"
+},
+"ratio": {
+"copies": {
+"full": "0.4166666667",
+"shown": "0.4167",
+"value": "0.4167",
+"with_unit": "0.4167"
+},
+"shown": "0.4167",
+"spoken": "0.4167"
+},
+"shear": {
+"copies": {
+"full": "2224.110808",
+"shown": "2224.11",
+"value": "2224.11",
+"with_unit": "2224.11 N"
+},
+"shown": "2224.11 N",
+"spoken": "2224.11 newtons"
+},
+"stress": {
+"copies": {
+"full": "68.94757293",
+"shown": "68.9",
+"value": "68.9",
+"with_unit": "68.9 MPa"
+},
+"shown": "68.9 MPa",
+"spoken": "68.9 megapascals"
+}
+},
+"steps": [
+[
+"P·L",
+"2224.11·1524.0000",
+"3389540 N·mm"
+],
+[
+"P",
+"2224.11",
+"2224.11 N"
+],
+[
+"M/S",
+"3389540/49161.2",
+"68.9 MPa"
+],
+[
+"sigma/Fa",
+"68.9/165.5",
+"0.4167"
+],
+[
+"P·L^3/(3·E·I)",
+"2224.11·1524.0000^3/(3·199948.0·4162310)",
+"3.1531 mm"
+]
+],
+"tsv": "M\tMaximum moment\t3389540\tN·mm\nV\tMaximum shear\t2224.11\tN\nsigma\tBending stress\t68.9\tMPa\nratio\tStress ratio\t0.4167\t\ndelta\tMaximum deflection\t3.1531\tmm\n"
+},
+"structural.cantilever_point_load|elastic|mm|.|low allowable": {
+"error": "Allowable stress (Fa) must be greater than 0 MPa"
+},
+"structural.cantilever_point_load|elastic|mm|.|low inertia": {
+"error": "Second moment of area (I) must be greater than 0 mm⁴"
+},
+"structural.cantilever_point_load|elastic|mm|.|low load": {
+"error": "Point load (P) must be greater than 0 N"
+},
+"structural.cantilever_point_load|elastic|mm|.|low modulus": {
+"error": "Elastic modulus (E) must be greater than 0 MPa"
+},
+"structural.cantilever_point_load|elastic|mm|.|low section_modulus": {
+"error": "Section modulus (S) must be greater than 0 mm³"
+},
+"structural.cantilever_point_load|elastic|mm|.|low span": {
+"error": "Span (L) must be greater than 0 mm"
+},
+"structural.cantilever_point_load|elastic|mm|.|x0.01 allowable": {
+"sha256": "39dcd1dc283e802fc445172683896dab276d11d37e3a65c33e6e6b0972c46c18"
+},
+"structural.cantilever_point_load|elastic|mm|.|x0.01 inertia": {
+"sha256": "0c1a3308a2ae77d19076b4b16f0f9eb669b99e479836c1a20d18f3b85acd3d13"
+},
+"structural.cantilever_point_load|elastic|mm|.|x0.01 load": {
+"sha256": "33db50949c71b56d9b7a4f5c84476e6c9a066a7f7f4cc9ffae1bfe6f8171401f"
+},
+"structural.cantilever_point_load|elastic|mm|.|x0.01 modulus": {
+"sha256": "a71bc818f2bc92b854b41f2b9ef2e7c263e1b8a78d48b9ba0f6236fea8602521"
+},
+"structural.cantilever_point_load|elastic|mm|.|x0.01 section_modulus": {
+"sha256": "12bd8a4f00c57b58585627af64584786a40642f358557669db89dc368940c7cf"
+},
+"structural.cantilever_point_load|elastic|mm|.|x0.01 span": {
+"sha256": "6e5589f4969686ddfdde880f3f81b7c95c2524bb7734c75ec471b1dbfd5dd4df"
+},
+"structural.cantilever_point_load|elastic|mm|.|x0.1 allowable": {
+"sha256": "3ec99ce16a5d2c2bec0607379d5171f8348d640f8aaf3f542aa77067fce21a68"
+},
+"structural.cantilever_point_load|elastic|mm|.|x0.1 inertia": {
+"sha256": "5c58331cbd422c9c92e45812b636e4dee4a63af649c62d45c868b4e7565497ff"
+},
+"structural.cantilever_point_load|elastic|mm|.|x0.1 load": {
+"sha256": "2bcdc0d8e78e3896cac56dc92e1d6642cff36ee1eff5ac73dbc270e89cfc18d2"
+},
+"structural.cantilever_point_load|elastic|mm|.|x0.1 modulus": {
+"sha256": "e5fd542e3a9824d5bf7a6823e649f0dbc9ec5fcd89f21ba21a45bbb907b6a0d8"
+},
+"structural.cantilever_point_load|elastic|mm|.|x0.1 section_modulus": {
+"sha256": "03bef76c03a3e3a77145db6cfca5ae100f05db82b7553cac734ad8d20d1d527c"
+},
+"structural.cantilever_point_load|elastic|mm|.|x0.1 span": {
+"sha256": "2072bc65bc0223b693a6393f45935b26af77cc1866440831427cd13cc053786b"
+},
+"structural.cantilever_point_load|elastic|mm|.|x10.0 allowable": {
+"sha256": "8100f9625a351a6c32039e692186b2fac62cfee87a0fbecde7e0a9965526dad4"
+},
+"structural.cantilever_point_load|elastic|mm|.|x10.0 inertia": {
+"sha256": "f442c17563d6d434c2ad19eb1b19ccfb0e59bc2855b07e72d9566725df503099"
+},
+"structural.cantilever_point_load|elastic|mm|.|x10.0 load": {
+"sha256": "51763dda3089f115cfa1f6d189d2e17b3b42e5193129015ff96ed3a6d7b84f7f"
+},
+"structural.cantilever_point_load|elastic|mm|.|x10.0 modulus": {
+"sha256": "591c2b44e6b4d21e1355da5c746f04fad141311e9729090cf2c47c12ecbc5026"
+},
+"structural.cantilever_point_load|elastic|mm|.|x10.0 section_modulus": {
+"sha256": "aea3df0d9f932403a38b27f15155ef6a46d361e293fe40bf63ac13860ea51751"
+},
+"structural.cantilever_point_load|elastic|mm|.|x10.0 span": {
+"sha256": "0d9d3455e2bcc5e9a639670ef83367df0666f0e0b56740f05a54e023a167a765"
+},
+"structural.cantilever_point_load|elastic|mm|.|x100.0 allowable": {
+"sha256": "0101e637bbf83dc3b84d2c9e3195e0006412811c49bd7cf76e05a3a86990fd9e"
+},
+"structural.cantilever_point_load|elastic|mm|.|x100.0 inertia": {
+"sha256": "55d9190104af48475c018b3af0646f7482d323f6eeaa89a2218d6718c842e756"
+},
+"structural.cantilever_point_load|elastic|mm|.|x100.0 load": {
+"sha256": "8d1cb6710f4f32338c3209123eef89bca8364714a0c221caa24215ddf53f1871"
+},
+"structural.cantilever_point_load|elastic|mm|.|x100.0 modulus": {
+"sha256": "83c681927ccf9c1de5cdfaca75e673a931e7cb8c71c97181ab51fa0e3057df16"
+},
+"structural.cantilever_point_load|elastic|mm|.|x100.0 section_modulus": {
+"sha256": "ff761e6202aaf1a34ee64ae8696b9a679b55b20e72c8387e6a649aa6653e3cbc"
+},
+"structural.cantilever_point_load|elastic|mm|.|x100.0 span": {
+"sha256": "f579479dcb506782a645517efc73e5ec05b8069679d5aa0095a9f3046ae81d1f"
+},
+"structural.cantilever_uniform_load|elastic|in|,|defaults": {
+"inputs": {
+"allowable": "24,0 ksi",
+"inertia": "10,0000 in⁴",
+"load": "10,0000 lbf/in",
+"modulus": "29000,0 ksi",
+"section_modulus": "3,00000 in³",
+"span": "60,0000 in"
+},
+"method_notes": [
+"Euler-Bernoulli small deflection of a prismatic beam: shear deformation is left out, which matters for a short, deep beam and for wood (the Wood Handbook's Eq. 9-2 adds a term for it).",
+"Bending is about a principal axis of the section only; an angle bent about another axis bends both ways at once, which this doesn't model.",
+"E, I, S and the allowable stress are yours to enter, each from a source you cite. The stress ratio is σ over that allowable: a number to compare, not a pass or a fail.",
+"Not verified: no published worked example runs through this calculator in the tests yet (ADR-0010). Each step is checked against its exact value, and the shape's area, centroid, second moments and plastic moduli against the drawn shape integrated numerically, in the tests (ADR-0026, Q1)."
+],
+"notes": [],
+"outputs": {
+"deflection": {
+"copies": {
+"full": "0.05586206897",
+"shown": "0,0559",
+"value": "0.0559",
+"with_unit": "0.0559 in"
+},
+"shown": "0,0559 in",
+"spoken": "0,0559 inches"
+},
+"moment": {
+"copies": {
+"full": "18000",
+"shown": "18000,0",
+"value": "18000.0",
+"with_unit": "18000.0 lbf·in"
+},
+"shown": "18000,0 lbf·in",
+"spoken": "18000,0 pound-force inches"
+},
+"ratio": {
+"copies": {
+"full": "0.25",
+"shown": "0,2500",
+"value": "0.2500",
+"with_unit": "0.2500"
+},
+"shown": "0,2500",
+"spoken": "0,2500"
+},
+"shear": {
+"copies": {
+"full": "600",
+"shown": "600,000",
+"value": "600.000",
+"with_unit": "600.000 lbf"
+},
+"shown": "600,000 lbf",
+"spoken": "600,000 pounds-force"
+},
+"stress": {
+"copies": {
+"full": "6",
+"shown": "6,0",
+"value": "6.0",
+"with_unit": "6.0 ksi"
+},
+"shown": "6,0 ksi",
+"spoken": "6,0 kips per square inch"
+}
+},
+"steps": [
+[
+"w·L^2/2",
+"10,0000·60,0000^2/2",
+"18000,0 lbf·in"
+],
+[
+"w·L",
+"10,0000·60,0000",
+"600,000 lbf"
+],
+[
+"M/S",
+"18000,0/3,00000",
+"6,0 ksi"
+],
+[
+"sigma/Fa",
+"6,0/24,0",
+"0,2500"
+],
+[
+"w·L^4/(8·E·I)",
+"10,0000·60,0000^4/(8·29000,0·10,0000)",
+"0,0559 in"
+]
+],
+"tsv": "M\tMaximum moment\t18000,0\tlbf·in\nV\tMaximum shear\t600,000\tlbf\nsigma\tBending stress\t6,0\tksi\nratio\tStress ratio\t0,2500\t\ndelta\tMaximum deflection\t0,0559\tin\n"
+},
+"structural.cantilever_uniform_load|elastic|in|,|low allowable": {
+"error": "Allowable stress (Fa) must be greater than 0 ksi"
+},
+"structural.cantilever_uniform_load|elastic|in|,|low inertia": {
+"error": "Second moment of area (I) must be greater than 0 in⁴"
+},
+"structural.cantilever_uniform_load|elastic|in|,|low load": {
+"error": "Uniform load (w) must be greater than 0 lbf/in"
+},
+"structural.cantilever_uniform_load|elastic|in|,|low modulus": {
+"error": "Elastic modulus (E) must be greater than 0 ksi"
+},
+"structural.cantilever_uniform_load|elastic|in|,|low section_modulus": {
+"error": "Section modulus (S) must be greater than 0 in³"
+},
+"structural.cantilever_uniform_load|elastic|in|,|low span": {
+"error": "Span (L) must be greater than 0 in"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x0.01 allowable": {
+"sha256": "73c2c65d05ed11d24402d2eed1153a3ff39ab1af5464331b9ce9bab4f85a0d1d"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x0.01 inertia": {
+"sha256": "3bcd8bd91670d91ca0d56a0221217904aec47e70de61909f6474c8d990bfc979"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x0.01 load": {
+"sha256": "d39aff652c85ddff2ca6c4197f311bd5aad4cf20bfb5851395516fbe55b7cb76"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x0.01 modulus": {
+"sha256": "ff87faabb94b2f72446b8780866d318035b3f005edeea9eee87deba681efceda"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x0.01 section_modulus": {
+"sha256": "f8d663985f099e471c9f3bc01cfff89980a264e0923d2635bdf52dc3f2b425eb"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x0.01 span": {
+"sha256": "c961cb013eaa89ada7c93ec5a89c084bce6c8d6931a7ce23f733c47729d7ffb3"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x0.1 allowable": {
+"sha256": "65f3773fa8f43b8123cb3ef8a9e06f0a853f7ff4d8eb464dbf45fc1f10ab48f7"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x0.1 inertia": {
+"sha256": "c26abb819f0392ed70270458534c511d2386e0f57b86a0be09099e27c0e6428c"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x0.1 load": {
+"sha256": "fdc9ab8bfeeea95b408ce60fbb97807038fadfd72d373e1ce86231401720d308"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x0.1 modulus": {
+"sha256": "59cfa7e3e18f19b855d078832667b218835949b75e8e3ab0f7d6f1c4e8208ed9"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x0.1 section_modulus": {
+"sha256": "df08e3b72d336415abd443e4e336da439acc8034315f73e2ffdbfaf1cee3b400"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x0.1 span": {
+"sha256": "c6fd2f9086a2610c430506c6109dc24ce20e0312b5ce38945960d6f429daabee"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x10.0 allowable": {
+"sha256": "0aa9979572ce8ec48d9af6c7746603edfdf21b35a014e1426c3b298107b0f825"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x10.0 inertia": {
+"sha256": "743cafdcd0073835f4e5f6ac5389c3939a0f91e07c66d814467b56e4e2b5873e"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x10.0 load": {
+"sha256": "94c3c9e1bdec8c20293f7f6b58998b85f0b5666d68c8e740f7c6b58708df5005"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x10.0 modulus": {
+"sha256": "06cd4e60a08c5159d2bb59133f8a6d2237d49595f958152d80af945f04e48655"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x10.0 section_modulus": {
+"sha256": "aeede6739f2bbc48c207934f29ea470d359b37a70b9c73d095d1a7334077a379"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x10.0 span": {
+"sha256": "7fc52436d5ebda8a7fa3d22ccd7fc49d5e4e3dce0d5b2c9a1d582db34b492e25"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x100.0 allowable": {
+"sha256": "c1c4776a5675b4d02ab5c6e8b3aaa16d2d6cd84be906880e66c212f33b079a19"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x100.0 inertia": {
+"sha256": "82cceff95b5bcb3a9c6531530ba45e3951d0fd24eda49986c4626d0f58563797"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x100.0 load": {
+"sha256": "477b0bbee6e7ea6ed28aa292b0a0a52f03a7ba1879842a370a0a8d9f988d32cc"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x100.0 modulus": {
+"sha256": "34a6c6a91524c61c8ba002e13eb14d473139ee8a1ef3ed86b1eef993acecde01"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x100.0 section_modulus": {
+"sha256": "30e3d0dec38a0201d353f3492e37f2e433a8c805b084e6518cb17f0d46b895fa"
+},
+"structural.cantilever_uniform_load|elastic|in|,|x100.0 span": {
+"sha256": "b346bdbfff4d7e88bfe6a48544b617af131b30bc0810a322156f44cd1ee60c9a"
+},
+"structural.cantilever_uniform_load|elastic|in|.|defaults": {
+"cli": "Cantilever, uniform load - Elastic, small deflection\n\nInputs\n  L      Span                             60.0000 in  (default)\n  w      Uniform load                     10.0000 lbf/in  (default)\n  E      Elastic modulus                  29000.0 ksi  (default)\n  I      Second moment of area            10.0000 in⁴  (default)\n  S      Section modulus                  3.00000 in³  (default)\n  Fa     Allowable stress                 24.0 ksi  (default)\n\nWork\n  M = w·L^2/2\n    = 10.0000·60.0000^2/2\n    = 18000.0 lbf·in\n  V = w·L\n    = 10.0000·60.0000\n    = 600.000 lbf\n  sigma = M/S\n        = 18000.0/3.00000\n        = 6.0 ksi\n  ratio = sigma/Fa\n        = 6.0/24.0\n        = 0.2500\n  delta = w·L^4/(8·E·I)\n        = 10.0000·60.0000^4/(8·29000.0·10.0000)\n        = 0.0559 in\n\nResults\n  M      Maximum moment                   18000.0 lbf·in\n  V      Maximum shear                    600.000 lbf\n  sigma  Bending stress                   6.0 ksi\n  ratio  Stress ratio                     0.2500\n  delta  Maximum deflection               0.0559 in\n\nMethod status: unverified. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
+"inputs": {
+"allowable": "24.0 ksi",
+"inertia": "10.0000 in⁴",
+"load": "10.0000 lbf/in",
+"modulus": "29000.0 ksi",
+"section_modulus": "3.00000 in³",
+"span": "60.0000 in"
+},
+"method_notes": [
+"Euler-Bernoulli small deflection of a prismatic beam: shear deformation is left out, which matters for a short, deep beam and for wood (the Wood Handbook's Eq. 9-2 adds a term for it).",
+"Bending is about a principal axis of the section only; an angle bent about another axis bends both ways at once, which this doesn't model.",
+"E, I, S and the allowable stress are yours to enter, each from a source you cite. The stress ratio is σ over that allowable: a number to compare, not a pass or a fail.",
+"Not verified: no published worked example runs through this calculator in the tests yet (ADR-0010). Each step is checked against its exact value, and the shape's area, centroid, second moments and plastic moduli against the drawn shape integrated numerically, in the tests (ADR-0026, Q1)."
+],
+"notes": [],
+"outputs": {
+"deflection": {
+"copies": {
+"full": "0.05586206897",
+"shown": "0.0559",
+"value": "0.0559",
+"with_unit": "0.0559 in"
+},
+"shown": "0.0559 in",
+"spoken": "0.0559 inches"
+},
+"moment": {
+"copies": {
+"full": "18000",
+"shown": "18000.0",
+"value": "18000.0",
+"with_unit": "18000.0 lbf·in"
+},
+"shown": "18000.0 lbf·in",
+"spoken": "18000.0 pound-force inches"
+},
+"ratio": {
+"copies": {
+"full": "0.25",
+"shown": "0.2500",
+"value": "0.2500",
+"with_unit": "0.2500"
+},
+"shown": "0.2500",
+"spoken": "0.2500"
+},
+"shear": {
+"copies": {
+"full": "600",
+"shown": "600.000",
+"value": "600.000",
+"with_unit": "600.000 lbf"
+},
+"shown": "600.000 lbf",
+"spoken": "600.000 pounds-force"
+},
+"stress": {
+"copies": {
+"full": "6",
+"shown": "6.0",
+"value": "6.0",
+"with_unit": "6.0 ksi"
+},
+"shown": "6.0 ksi",
+"spoken": "6.0 kips per square inch"
+}
+},
+"steps": [
+[
+"w·L^2/2",
+"10.0000·60.0000^2/2",
+"18000.0 lbf·in"
+],
+[
+"w·L",
+"10.0000·60.0000",
+"600.000 lbf"
+],
+[
+"M/S",
+"18000.0/3.00000",
+"6.0 ksi"
+],
+[
+"sigma/Fa",
+"6.0/24.0",
+"0.2500"
+],
+[
+"w·L^4/(8·E·I)",
+"10.0000·60.0000^4/(8·29000.0·10.0000)",
+"0.0559 in"
+]
+],
+"tsv": "M\tMaximum moment\t18000.0\tlbf·in\nV\tMaximum shear\t600.000\tlbf\nsigma\tBending stress\t6.0\tksi\nratio\tStress ratio\t0.2500\t\ndelta\tMaximum deflection\t0.0559\tin\n"
+},
+"structural.cantilever_uniform_load|elastic|in|.|low allowable": {
+"error": "Allowable stress (Fa) must be greater than 0 ksi"
+},
+"structural.cantilever_uniform_load|elastic|in|.|low inertia": {
+"error": "Second moment of area (I) must be greater than 0 in⁴"
+},
+"structural.cantilever_uniform_load|elastic|in|.|low load": {
+"error": "Uniform load (w) must be greater than 0 lbf/in"
+},
+"structural.cantilever_uniform_load|elastic|in|.|low modulus": {
+"error": "Elastic modulus (E) must be greater than 0 ksi"
+},
+"structural.cantilever_uniform_load|elastic|in|.|low section_modulus": {
+"error": "Section modulus (S) must be greater than 0 in³"
+},
+"structural.cantilever_uniform_load|elastic|in|.|low span": {
+"error": "Span (L) must be greater than 0 in"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x0.01 allowable": {
+"sha256": "3cb6b8f8f07aef85e0cd68b3fd1449088ceb5eed77d733127ba65623a108e826"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x0.01 inertia": {
+"sha256": "7d02e83b639213bf45abb39f621c71a5227189093c4922faa2df3c127b6e35b6"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x0.01 load": {
+"sha256": "9ae3d49ddbc7fe7c398e2694a33b36bc9c232e2bc4f2a374cc49e2afd9d711a1"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x0.01 modulus": {
+"sha256": "0c6c90801b74d9fc298097b7ebae3424bdc751ac1f663f279b2ec9c548fefaec"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x0.01 section_modulus": {
+"sha256": "f2aaa4aacb8b4a861bdc58880a8d33c26b491c1586145b1287f36dcb2930da17"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x0.01 span": {
+"sha256": "b08d780af8d77a7c5ec2bfceacd0ae704fe589150b72b5c73a149e7d50736b61"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x0.1 allowable": {
+"sha256": "a072a5138b641a9854fb5c717bff135e831b3a468b083f8ba87370898ef29149"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x0.1 inertia": {
+"sha256": "ee8e8a2ada57459365661902ffe321fad177a07605cfb9b5c3baa747dcf70c2a"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x0.1 load": {
+"sha256": "115b8a59576ae605a7b2dbb9f10b37f5d5bd8d69b3b9091e13c798e363e2e00a"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x0.1 modulus": {
+"sha256": "83ce12ea502a93ed1ce7bd3081561fe02b301d7a74119b1c926b331b6659a5df"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x0.1 section_modulus": {
+"sha256": "d4df16616f94c9c68dcdf994e2ac3ff89fc419ec1be3e738a2ff700c76e5033f"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x0.1 span": {
+"sha256": "4ba912c8f88e6f555181876afcb0e961ffb007337c3580812d4f149e20f6a471"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x10.0 allowable": {
+"sha256": "9426540dc162d51fcdc33135dcf4d6f3966ea1513150aa22dfdebde1e9e06c66"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x10.0 inertia": {
+"sha256": "f659b50dcd176cfb07798a5e50236f0e0ca11502220d5c820e6469bf26cf099e"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x10.0 load": {
+"sha256": "f88e960bd54a087f4c24283aa3fa16205b9a844342871a04184dea2482050367"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x10.0 modulus": {
+"sha256": "c6a9fa101d427093de0493a9959b64d49bdc2dd3808bf492c4378ad9e5efd87d"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x10.0 section_modulus": {
+"sha256": "97e7dfeec08ab78da68a1803d6c7c09447aa64c497d5a2df2b44d298df42de6a"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x10.0 span": {
+"sha256": "1dfc34dae4f88ada20ebbee5ed6e55581a0ca839dd704ccc69fa39e96d9c26b6"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x100.0 allowable": {
+"sha256": "4251d55ab1048af0d18a2a91c433a0cb5a21b74fc63d440d7bda5b7184f9c34c"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x100.0 inertia": {
+"sha256": "af6a94139b26f3eb45aed470b0cbc768bb1d27607ed87c5295e6c420c1965b71"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x100.0 load": {
+"sha256": "19c07d9a2074541e03f1964884d52d397fbcc591e91e9bfe869d47dc11bbf704"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x100.0 modulus": {
+"sha256": "5d9708f58904d2609df80bdc9631c85e060d50c17ffd41ac82a0e090930ae142"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x100.0 section_modulus": {
+"sha256": "f8a75e8076b55ae052188d4debc5bbb44f4e491ae99114411cbd4967959c0aa7"
+},
+"structural.cantilever_uniform_load|elastic|in|.|x100.0 span": {
+"sha256": "d612debec06e4a6731bc45fc65d9a5d9243556ed076b95ff24b96febb73a9ee0"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|defaults": {
+"cli": "Cantilever, uniform load - Elastic, small deflection\n\nInputs\n  L      Span                             1524.0000 mm  (default)\n  w      Uniform load                     1.75127 N/mm  (default)\n  E      Elastic modulus                  199948.0 MPa  (default)\n  I      Second moment of area            4162310 mm⁴  (default)\n  S      Section modulus                  49161.2 mm³  (default)\n  Fa     Allowable stress                 165.5 MPa  (default)\n\nWork\n  M = w·L^2/2\n    = 1.75127·1524.0000^2/2\n    = 2033730 N·mm\n  V = w·L\n    = 1.75127·1524.0000\n    = 2668.93 N\n  sigma = M/S\n        = 2033730/49161.2\n        = 41.4 MPa\n  ratio = sigma/Fa\n        = 41.4/165.5\n        = 0.2500\n  delta = w·L^4/(8·E·I)\n        = 1.75127·1524.0000^4/(8·199948.0·4162310)\n        = 1.4189 mm\n\nResults\n  M      Maximum moment                   2033730 N·mm\n  V      Maximum shear                    2668.93 N\n  sigma  Bending stress                   41.4 MPa\n  ratio  Stress ratio                     0.2500\n  delta  Maximum deflection               1.4189 mm\n\nMethod status: unverified. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
+"inputs": {
+"allowable": "165.5 MPa",
+"inertia": "4162310 mm⁴",
+"load": "1.75127 N/mm",
+"modulus": "199948.0 MPa",
+"section_modulus": "49161.2 mm³",
+"span": "1524.0000 mm"
+},
+"method_notes": [
+"Euler-Bernoulli small deflection of a prismatic beam: shear deformation is left out, which matters for a short, deep beam and for wood (the Wood Handbook's Eq. 9-2 adds a term for it).",
+"Bending is about a principal axis of the section only; an angle bent about another axis bends both ways at once, which this doesn't model.",
+"E, I, S and the allowable stress are yours to enter, each from a source you cite. The stress ratio is σ over that allowable: a number to compare, not a pass or a fail.",
+"Not verified: no published worked example runs through this calculator in the tests yet (ADR-0010). Each step is checked against its exact value, and the shape's area, centroid, second moments and plastic moduli against the drawn shape integrated numerically, in the tests (ADR-0026, Q1)."
+],
+"notes": [],
+"outputs": {
+"deflection": {
+"copies": {
+"full": "1.418896552",
+"shown": "1.4189",
+"value": "1.4189",
+"with_unit": "1.4189 mm"
+},
+"shown": "1.4189 mm",
+"spoken": "1.4189 millimeters"
+},
+"moment": {
+"copies": {
+"full": "2033726.922",
+"shown": "2033730",
+"value": "2033730",
+"with_unit": "2033730 N·mm"
+},
+"shown": "2033730 N·mm",
+"spoken": "2033730 newton millimeters"
+},
+"ratio": {
+"copies": {
+"full": "0.25",
+"shown": "0.2500",
+"value": "0.2500",
+"with_unit": "0.2500"
+},
+"shown": "0.2500",
+"spoken": "0.2500"
+},
+"shear": {
+"copies": {
+"full": "2668.932969",
+"shown": "2668.93",
+"value": "2668.93",
+"with_unit": "2668.93 N"
+},
+"shown": "2668.93 N",
+"spoken": "2668.93 newtons"
+},
+"stress": {
+"copies": {
+"full": "41.36854376",
+"shown": "41.4",
+"value": "41.4",
+"with_unit": "41.4 MPa"
+},
+"shown": "41.4 MPa",
+"spoken": "41.4 megapascals"
+}
+},
+"steps": [
+[
+"w·L^2/2",
+"1.75127·1524.0000^2/2",
+"2033730 N·mm"
+],
+[
+"w·L",
+"1.75127·1524.0000",
+"2668.93 N"
+],
+[
+"M/S",
+"2033730/49161.2",
+"41.4 MPa"
+],
+[
+"sigma/Fa",
+"41.4/165.5",
+"0.2500"
+],
+[
+"w·L^4/(8·E·I)",
+"1.75127·1524.0000^4/(8·199948.0·4162310)",
+"1.4189 mm"
+]
+],
+"tsv": "M\tMaximum moment\t2033730\tN·mm\nV\tMaximum shear\t2668.93\tN\nsigma\tBending stress\t41.4\tMPa\nratio\tStress ratio\t0.2500\t\ndelta\tMaximum deflection\t1.4189\tmm\n"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|low allowable": {
+"error": "Allowable stress (Fa) must be greater than 0 MPa"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|low inertia": {
+"error": "Second moment of area (I) must be greater than 0 mm⁴"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|low load": {
+"error": "Uniform load (w) must be greater than 0 N/mm"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|low modulus": {
+"error": "Elastic modulus (E) must be greater than 0 MPa"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|low section_modulus": {
+"error": "Section modulus (S) must be greater than 0 mm³"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|low span": {
+"error": "Span (L) must be greater than 0 mm"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x0.01 allowable": {
+"sha256": "9595e6f201ab96a65e3df8be5a29607e2b0d3efbf0c007b15099ae252d94498c"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x0.01 inertia": {
+"sha256": "db7831c994c61086d3815475f3df3cb5b4055456c78900b1159179d1c4d2f3c2"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x0.01 load": {
+"sha256": "b345d6ec3b3ddc8e9e9c8609a5da52cfbcf01d5f610c8db0c7f360b239346666"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x0.01 modulus": {
+"sha256": "a4c8a98083a44154d449cfe7f3423ccad3ddd30cc008c0ee4be8b9cf71411c67"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x0.01 section_modulus": {
+"sha256": "a49dabf3037d356039f1c6ef07738a9208078bcbd3ed970968fd85c1839299d0"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x0.01 span": {
+"sha256": "20b3e749c41b2e02fce8299635106ffdaf5c5e738af80b5790f95952481f5333"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x0.1 allowable": {
+"sha256": "0bd8ad86af40aa7407b6d0693cf23e8c11664fa8513504ff989316a23ad1b9f7"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x0.1 inertia": {
+"sha256": "c5764d4149f40fcf2b48f25df193d2dc393b03a08cc257d41f734f26462424a2"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x0.1 load": {
+"sha256": "7fd0563de1137e57b3ce886afac6b1abd618acbd1b408545d0183636dad964c3"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x0.1 modulus": {
+"sha256": "7c4e821fed8ed13b9647550dc776061aa010b0e45afcc9bed421bce3701f7bba"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x0.1 section_modulus": {
+"sha256": "d4d70a5f309f899d29c9723538fb422599d53b7518417ee5430d4d27019bdd2d"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x0.1 span": {
+"sha256": "82ca84234ec8aedcd3955564eba04b626039fae6f2a5937063dfaf509a6cdc7c"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x10.0 allowable": {
+"sha256": "a2ba9fc8668897c73baaad00d0ab9893176f1c200c1b3751476af122fe399524"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x10.0 inertia": {
+"sha256": "46b8132f53cc364bc9c7708ca39907ecb622594d8c03af48068fd00087d157ef"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x10.0 load": {
+"sha256": "01eb2f8e480d3d91e29212905c8f5922e1548752cd6f4511b747359065d62b5d"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x10.0 modulus": {
+"sha256": "cd035402f40739eeb3f8ad7785575945cfdeaa6a9bcce69f6cfacddc3825ae52"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x10.0 section_modulus": {
+"sha256": "f0977736495fce99595fc513bba8f41253ce339309e6d55116565083348917a2"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x10.0 span": {
+"sha256": "88c87175eafaa5d54689889a94061eb397668d95e2f8d776360a7523eb028009"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x100.0 allowable": {
+"sha256": "8d8dcdb00eaea03efd9ced2a58f10f72540a744c2a983788cb55905a76d65078"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x100.0 inertia": {
+"sha256": "6ed6b24c249f713f35fef4b7618be9439640f4a3352c80aab2569dce8250662e"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x100.0 load": {
+"sha256": "322c51321d259785bc9a0ac30854f71d402c034e9124866d3c8cee4deafbf304"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x100.0 modulus": {
+"sha256": "9827f22c3109431028863049f902ffc55b71c7806b5f215e1a8f5d015b1258df"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x100.0 section_modulus": {
+"sha256": "b781b83f99b928683e240f8c4383fb72c15eba7ae8431242d085bc0fd783353c"
+},
+"structural.cantilever_uniform_load|elastic|mm|.|x100.0 span": {
+"sha256": "cf5825a736806c3c043fbe9aeea893c2acc2ce589747b07e3d6455533c94dc72"
+},
 "structural.channel_section|as_drawn|in|,|defaults": {
 "inputs": {
 "depth": "6,0000 in",
@@ -14214,5 +15340,1362 @@ null,
 },
 "structural.round_tube_section|as_drawn|mm|.|x100.0 wall": {
 "sha256": "09c0a3de18aea4ed213bdadd3b741708c33b0a715c9f84c71a59ffbac24a80db"
+},
+"structural.simple_span_point_load|elastic|in|,|defaults": {
+"inputs": {
+"allowable": "24,0 ksi",
+"inertia": "10,0000 in⁴",
+"load": "500,000 lbf",
+"modulus": "29000,0 ksi",
+"position": "30,0000 in",
+"section_modulus": "3,00000 in³",
+"span": "60,0000 in"
+},
+"method_notes": [
+"Euler-Bernoulli small deflection of a prismatic beam: shear deformation is left out, which matters for a short, deep beam and for wood (the Wood Handbook's Eq. 9-2 adds a term for it).",
+"Bending is about a principal axis of the section only; an angle bent about another axis bends both ways at once, which this doesn't model.",
+"E, I, S and the allowable stress are yours to enter, each from a source you cite. The stress ratio is σ over that allowable: a number to compare, not a pass or a fail.",
+"The greatest deflection is in the longer part of the span, √((L² − b²)/3) from the support at its end, where b is the shorter part; at midspan it's P·L³/(48·E·I), the Wood Handbook's coefficient.",
+"Not verified: no published worked example runs through this calculator in the tests yet (ADR-0010). Each step is checked against its exact value, and the shape's area, centroid, second moments and plastic moduli against the drawn shape integrated numerically, in the tests (ADR-0026, Q1)."
+],
+"notes": [],
+"outputs": {
+"deflection": {
+"copies": {
+"full": "0.00775862069",
+"shown": "0,0078",
+"value": "0.0078",
+"with_unit": "0.0078 in"
+},
+"shown": "0,0078 in",
+"spoken": "0,0078 inches"
+},
+"deflection_at": {
+"copies": {
+"full": "30",
+"shown": "30,0000",
+"value": "30.0000",
+"with_unit": "30.0000 in"
+},
+"shown": "30,0000 in",
+"spoken": "30,0000 inches"
+},
+"left_reaction": {
+"copies": {
+"full": "250",
+"shown": "250,000",
+"value": "250.000",
+"with_unit": "250.000 lbf"
+},
+"shown": "250,000 lbf",
+"spoken": "250,000 pounds-force"
+},
+"moment": {
+"copies": {
+"full": "7500",
+"shown": "7500,00",
+"value": "7500.00",
+"with_unit": "7500.00 lbf·in"
+},
+"shown": "7500,00 lbf·in",
+"spoken": "7500,00 pound-force inches"
+},
+"ratio": {
+"copies": {
+"full": "0.1041666667",
+"shown": "0,1042",
+"value": "0.1042",
+"with_unit": "0.1042"
+},
+"shown": "0,1042",
+"spoken": "0,1042"
+},
+"right_reaction": {
+"copies": {
+"full": "250",
+"shown": "250,000",
+"value": "250.000",
+"with_unit": "250.000 lbf"
+},
+"shown": "250,000 lbf",
+"spoken": "250,000 pounds-force"
+},
+"shear": {
+"copies": {
+"full": "250",
+"shown": "250,000",
+"value": "250.000",
+"with_unit": "250.000 lbf"
+},
+"shown": "250,000 lbf",
+"spoken": "250,000 pounds-force"
+},
+"stress": {
+"copies": {
+"full": "2.5",
+"shown": "2,5",
+"value": "2.5",
+"with_unit": "2.5 ksi"
+},
+"shown": "2,5 ksi",
+"spoken": "2,5 kips per square inch"
+}
+},
+"steps": [
+[
+"L - a",
+"60,0000 - 30,0000",
+"30,0000 in"
+],
+[
+"P·b/L",
+"500,000·30,0000/60,0000",
+"250,000 lbf"
+],
+[
+"P·a/L",
+"500,000·30,0000/60,0000",
+"250,000 lbf"
+],
+[
+"max(R1; R2)",
+"max(250,000; 250,000)",
+"250,000 lbf"
+],
+[
+"P·a·b/L",
+"500,000·30,0000·30,0000/60,0000",
+"7500,00 lbf·in"
+],
+[
+"M/S",
+"7500,00/3,00000",
+"2,5 ksi"
+],
+[
+"sigma/Fa",
+"2,5/24,0",
+"0,1042"
+],
+[
+"min(a; b)",
+"min(30,0000; 30,0000)",
+"30,0000 in"
+],
+[
+"P·bs·(L^2 - bs^2)^1,5/(9·√(3)·E·I·L)",
+"500,000·30,0000·(60,0000^2 - 30,0000^2)^1,5/(9·√(3)·29000,0·10,0000·60,0000)",
+"0,0078 in"
+],
+[
+"√((L^2 - bs^2)/3)",
+"√((60,0000^2 - 30,0000^2)/3)",
+"30,0000 in"
+],
+[
+"xs",
+"30,0000",
+"30,0000 in"
+]
+],
+"tsv": "M\tMaximum moment\t7500,00\tlbf·in\nV\tMaximum shear\t250,000\tlbf\nsigma\tBending stress\t2,5\tksi\nratio\tStress ratio\t0,1042\t\ndelta\tMaximum deflection\t0,0078\tin\nR1\tLeft reaction\t250,000\tlbf\nR2\tRight reaction\t250,000\tlbf\nxd\tMaximum deflection's place\t30,0000\tin\n"
+},
+"structural.simple_span_point_load|elastic|in|,|low allowable": {
+"error": "Allowable stress (Fa) must be greater than 0 ksi"
+},
+"structural.simple_span_point_load|elastic|in|,|low inertia": {
+"error": "Second moment of area (I) must be greater than 0 in⁴"
+},
+"structural.simple_span_point_load|elastic|in|,|low load": {
+"error": "Point load (P) must be greater than 0 lbf"
+},
+"structural.simple_span_point_load|elastic|in|,|low modulus": {
+"error": "Elastic modulus (E) must be greater than 0 ksi"
+},
+"structural.simple_span_point_load|elastic|in|,|low position": {
+"error": "Load position (a) must be greater than 0 in"
+},
+"structural.simple_span_point_load|elastic|in|,|low section_modulus": {
+"error": "Section modulus (S) must be greater than 0 in³"
+},
+"structural.simple_span_point_load|elastic|in|,|low span": {
+"error": "Span (L) must be greater than 0 in"
+},
+"structural.simple_span_point_load|elastic|in|,|x0.01 allowable": {
+"sha256": "83e2acbf2c5905793fabaa040d137917ed24f4553d1bbb107a127d6f25bb7d54"
+},
+"structural.simple_span_point_load|elastic|in|,|x0.01 inertia": {
+"sha256": "1b36eaf20542350cd1deb222cbc037271a13d74928c8d52a89929bf581c5d917"
+},
+"structural.simple_span_point_load|elastic|in|,|x0.01 load": {
+"sha256": "1ebe14ef4916ce178be19b9896f06e983e030f3554e00bba80272238bfa258ec"
+},
+"structural.simple_span_point_load|elastic|in|,|x0.01 modulus": {
+"sha256": "84966cdb64038c1a6e4ca29c3300c09c1e834f1f2a5baf27c000e878e14fea24"
+},
+"structural.simple_span_point_load|elastic|in|,|x0.01 position": {
+"sha256": "514fb615f3a6c1159b63eb7413087237ba7598ccbbdd8c3a81c709c89f184665"
+},
+"structural.simple_span_point_load|elastic|in|,|x0.01 section_modulus": {
+"sha256": "e3e7cbfd27fa0914a4fa481ea7f4a0196e7a8fa4ab3d4a61db10e6c9ff990930"
+},
+"structural.simple_span_point_load|elastic|in|,|x0.01 span": {
+"sha256": "8a45ddf3a691fbde3383f2bb266cca11d267b19388f3dc34b004956e99df55b1"
+},
+"structural.simple_span_point_load|elastic|in|,|x0.1 allowable": {
+"sha256": "4dd8ebfafb7166ead84e0783ad143889195e9980af5d6a2af7f9c688e0764da1"
+},
+"structural.simple_span_point_load|elastic|in|,|x0.1 inertia": {
+"sha256": "c39743c404e6054fbdda2b4717ee46ea8c78911766899a7bae5cc10d066e0c46"
+},
+"structural.simple_span_point_load|elastic|in|,|x0.1 load": {
+"sha256": "5b36b1444918a5a19314c419cb933aac64c4bab35229c66de0ece8411b9b1814"
+},
+"structural.simple_span_point_load|elastic|in|,|x0.1 modulus": {
+"sha256": "a9776aeaa398467ab66c0e9d1e1f8e4b2dccfe5dc62a1702ef1d2f27bf789c43"
+},
+"structural.simple_span_point_load|elastic|in|,|x0.1 position": {
+"sha256": "8df96fa9c9cf615a363580420a61ef924fc4d97efba628cd05b2e495063131df"
+},
+"structural.simple_span_point_load|elastic|in|,|x0.1 section_modulus": {
+"sha256": "92ee4743741e700f2c844c3ec9002d5824f590738769649fcc4b9e382b602374"
+},
+"structural.simple_span_point_load|elastic|in|,|x0.1 span": {
+"sha256": "8a45ddf3a691fbde3383f2bb266cca11d267b19388f3dc34b004956e99df55b1"
+},
+"structural.simple_span_point_load|elastic|in|,|x10.0 allowable": {
+"sha256": "64d73601df1727bc22198d290d97a7c4cd6b80435130e5956c8f4a3fdd35a105"
+},
+"structural.simple_span_point_load|elastic|in|,|x10.0 inertia": {
+"sha256": "b6f4fa03ec82e345f81a107487ca367d8772e86b198b00f3b5d212f3255d979a"
+},
+"structural.simple_span_point_load|elastic|in|,|x10.0 load": {
+"sha256": "94cf0574d9df2b3dc971eadad80a02f2d79873ff338cc6fba166c23a4a88a9fb"
+},
+"structural.simple_span_point_load|elastic|in|,|x10.0 modulus": {
+"sha256": "8bd88bcbebf8b14abfbef3694409c7060e0f54b8657c94dae2d2a3879e46e50c"
+},
+"structural.simple_span_point_load|elastic|in|,|x10.0 position": {
+"sha256": "8a45ddf3a691fbde3383f2bb266cca11d267b19388f3dc34b004956e99df55b1"
+},
+"structural.simple_span_point_load|elastic|in|,|x10.0 section_modulus": {
+"sha256": "bc6760aba11e1c5184b1aabc09dc58004e88401e39ab4f83f7ab49d0b29cfe5e"
+},
+"structural.simple_span_point_load|elastic|in|,|x10.0 span": {
+"sha256": "093363d996d44ae02c31da7bd1da4ae9f69d0939de934df9bfc301cd4ce2cd6a"
+},
+"structural.simple_span_point_load|elastic|in|,|x100.0 allowable": {
+"sha256": "613c52a12a7bfe52779b64caa520c5d1ba3afb52813415d3dba384782ba8fc57"
+},
+"structural.simple_span_point_load|elastic|in|,|x100.0 inertia": {
+"sha256": "32c967fc396852284c1787ca234f399b3a5cbb2c234fc14fe8c08d2c92e73002"
+},
+"structural.simple_span_point_load|elastic|in|,|x100.0 load": {
+"sha256": "8e8393562f5b8a88501008f818a756ba6228eb3f00a532385fc33cf3b233d2d0"
+},
+"structural.simple_span_point_load|elastic|in|,|x100.0 modulus": {
+"sha256": "d961aa01f6b440cb67e8ca2b34622e27d16e443cfa646c33c5ac7cc8e55e6623"
+},
+"structural.simple_span_point_load|elastic|in|,|x100.0 position": {
+"sha256": "8a45ddf3a691fbde3383f2bb266cca11d267b19388f3dc34b004956e99df55b1"
+},
+"structural.simple_span_point_load|elastic|in|,|x100.0 section_modulus": {
+"sha256": "4d75582be5d1fab17770c05e0a164fe79c037687864d9d53960ff4817b6c068f"
+},
+"structural.simple_span_point_load|elastic|in|,|x100.0 span": {
+"sha256": "ccf0cce0b4fcfc2c478a0a2c17e0802763005cda262f4ed7b80c2b995b092a3a"
+},
+"structural.simple_span_point_load|elastic|in|.|defaults": {
+"cli": "Simple span, point load - Elastic, small deflection\n\nInputs\n  L      Span                             60.0000 in  (default)\n  P      Point load                       500.000 lbf  (default)\n  a      Load position                    30.0000 in  (default)\n  E      Elastic modulus                  29000.0 ksi  (default)\n  I      Second moment of area            10.0000 in⁴  (default)\n  S      Section modulus                  3.00000 in³  (default)\n  Fa     Allowable stress                 24.0 ksi  (default)\n\nWork\n  b = L - a\n    = 60.0000 - 30.0000\n    = 30.0000 in\n  R1 = P·b/L\n     = 500.000·30.0000/60.0000\n     = 250.000 lbf\n  R2 = P·a/L\n     = 500.000·30.0000/60.0000\n     = 250.000 lbf\n  V = max(R1, R2)\n    = max(250.000, 250.000)\n    = 250.000 lbf\n  M = P·a·b/L\n    = 500.000·30.0000·30.0000/60.0000\n    = 7500.00 lbf·in\n  sigma = M/S\n        = 7500.00/3.00000\n        = 2.5 ksi\n  ratio = sigma/Fa\n        = 2.5/24.0\n        = 0.1042\n  bs = min(a, b)\n     = min(30.0000, 30.0000)\n     = 30.0000 in\n  delta = P·bs·(L^2 - bs^2)^1.5/(9·√(3)·E·I·L)\n        = 500.000·30.0000·(60.0000^2 - 30.0000^2)^1.5/(9·√(3)·29000.0·10.0000·60.0000)\n        = 0.0078 in\n  xs = √((L^2 - bs^2)/3)\n     = √((60.0000^2 - 30.0000^2)/3)\n     = 30.0000 in\n  xd = xs\n     = 30.0000\n     = 30.0000 in\n\nResults\n  M      Maximum moment                   7500.00 lbf·in\n  V      Maximum shear                    250.000 lbf\n  sigma  Bending stress                   2.5 ksi\n  ratio  Stress ratio                     0.1042\n  delta  Maximum deflection               0.0078 in\n  R1     Left reaction                    250.000 lbf\n  R2     Right reaction                   250.000 lbf\n  xd     Maximum deflection's place       30.0000 in\n\nMethod status: unverified. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
+"inputs": {
+"allowable": "24.0 ksi",
+"inertia": "10.0000 in⁴",
+"load": "500.000 lbf",
+"modulus": "29000.0 ksi",
+"position": "30.0000 in",
+"section_modulus": "3.00000 in³",
+"span": "60.0000 in"
+},
+"method_notes": [
+"Euler-Bernoulli small deflection of a prismatic beam: shear deformation is left out, which matters for a short, deep beam and for wood (the Wood Handbook's Eq. 9-2 adds a term for it).",
+"Bending is about a principal axis of the section only; an angle bent about another axis bends both ways at once, which this doesn't model.",
+"E, I, S and the allowable stress are yours to enter, each from a source you cite. The stress ratio is σ over that allowable: a number to compare, not a pass or a fail.",
+"The greatest deflection is in the longer part of the span, √((L² − b²)/3) from the support at its end, where b is the shorter part; at midspan it's P·L³/(48·E·I), the Wood Handbook's coefficient.",
+"Not verified: no published worked example runs through this calculator in the tests yet (ADR-0010). Each step is checked against its exact value, and the shape's area, centroid, second moments and plastic moduli against the drawn shape integrated numerically, in the tests (ADR-0026, Q1)."
+],
+"notes": [],
+"outputs": {
+"deflection": {
+"copies": {
+"full": "0.00775862069",
+"shown": "0.0078",
+"value": "0.0078",
+"with_unit": "0.0078 in"
+},
+"shown": "0.0078 in",
+"spoken": "0.0078 inches"
+},
+"deflection_at": {
+"copies": {
+"full": "30",
+"shown": "30.0000",
+"value": "30.0000",
+"with_unit": "30.0000 in"
+},
+"shown": "30.0000 in",
+"spoken": "30.0000 inches"
+},
+"left_reaction": {
+"copies": {
+"full": "250",
+"shown": "250.000",
+"value": "250.000",
+"with_unit": "250.000 lbf"
+},
+"shown": "250.000 lbf",
+"spoken": "250.000 pounds-force"
+},
+"moment": {
+"copies": {
+"full": "7500",
+"shown": "7500.00",
+"value": "7500.00",
+"with_unit": "7500.00 lbf·in"
+},
+"shown": "7500.00 lbf·in",
+"spoken": "7500.00 pound-force inches"
+},
+"ratio": {
+"copies": {
+"full": "0.1041666667",
+"shown": "0.1042",
+"value": "0.1042",
+"with_unit": "0.1042"
+},
+"shown": "0.1042",
+"spoken": "0.1042"
+},
+"right_reaction": {
+"copies": {
+"full": "250",
+"shown": "250.000",
+"value": "250.000",
+"with_unit": "250.000 lbf"
+},
+"shown": "250.000 lbf",
+"spoken": "250.000 pounds-force"
+},
+"shear": {
+"copies": {
+"full": "250",
+"shown": "250.000",
+"value": "250.000",
+"with_unit": "250.000 lbf"
+},
+"shown": "250.000 lbf",
+"spoken": "250.000 pounds-force"
+},
+"stress": {
+"copies": {
+"full": "2.5",
+"shown": "2.5",
+"value": "2.5",
+"with_unit": "2.5 ksi"
+},
+"shown": "2.5 ksi",
+"spoken": "2.5 kips per square inch"
+}
+},
+"steps": [
+[
+"L - a",
+"60.0000 - 30.0000",
+"30.0000 in"
+],
+[
+"P·b/L",
+"500.000·30.0000/60.0000",
+"250.000 lbf"
+],
+[
+"P·a/L",
+"500.000·30.0000/60.0000",
+"250.000 lbf"
+],
+[
+"max(R1, R2)",
+"max(250.000, 250.000)",
+"250.000 lbf"
+],
+[
+"P·a·b/L",
+"500.000·30.0000·30.0000/60.0000",
+"7500.00 lbf·in"
+],
+[
+"M/S",
+"7500.00/3.00000",
+"2.5 ksi"
+],
+[
+"sigma/Fa",
+"2.5/24.0",
+"0.1042"
+],
+[
+"min(a, b)",
+"min(30.0000, 30.0000)",
+"30.0000 in"
+],
+[
+"P·bs·(L^2 - bs^2)^1.5/(9·√(3)·E·I·L)",
+"500.000·30.0000·(60.0000^2 - 30.0000^2)^1.5/(9·√(3)·29000.0·10.0000·60.0000)",
+"0.0078 in"
+],
+[
+"√((L^2 - bs^2)/3)",
+"√((60.0000^2 - 30.0000^2)/3)",
+"30.0000 in"
+],
+[
+"xs",
+"30.0000",
+"30.0000 in"
+]
+],
+"tsv": "M\tMaximum moment\t7500.00\tlbf·in\nV\tMaximum shear\t250.000\tlbf\nsigma\tBending stress\t2.5\tksi\nratio\tStress ratio\t0.1042\t\ndelta\tMaximum deflection\t0.0078\tin\nR1\tLeft reaction\t250.000\tlbf\nR2\tRight reaction\t250.000\tlbf\nxd\tMaximum deflection's place\t30.0000\tin\n"
+},
+"structural.simple_span_point_load|elastic|in|.|low allowable": {
+"error": "Allowable stress (Fa) must be greater than 0 ksi"
+},
+"structural.simple_span_point_load|elastic|in|.|low inertia": {
+"error": "Second moment of area (I) must be greater than 0 in⁴"
+},
+"structural.simple_span_point_load|elastic|in|.|low load": {
+"error": "Point load (P) must be greater than 0 lbf"
+},
+"structural.simple_span_point_load|elastic|in|.|low modulus": {
+"error": "Elastic modulus (E) must be greater than 0 ksi"
+},
+"structural.simple_span_point_load|elastic|in|.|low position": {
+"error": "Load position (a) must be greater than 0 in"
+},
+"structural.simple_span_point_load|elastic|in|.|low section_modulus": {
+"error": "Section modulus (S) must be greater than 0 in³"
+},
+"structural.simple_span_point_load|elastic|in|.|low span": {
+"error": "Span (L) must be greater than 0 in"
+},
+"structural.simple_span_point_load|elastic|in|.|x0.01 allowable": {
+"sha256": "8cce6d48b836de4471478fdcbe5f18b96655c66e2ea87cad4f824ee27b182f8d"
+},
+"structural.simple_span_point_load|elastic|in|.|x0.01 inertia": {
+"sha256": "6f771f2b8951c99639958f3b568611987b1d8170cb534ebb21379d62d87c49c9"
+},
+"structural.simple_span_point_load|elastic|in|.|x0.01 load": {
+"sha256": "cc91226eafecebdb69f6ce6326e8d264b91bf46594beb72a777bbc551d4dc049"
+},
+"structural.simple_span_point_load|elastic|in|.|x0.01 modulus": {
+"sha256": "a6905532267fbdc91b70df8ff17817a56dad32b885e7d387c043b52125d595a6"
+},
+"structural.simple_span_point_load|elastic|in|.|x0.01 position": {
+"sha256": "7cff0793e7e0d07ee550799e03254482cbf9f2429d37f1b31c759445d74497b5"
+},
+"structural.simple_span_point_load|elastic|in|.|x0.01 section_modulus": {
+"sha256": "42494a69d54727b7301ef8ad2cdd94652729f7673ffd59e4ab5f781dd75bb348"
+},
+"structural.simple_span_point_load|elastic|in|.|x0.01 span": {
+"sha256": "8a45ddf3a691fbde3383f2bb266cca11d267b19388f3dc34b004956e99df55b1"
+},
+"structural.simple_span_point_load|elastic|in|.|x0.1 allowable": {
+"sha256": "3c59065d479a7dc1cb6cb45876a01146afa2f9fb219d703b6e01431f2f47bdb4"
+},
+"structural.simple_span_point_load|elastic|in|.|x0.1 inertia": {
+"sha256": "57ddb91f6787da5df25d9d7c63367633d11db32235eb3b578621eed0a7f2c4f7"
+},
+"structural.simple_span_point_load|elastic|in|.|x0.1 load": {
+"sha256": "fda865db80dd2a264297bf0358c91ce92ce53f41e700af5d19ce2120f10c7b5b"
+},
+"structural.simple_span_point_load|elastic|in|.|x0.1 modulus": {
+"sha256": "3be2b548fe3af39b98270acb14161d79c8c6561163f907670add04b186cf3875"
+},
+"structural.simple_span_point_load|elastic|in|.|x0.1 position": {
+"sha256": "1dc7869afb4cdee327418ceeca6714d582de934073c794174421ccb096497475"
+},
+"structural.simple_span_point_load|elastic|in|.|x0.1 section_modulus": {
+"sha256": "8cd397966063de532c871689c63cfeb075faa4d3330504f2e62a1d453006f00c"
+},
+"structural.simple_span_point_load|elastic|in|.|x0.1 span": {
+"sha256": "8a45ddf3a691fbde3383f2bb266cca11d267b19388f3dc34b004956e99df55b1"
+},
+"structural.simple_span_point_load|elastic|in|.|x10.0 allowable": {
+"sha256": "2e3e87c5d739560160f2fa3b7b84237b90db6884dd7629801a8d8dd2d6f47348"
+},
+"structural.simple_span_point_load|elastic|in|.|x10.0 inertia": {
+"sha256": "be5650083f1f70c80bd6f62e6faeea6a9be24e3ff3fcd22f6fe28df18b788ea9"
+},
+"structural.simple_span_point_load|elastic|in|.|x10.0 load": {
+"sha256": "45367016c7f14578674e5fca6ae5897c46b7746453be75b277489c90cdf75974"
+},
+"structural.simple_span_point_load|elastic|in|.|x10.0 modulus": {
+"sha256": "f1631b271b783422d73a29de4795fa7a41697a6c376347f9c3e642fcbcaa98ce"
+},
+"structural.simple_span_point_load|elastic|in|.|x10.0 position": {
+"sha256": "8a45ddf3a691fbde3383f2bb266cca11d267b19388f3dc34b004956e99df55b1"
+},
+"structural.simple_span_point_load|elastic|in|.|x10.0 section_modulus": {
+"sha256": "67cda1810558ade90a6f6f9c8743ab47daba0eb2e337afcac2c328e9f7b0d02d"
+},
+"structural.simple_span_point_load|elastic|in|.|x10.0 span": {
+"sha256": "b5c3a41f91b36f58fd6b021dd658d855e3840d1a279f9d97ba0c7bbf7f876bed"
+},
+"structural.simple_span_point_load|elastic|in|.|x100.0 allowable": {
+"sha256": "f0e8306541cf1cb30f199d14a51aa8541eb5ea1ece5019be60acb7dc48b79f87"
+},
+"structural.simple_span_point_load|elastic|in|.|x100.0 inertia": {
+"sha256": "8173a778c66dd3a59577685a73b5976078dd4517400ded4bdd5fe2dc68ada747"
+},
+"structural.simple_span_point_load|elastic|in|.|x100.0 load": {
+"sha256": "6b7beca9c1241a94e111cacb9d517cd1b2457b9d7fd309db29813329d61cd028"
+},
+"structural.simple_span_point_load|elastic|in|.|x100.0 modulus": {
+"sha256": "bfb940d6b91fae58e11052139a5a30dce6e105dbea247b4f295c193357328cd2"
+},
+"structural.simple_span_point_load|elastic|in|.|x100.0 position": {
+"sha256": "8a45ddf3a691fbde3383f2bb266cca11d267b19388f3dc34b004956e99df55b1"
+},
+"structural.simple_span_point_load|elastic|in|.|x100.0 section_modulus": {
+"sha256": "f366b274e8770bac7b4e416a8294023d13d5e4874a1e3cd83461aaed0c99c6e2"
+},
+"structural.simple_span_point_load|elastic|in|.|x100.0 span": {
+"sha256": "3c65c7b1b2e18d1496030a05cab15d232ea232c85b589f6cefdc3cb36397db5b"
+},
+"structural.simple_span_point_load|elastic|mm|.|defaults": {
+"cli": "Simple span, point load - Elastic, small deflection\n\nInputs\n  L      Span                             1524.0000 mm  (default)\n  P      Point load                       2224.11 N  (default)\n  a      Load position                    762.0000 mm  (default)\n  E      Elastic modulus                  199948.0 MPa  (default)\n  I      Second moment of area            4162310 mm⁴  (default)\n  S      Section modulus                  49161.2 mm³  (default)\n  Fa     Allowable stress                 165.5 MPa  (default)\n\nWork\n  b = L - a\n    = 1524.0000 - 762.0000\n    = 762.0000 mm\n  R1 = P·b/L\n     = 2224.11·762.0000/1524.0000\n     = 1112.06 N\n  R2 = P·a/L\n     = 2224.11·762.0000/1524.0000\n     = 1112.06 N\n  V = max(R1, R2)\n    = max(1112.06, 1112.06)\n    = 1112.06 N\n  M = P·a·b/L\n    = 2224.11·762.0000·762.0000/1524.0000\n    = 847386 N·mm\n  sigma = M/S\n        = 847386/49161.2\n        = 17.2 MPa\n  ratio = sigma/Fa\n        = 17.2/165.5\n        = 0.1042\n  bs = min(a, b)\n     = min(762.0000, 762.0000)\n     = 762.0000 mm\n  delta = P·bs·(L^2 - bs^2)^1.5/(9·√(3)·E·I·L)\n        = 2224.11·762.0000·(1524.0000^2 - 762.0000^2)^1.5/(9·√(3)·199948.0·4162310·1524.0000)\n        = 0.1971 mm\n  xs = √((L^2 - bs^2)/3)\n     = √((1524.0000^2 - 762.0000^2)/3)\n     = 762.0000 mm\n  xd = xs\n     = 762.0000\n     = 762.0000 mm\n\nResults\n  M      Maximum moment                   847386 N·mm\n  V      Maximum shear                    1112.06 N\n  sigma  Bending stress                   17.2 MPa\n  ratio  Stress ratio                     0.1042\n  delta  Maximum deflection               0.1971 mm\n  R1     Left reaction                    1112.06 N\n  R2     Right reaction                   1112.06 N\n  xd     Maximum deflection's place       762.0000 mm\n\nMethod status: unverified. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
+"inputs": {
+"allowable": "165.5 MPa",
+"inertia": "4162310 mm⁴",
+"load": "2224.11 N",
+"modulus": "199948.0 MPa",
+"position": "762.0000 mm",
+"section_modulus": "49161.2 mm³",
+"span": "1524.0000 mm"
+},
+"method_notes": [
+"Euler-Bernoulli small deflection of a prismatic beam: shear deformation is left out, which matters for a short, deep beam and for wood (the Wood Handbook's Eq. 9-2 adds a term for it).",
+"Bending is about a principal axis of the section only; an angle bent about another axis bends both ways at once, which this doesn't model.",
+"E, I, S and the allowable stress are yours to enter, each from a source you cite. The stress ratio is σ over that allowable: a number to compare, not a pass or a fail.",
+"The greatest deflection is in the longer part of the span, √((L² − b²)/3) from the support at its end, where b is the shorter part; at midspan it's P·L³/(48·E·I), the Wood Handbook's coefficient.",
+"Not verified: no published worked example runs through this calculator in the tests yet (ADR-0010). Each step is checked against its exact value, and the shape's area, centroid, second moments and plastic moduli against the drawn shape integrated numerically, in the tests (ADR-0026, Q1)."
+],
+"notes": [],
+"outputs": {
+"deflection": {
+"copies": {
+"full": "0.1970689655",
+"shown": "0.1971",
+"value": "0.1971",
+"with_unit": "0.1971 mm"
+},
+"shown": "0.1971 mm",
+"spoken": "0.1971 millimeters"
+},
+"deflection_at": {
+"copies": {
+"full": "762",
+"shown": "762.0000",
+"value": "762.0000",
+"with_unit": "762.0000 mm"
+},
+"shown": "762.0000 mm",
+"spoken": "762.0000 millimeters"
+},
+"left_reaction": {
+"copies": {
+"full": "1112.055404",
+"shown": "1112.06",
+"value": "1112.06",
+"with_unit": "1112.06 N"
+},
+"shown": "1112.06 N",
+"spoken": "1112.06 newtons"
+},
+"moment": {
+"copies": {
+"full": "847386.2177",
+"shown": "847386",
+"value": "847386",
+"with_unit": "847386 N·mm"
+},
+"shown": "847386 N·mm",
+"spoken": "847386 newton millimeters"
+},
+"ratio": {
+"copies": {
+"full": "0.1041666667",
+"shown": "0.1042",
+"value": "0.1042",
+"with_unit": "0.1042"
+},
+"shown": "0.1042",
+"spoken": "0.1042"
+},
+"right_reaction": {
+"copies": {
+"full": "1112.055404",
+"shown": "1112.06",
+"value": "1112.06",
+"with_unit": "1112.06 N"
+},
+"shown": "1112.06 N",
+"spoken": "1112.06 newtons"
+},
+"shear": {
+"copies": {
+"full": "1112.055404",
+"shown": "1112.06",
+"value": "1112.06",
+"with_unit": "1112.06 N"
+},
+"shown": "1112.06 N",
+"spoken": "1112.06 newtons"
+},
+"stress": {
+"copies": {
+"full": "17.23689323",
+"shown": "17.2",
+"value": "17.2",
+"with_unit": "17.2 MPa"
+},
+"shown": "17.2 MPa",
+"spoken": "17.2 megapascals"
+}
+},
+"steps": [
+[
+"L - a",
+"1524.0000 - 762.0000",
+"762.0000 mm"
+],
+[
+"P·b/L",
+"2224.11·762.0000/1524.0000",
+"1112.06 N"
+],
+[
+"P·a/L",
+"2224.11·762.0000/1524.0000",
+"1112.06 N"
+],
+[
+"max(R1, R2)",
+"max(1112.06, 1112.06)",
+"1112.06 N"
+],
+[
+"P·a·b/L",
+"2224.11·762.0000·762.0000/1524.0000",
+"847386 N·mm"
+],
+[
+"M/S",
+"847386/49161.2",
+"17.2 MPa"
+],
+[
+"sigma/Fa",
+"17.2/165.5",
+"0.1042"
+],
+[
+"min(a, b)",
+"min(762.0000, 762.0000)",
+"762.0000 mm"
+],
+[
+"P·bs·(L^2 - bs^2)^1.5/(9·√(3)·E·I·L)",
+"2224.11·762.0000·(1524.0000^2 - 762.0000^2)^1.5/(9·√(3)·199948.0·4162310·1524.0000)",
+"0.1971 mm"
+],
+[
+"√((L^2 - bs^2)/3)",
+"√((1524.0000^2 - 762.0000^2)/3)",
+"762.0000 mm"
+],
+[
+"xs",
+"762.0000",
+"762.0000 mm"
+]
+],
+"tsv": "M\tMaximum moment\t847386\tN·mm\nV\tMaximum shear\t1112.06\tN\nsigma\tBending stress\t17.2\tMPa\nratio\tStress ratio\t0.1042\t\ndelta\tMaximum deflection\t0.1971\tmm\nR1\tLeft reaction\t1112.06\tN\nR2\tRight reaction\t1112.06\tN\nxd\tMaximum deflection's place\t762.0000\tmm\n"
+},
+"structural.simple_span_point_load|elastic|mm|.|low allowable": {
+"error": "Allowable stress (Fa) must be greater than 0 MPa"
+},
+"structural.simple_span_point_load|elastic|mm|.|low inertia": {
+"error": "Second moment of area (I) must be greater than 0 mm⁴"
+},
+"structural.simple_span_point_load|elastic|mm|.|low load": {
+"error": "Point load (P) must be greater than 0 N"
+},
+"structural.simple_span_point_load|elastic|mm|.|low modulus": {
+"error": "Elastic modulus (E) must be greater than 0 MPa"
+},
+"structural.simple_span_point_load|elastic|mm|.|low position": {
+"error": "Load position (a) must be greater than 0 mm"
+},
+"structural.simple_span_point_load|elastic|mm|.|low section_modulus": {
+"error": "Section modulus (S) must be greater than 0 mm³"
+},
+"structural.simple_span_point_load|elastic|mm|.|low span": {
+"error": "Span (L) must be greater than 0 mm"
+},
+"structural.simple_span_point_load|elastic|mm|.|x0.01 allowable": {
+"sha256": "b63ada172fbe3bd7b28acd7b5fb5656fdb43c844ef690536d426e901bb69374b"
+},
+"structural.simple_span_point_load|elastic|mm|.|x0.01 inertia": {
+"sha256": "1edaf818105ee3ff16983ebedd4d400dacd192bad90ac5fcf8735da21c216d7f"
+},
+"structural.simple_span_point_load|elastic|mm|.|x0.01 load": {
+"sha256": "c666f5c6ad6670595a226c277d19f8b29a5dec8d34a69e6753e2281d94cbf57b"
+},
+"structural.simple_span_point_load|elastic|mm|.|x0.01 modulus": {
+"sha256": "b8e43885d65ca691b288de7bee75a29dd037ecaa374b5ebc1ea57c0c3b953dcb"
+},
+"structural.simple_span_point_load|elastic|mm|.|x0.01 position": {
+"sha256": "17a1fb6f59354554718ad828d4b953c627bf36b314103c16d45b344b175b5879"
+},
+"structural.simple_span_point_load|elastic|mm|.|x0.01 section_modulus": {
+"sha256": "d5d8d92f112c55c4d1016a3e04142aaa37afebb7517dd49907b77788ae8c62fa"
+},
+"structural.simple_span_point_load|elastic|mm|.|x0.01 span": {
+"sha256": "8a45ddf3a691fbde3383f2bb266cca11d267b19388f3dc34b004956e99df55b1"
+},
+"structural.simple_span_point_load|elastic|mm|.|x0.1 allowable": {
+"sha256": "91c51d2bfb333bb3cdf93a9bb1ea6963e191623762ccc5575281b673eac1b5bd"
+},
+"structural.simple_span_point_load|elastic|mm|.|x0.1 inertia": {
+"sha256": "71f404329625224c0a1fdb393be48589f6e13b5b462b259c685de027f06c9506"
+},
+"structural.simple_span_point_load|elastic|mm|.|x0.1 load": {
+"sha256": "bae3ce3cc33aeaf8c6a5ed3e321f880c545b0bd89ad446bd6bd56f4624193d2e"
+},
+"structural.simple_span_point_load|elastic|mm|.|x0.1 modulus": {
+"sha256": "10659964c29bc0d1e26ea11e7e6d992417b5305175c81be7e82bad44882755d0"
+},
+"structural.simple_span_point_load|elastic|mm|.|x0.1 position": {
+"sha256": "37df472b22e1994262320a9128d4395e00a0d41b69f322eb5bf4948dff601442"
+},
+"structural.simple_span_point_load|elastic|mm|.|x0.1 section_modulus": {
+"sha256": "5912275d7ef253a8070c20d51e7a3cf48ae6a611e70c055baffc123439f43445"
+},
+"structural.simple_span_point_load|elastic|mm|.|x0.1 span": {
+"sha256": "8a45ddf3a691fbde3383f2bb266cca11d267b19388f3dc34b004956e99df55b1"
+},
+"structural.simple_span_point_load|elastic|mm|.|x10.0 allowable": {
+"sha256": "37cd345ecb3b36c5addcd4ba89b8921d653a86fb5e6df7c43d36607b2910e8f3"
+},
+"structural.simple_span_point_load|elastic|mm|.|x10.0 inertia": {
+"sha256": "c4db8f6ff48ed455ce99d9b5256abe75a4eba0afb3fb9ba7c882626a79c5a469"
+},
+"structural.simple_span_point_load|elastic|mm|.|x10.0 load": {
+"sha256": "17754aa66ca992077d952af6feaaa9fb435683d5e084e9cb855d61abd4977ea6"
+},
+"structural.simple_span_point_load|elastic|mm|.|x10.0 modulus": {
+"sha256": "48ba7d68dad027efe06b8a93a89ebbe6969301ca899d012fb4d8b09627af3b53"
+},
+"structural.simple_span_point_load|elastic|mm|.|x10.0 position": {
+"sha256": "8a45ddf3a691fbde3383f2bb266cca11d267b19388f3dc34b004956e99df55b1"
+},
+"structural.simple_span_point_load|elastic|mm|.|x10.0 section_modulus": {
+"sha256": "284e51fb2afa80f3e6a5dd12600fe09bac2a8c3789a8bce2d279e14bdb7428b3"
+},
+"structural.simple_span_point_load|elastic|mm|.|x10.0 span": {
+"sha256": "fce4ce377a486be4f64ead49374c5cbc02696da2b190eb131025365d32a4c9b0"
+},
+"structural.simple_span_point_load|elastic|mm|.|x100.0 allowable": {
+"sha256": "da6357ac0d19396824f9d16b52378a6a6eb7a0042eeed576987565d782e737ac"
+},
+"structural.simple_span_point_load|elastic|mm|.|x100.0 inertia": {
+"sha256": "e520546f3678931243eab1aeaad2214f9f5e5d165534bb9d279c38cb319b38cf"
+},
+"structural.simple_span_point_load|elastic|mm|.|x100.0 load": {
+"sha256": "12cf9e1439d0a76f45f465dcf8f3a69013e322008eaa84ae5e55fb9201334dd9"
+},
+"structural.simple_span_point_load|elastic|mm|.|x100.0 modulus": {
+"sha256": "d84c27ba34edbd5fcd7d1c85dbc781e12d38b433efd8cbb753e2780556ec7b0c"
+},
+"structural.simple_span_point_load|elastic|mm|.|x100.0 position": {
+"sha256": "8a45ddf3a691fbde3383f2bb266cca11d267b19388f3dc34b004956e99df55b1"
+},
+"structural.simple_span_point_load|elastic|mm|.|x100.0 section_modulus": {
+"sha256": "650cddd9c6c012a91a6dac9cdee0b709b2be8e7f0072a9908e5dd668dd6b7646"
+},
+"structural.simple_span_point_load|elastic|mm|.|x100.0 span": {
+"sha256": "62a47f2c2ce1be84139a62b8bda1aa1d0bcd78b3ec6c6a201638bbd4dc6aaf05"
+},
+"structural.simple_span_uniform_load|elastic|in|,|defaults": {
+"inputs": {
+"allowable": "24,0 ksi",
+"inertia": "10,0000 in⁴",
+"load": "10,0000 lbf/in",
+"modulus": "29000,0 ksi",
+"section_modulus": "3,00000 in³",
+"span": "60,0000 in"
+},
+"method_notes": [
+"Euler-Bernoulli small deflection of a prismatic beam: shear deformation is left out, which matters for a short, deep beam and for wood (the Wood Handbook's Eq. 9-2 adds a term for it).",
+"Bending is about a principal axis of the section only; an angle bent about another axis bends both ways at once, which this doesn't model.",
+"E, I, S and the allowable stress are yours to enter, each from a source you cite. The stress ratio is σ over that allowable: a number to compare, not a pass or a fail.",
+"Verified for δ against SkyCiv's worked example, a simply supported span of 10 m under 10 kN/m, E 200 GPa and I 0.0015 m⁴, whose deflection is 4.34 mm. The other outputs are checked as an unverified beam's are (ADR-0026, Q1)."
+],
+"notes": [],
+"outputs": {
+"deflection": {
+"copies": {
+"full": "0.005818965517",
+"shown": "0,0058",
+"value": "0.0058",
+"with_unit": "0.0058 in"
+},
+"shown": "0,0058 in",
+"spoken": "0,0058 inches"
+},
+"moment": {
+"copies": {
+"full": "4500",
+"shown": "4500,00",
+"value": "4500.00",
+"with_unit": "4500.00 lbf·in"
+},
+"shown": "4500,00 lbf·in",
+"spoken": "4500,00 pound-force inches"
+},
+"ratio": {
+"copies": {
+"full": "0.0625",
+"shown": "0,0625",
+"value": "0.0625",
+"with_unit": "0.0625"
+},
+"shown": "0,0625",
+"spoken": "0,0625"
+},
+"shear": {
+"copies": {
+"full": "300",
+"shown": "300,000",
+"value": "300.000",
+"with_unit": "300.000 lbf"
+},
+"shown": "300,000 lbf",
+"spoken": "300,000 pounds-force"
+},
+"stress": {
+"copies": {
+"full": "1.5",
+"shown": "1,5",
+"value": "1.5",
+"with_unit": "1.5 ksi"
+},
+"shown": "1,5 ksi",
+"spoken": "1,5 kips per square inch"
+}
+},
+"steps": [
+[
+"w·L/2",
+"10,0000·60,0000/2",
+"300,000 lbf"
+],
+[
+"w·L^2/8",
+"10,0000·60,0000^2/8",
+"4500,00 lbf·in"
+],
+[
+"M/S",
+"4500,00/3,00000",
+"1,5 ksi"
+],
+[
+"sigma/Fa",
+"1,5/24,0",
+"0,0625"
+],
+[
+"5·w·L^4/(384·E·I)",
+"5·10,0000·60,0000^4/(384·29000,0·10,0000)",
+"0,0058 in"
+]
+],
+"tsv": "M\tMaximum moment\t4500,00\tlbf·in\nV\tMaximum shear\t300,000\tlbf\nsigma\tBending stress\t1,5\tksi\nratio\tStress ratio\t0,0625\t\ndelta\tMaximum deflection\t0,0058\tin\n"
+},
+"structural.simple_span_uniform_load|elastic|in|,|low allowable": {
+"error": "Allowable stress (Fa) must be greater than 0 ksi"
+},
+"structural.simple_span_uniform_load|elastic|in|,|low inertia": {
+"error": "Second moment of area (I) must be greater than 0 in⁴"
+},
+"structural.simple_span_uniform_load|elastic|in|,|low load": {
+"error": "Uniform load (w) must be greater than 0 lbf/in"
+},
+"structural.simple_span_uniform_load|elastic|in|,|low modulus": {
+"error": "Elastic modulus (E) must be greater than 0 ksi"
+},
+"structural.simple_span_uniform_load|elastic|in|,|low section_modulus": {
+"error": "Section modulus (S) must be greater than 0 in³"
+},
+"structural.simple_span_uniform_load|elastic|in|,|low span": {
+"error": "Span (L) must be greater than 0 in"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x0.01 allowable": {
+"sha256": "9dd3a45d841b7058d670b801b9c0947cc4569706cae7426cb3a5a6c8846e281c"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x0.01 inertia": {
+"sha256": "ac02bebc1718823c2ccdbd79c9aeb43d6e5ee06e3aa159cda2a2b3d8b2d768fe"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x0.01 load": {
+"sha256": "9b1f4a62b1f5eb1392ad1ae396848332a47183c1d936bf15cbece7d82c6ce04b"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x0.01 modulus": {
+"sha256": "8b0fe54109c5af40182c417ebe9d3f30dec66025fff1aabd0de1d81ee4a829c4"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x0.01 section_modulus": {
+"sha256": "0453bcde944f2c3acbad311597e7a9051769e6d12a18b3a0742667a027dbcdb7"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x0.01 span": {
+"sha256": "24bed2985b0c0655eca5d59de2cc859d4c397bd158887b0c1ae1cffa5217a158"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x0.1 allowable": {
+"sha256": "0cb9b1921acb02c1d3142d535c4f20efb1dad8721a8ef53070a34a2ca76301d3"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x0.1 inertia": {
+"sha256": "fe4ddc93a6df3a83d63d00a4932b5626d866dda5e4b1eb1c73299cf41c78d36c"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x0.1 load": {
+"sha256": "bc23b7b9bcba6aa9bd6530f40ba41c230142ea3e652eccb1c02c0eff23c8398c"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x0.1 modulus": {
+"sha256": "0c97b23202da2f82c86af528972feb852383853a59a5a4fd4eeab65b5abac017"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x0.1 section_modulus": {
+"sha256": "1839ff86404f1fd4ecd0fb65029654632e9689a9b0c773cfeb4cbde962985db9"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x0.1 span": {
+"sha256": "10c48c6b47a9f14f2212c23fd6543f01bb02138328e7b1f9cf72ec97bb357568"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x10.0 allowable": {
+"sha256": "bc46538929d27dcc7cacff1bdfec5b537a0733eacfc22f7e09f5207bc7b29e3e"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x10.0 inertia": {
+"sha256": "8f4e0d0ac503c8e2a0499f67bd14af82f65aca5d70efb5005c0114c9305619fd"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x10.0 load": {
+"sha256": "906259ed26c6022bd400a42d4dab10125b55c69a21add8bfd39886c9fc493d6d"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x10.0 modulus": {
+"sha256": "2e008bbd8d61b6ff0278c91f44f7301bd5d719343ac48e5d652b7ff1c5abbd11"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x10.0 section_modulus": {
+"sha256": "0f753e4212d18257689fe9fba9b25216804443ab663e0de348029ff70db81684"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x10.0 span": {
+"sha256": "6fd3502807fe3c6d62240b3857145e1ab7304b3855804935133e952a0498c633"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x100.0 allowable": {
+"sha256": "6e73cd5325f1e5ba156036351b382dd563924c4ced8c4964ebf1c3478d9158cf"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x100.0 inertia": {
+"sha256": "ee7439332fec3d47dafd68f4cc9c2c984668c714bdf936a092cc6f85a5082787"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x100.0 load": {
+"sha256": "bb287f2565b53442450eb2f968e2bc693ace74937541fd481e85934d06dbd1a0"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x100.0 modulus": {
+"sha256": "843d1fa44c8c48994db46358d418cf6b4d638df83e6fff118ecfc908ad768d29"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x100.0 section_modulus": {
+"sha256": "02cb80b9b0b5f35dd0b961b734720384200b7ac0e395fc29e12f801eec4aae86"
+},
+"structural.simple_span_uniform_load|elastic|in|,|x100.0 span": {
+"sha256": "3ed5c8d3aaee4f3cc15cbd62500469b7136336a18c1f35920425a61dc6ff74be"
+},
+"structural.simple_span_uniform_load|elastic|in|.|defaults": {
+"cli": "Simple span, uniform load - Elastic, small deflection\n\nInputs\n  L      Span                             60.0000 in  (default)\n  w      Uniform load                     10.0000 lbf/in  (default)\n  E      Elastic modulus                  29000.0 ksi  (default)\n  I      Second moment of area            10.0000 in⁴  (default)\n  S      Section modulus                  3.00000 in³  (default)\n  Fa     Allowable stress                 24.0 ksi  (default)\n\nWork\n  V = w·L/2\n    = 10.0000·60.0000/2\n    = 300.000 lbf\n  M = w·L^2/8\n    = 10.0000·60.0000^2/8\n    = 4500.00 lbf·in\n  sigma = M/S\n        = 4500.00/3.00000\n        = 1.5 ksi\n  ratio = sigma/Fa\n        = 1.5/24.0\n        = 0.0625\n  delta = 5·w·L^4/(384·E·I)\n        = 5·10.0000·60.0000^4/(384·29000.0·10.0000)\n        = 0.0058 in\n\nResults\n  M      Maximum moment                   4500.00 lbf·in\n  V      Maximum shear                    300.000 lbf\n  sigma  Bending stress                   1.5 ksi\n  ratio  Stress ratio                     0.0625\n  delta  Maximum deflection               0.0058 in\n\nMethod status: verified for δ. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
+"inputs": {
+"allowable": "24.0 ksi",
+"inertia": "10.0000 in⁴",
+"load": "10.0000 lbf/in",
+"modulus": "29000.0 ksi",
+"section_modulus": "3.00000 in³",
+"span": "60.0000 in"
+},
+"method_notes": [
+"Euler-Bernoulli small deflection of a prismatic beam: shear deformation is left out, which matters for a short, deep beam and for wood (the Wood Handbook's Eq. 9-2 adds a term for it).",
+"Bending is about a principal axis of the section only; an angle bent about another axis bends both ways at once, which this doesn't model.",
+"E, I, S and the allowable stress are yours to enter, each from a source you cite. The stress ratio is σ over that allowable: a number to compare, not a pass or a fail.",
+"Verified for δ against SkyCiv's worked example, a simply supported span of 10 m under 10 kN/m, E 200 GPa and I 0.0015 m⁴, whose deflection is 4.34 mm. The other outputs are checked as an unverified beam's are (ADR-0026, Q1)."
+],
+"notes": [],
+"outputs": {
+"deflection": {
+"copies": {
+"full": "0.005818965517",
+"shown": "0.0058",
+"value": "0.0058",
+"with_unit": "0.0058 in"
+},
+"shown": "0.0058 in",
+"spoken": "0.0058 inches"
+},
+"moment": {
+"copies": {
+"full": "4500",
+"shown": "4500.00",
+"value": "4500.00",
+"with_unit": "4500.00 lbf·in"
+},
+"shown": "4500.00 lbf·in",
+"spoken": "4500.00 pound-force inches"
+},
+"ratio": {
+"copies": {
+"full": "0.0625",
+"shown": "0.0625",
+"value": "0.0625",
+"with_unit": "0.0625"
+},
+"shown": "0.0625",
+"spoken": "0.0625"
+},
+"shear": {
+"copies": {
+"full": "300",
+"shown": "300.000",
+"value": "300.000",
+"with_unit": "300.000 lbf"
+},
+"shown": "300.000 lbf",
+"spoken": "300.000 pounds-force"
+},
+"stress": {
+"copies": {
+"full": "1.5",
+"shown": "1.5",
+"value": "1.5",
+"with_unit": "1.5 ksi"
+},
+"shown": "1.5 ksi",
+"spoken": "1.5 kips per square inch"
+}
+},
+"steps": [
+[
+"w·L/2",
+"10.0000·60.0000/2",
+"300.000 lbf"
+],
+[
+"w·L^2/8",
+"10.0000·60.0000^2/8",
+"4500.00 lbf·in"
+],
+[
+"M/S",
+"4500.00/3.00000",
+"1.5 ksi"
+],
+[
+"sigma/Fa",
+"1.5/24.0",
+"0.0625"
+],
+[
+"5·w·L^4/(384·E·I)",
+"5·10.0000·60.0000^4/(384·29000.0·10.0000)",
+"0.0058 in"
+]
+],
+"tsv": "M\tMaximum moment\t4500.00\tlbf·in\nV\tMaximum shear\t300.000\tlbf\nsigma\tBending stress\t1.5\tksi\nratio\tStress ratio\t0.0625\t\ndelta\tMaximum deflection\t0.0058\tin\n"
+},
+"structural.simple_span_uniform_load|elastic|in|.|low allowable": {
+"error": "Allowable stress (Fa) must be greater than 0 ksi"
+},
+"structural.simple_span_uniform_load|elastic|in|.|low inertia": {
+"error": "Second moment of area (I) must be greater than 0 in⁴"
+},
+"structural.simple_span_uniform_load|elastic|in|.|low load": {
+"error": "Uniform load (w) must be greater than 0 lbf/in"
+},
+"structural.simple_span_uniform_load|elastic|in|.|low modulus": {
+"error": "Elastic modulus (E) must be greater than 0 ksi"
+},
+"structural.simple_span_uniform_load|elastic|in|.|low section_modulus": {
+"error": "Section modulus (S) must be greater than 0 in³"
+},
+"structural.simple_span_uniform_load|elastic|in|.|low span": {
+"error": "Span (L) must be greater than 0 in"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x0.01 allowable": {
+"sha256": "9832eb320fe40e6548abfd3238dbd2a96c520a32e4e777ad4329d7d801f410fb"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x0.01 inertia": {
+"sha256": "da79637fe4b962d1a7e279179749211d910490c388eea3c4f0f8936ce68fa295"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x0.01 load": {
+"sha256": "970a29dc439628e7bbf07f50cb4628e356af0c21488fe59f727e6d9de38b202a"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x0.01 modulus": {
+"sha256": "cb05c56fc0369a761c0f8c7dfaa69c3857e9868cbe9e691f6a54f0d4ac255e12"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x0.01 section_modulus": {
+"sha256": "acdc058f4d539440d62163e5b4f8176d525019ca0147bc43a528856ae9b89a9e"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x0.01 span": {
+"sha256": "468fb0f11c51de7352b874f2008744ac46d3318ca67c1032ac8b2c70d8a5c624"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x0.1 allowable": {
+"sha256": "86b699b857e951e02cdf5cdf9e18d79c1d6f838f8b5619a00c89fa807806ea6e"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x0.1 inertia": {
+"sha256": "3e2b7dd6854188cca6b47384d9ab3e4d5f76a859a3f5aa963227d33a07d7f2e8"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x0.1 load": {
+"sha256": "2d3611e240d2ed8f2c41dd80ab477de3f5474022649a8b82d9981ca1b63fd36f"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x0.1 modulus": {
+"sha256": "0700e5830e7c42b87c6f2f42b92324656ff03060403354002eff720322c20cff"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x0.1 section_modulus": {
+"sha256": "189d4d3d7532fae665d82784b8d940941ae9fa67470887a3d95bff20df5c6c2c"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x0.1 span": {
+"sha256": "dd312deefa9ba7f7e1d2bb98fea137dfe4e243a80075916b368562461c5b54f6"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x10.0 allowable": {
+"sha256": "2b8a0730693d6cd685597738ebf3c231fcad521d341a82a2c8cd0a20532cbccb"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x10.0 inertia": {
+"sha256": "782cc026fb31798e9b6ab7766570c55ffdadaa837b1408597e25ed6ca725c79d"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x10.0 load": {
+"sha256": "141ba733a24f52f1395a615959ab5711fcc869c80ff472e27e7b0614a9f6b7c2"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x10.0 modulus": {
+"sha256": "92b6be1c8083b6ddbba0fd9576c387594b95dc5c3432c5efdcab85a11d9df460"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x10.0 section_modulus": {
+"sha256": "a0dfe02a28bf57c778dbe9ea507b743c03ada8bbfa25edcff81ab7cdc89906fa"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x10.0 span": {
+"sha256": "1df7812b3d8c6f4ba80b7d424c1d61cba1824154e77ca17618c18244d5acdaf0"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x100.0 allowable": {
+"sha256": "d721444213a0600b36cb8158ad801ef777d3ab9544c77738d0df376041bcf0d6"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x100.0 inertia": {
+"sha256": "afcdb2ef0cc851f606c4d725caeaf10a13708b23fdd64f7a4aff7de85c3b1a75"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x100.0 load": {
+"sha256": "02069a24e55c8b41d6e35a3e9d45a3cfb28cfe1328f645b9d966e36f774ddbac"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x100.0 modulus": {
+"sha256": "fb845b791c02c64fd890ede26ba0ea377883c1722de75ea79edac9bd5ec3e44a"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x100.0 section_modulus": {
+"sha256": "7c7345c2af7f1d0d95fd1245f6f92975338b2aa510fef0775f460406f2fd3902"
+},
+"structural.simple_span_uniform_load|elastic|in|.|x100.0 span": {
+"sha256": "a9d069b57d1aaa530c5bd24c51ecb9d29216fff3ec531f5809db0334db95b5d6"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|defaults": {
+"cli": "Simple span, uniform load - Elastic, small deflection\n\nInputs\n  L      Span                             1524.0000 mm  (default)\n  w      Uniform load                     1.75127 N/mm  (default)\n  E      Elastic modulus                  199948.0 MPa  (default)\n  I      Second moment of area            4162310 mm⁴  (default)\n  S      Section modulus                  49161.2 mm³  (default)\n  Fa     Allowable stress                 165.5 MPa  (default)\n\nWork\n  V = w·L/2\n    = 1.75127·1524.0000/2\n    = 1334.47 N\n  M = w·L^2/8\n    = 1.75127·1524.0000^2/8\n    = 508432 N·mm\n  sigma = M/S\n        = 508432/49161.2\n        = 10.3 MPa\n  ratio = sigma/Fa\n        = 10.3/165.5\n        = 0.0625\n  delta = 5·w·L^4/(384·E·I)\n        = 5·1.75127·1524.0000^4/(384·199948.0·4162310)\n        = 0.1478 mm\n\nResults\n  M      Maximum moment                   508432 N·mm\n  V      Maximum shear                    1334.47 N\n  sigma  Bending stress                   10.3 MPa\n  ratio  Stress ratio                     0.0625\n  delta  Maximum deflection               0.1478 mm\n\nMethod status: verified for δ. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
+"inputs": {
+"allowable": "165.5 MPa",
+"inertia": "4162310 mm⁴",
+"load": "1.75127 N/mm",
+"modulus": "199948.0 MPa",
+"section_modulus": "49161.2 mm³",
+"span": "1524.0000 mm"
+},
+"method_notes": [
+"Euler-Bernoulli small deflection of a prismatic beam: shear deformation is left out, which matters for a short, deep beam and for wood (the Wood Handbook's Eq. 9-2 adds a term for it).",
+"Bending is about a principal axis of the section only; an angle bent about another axis bends both ways at once, which this doesn't model.",
+"E, I, S and the allowable stress are yours to enter, each from a source you cite. The stress ratio is σ over that allowable: a number to compare, not a pass or a fail.",
+"Verified for δ against SkyCiv's worked example, a simply supported span of 10 m under 10 kN/m, E 200 GPa and I 0.0015 m⁴, whose deflection is 4.34 mm. The other outputs are checked as an unverified beam's are (ADR-0026, Q1)."
+],
+"notes": [],
+"outputs": {
+"deflection": {
+"copies": {
+"full": "0.1478017241",
+"shown": "0.1478",
+"value": "0.1478",
+"with_unit": "0.1478 mm"
+},
+"shown": "0.1478 mm",
+"spoken": "0.1478 millimeters"
+},
+"moment": {
+"copies": {
+"full": "508431.7306",
+"shown": "508432",
+"value": "508432",
+"with_unit": "508432 N·mm"
+},
+"shown": "508432 N·mm",
+"spoken": "508432 newton millimeters"
+},
+"ratio": {
+"copies": {
+"full": "0.0625",
+"shown": "0.0625",
+"value": "0.0625",
+"with_unit": "0.0625"
+},
+"shown": "0.0625",
+"spoken": "0.0625"
+},
+"shear": {
+"copies": {
+"full": "1334.466485",
+"shown": "1334.47",
+"value": "1334.47",
+"with_unit": "1334.47 N"
+},
+"shown": "1334.47 N",
+"spoken": "1334.47 newtons"
+},
+"stress": {
+"copies": {
+"full": "10.34213594",
+"shown": "10.3",
+"value": "10.3",
+"with_unit": "10.3 MPa"
+},
+"shown": "10.3 MPa",
+"spoken": "10.3 megapascals"
+}
+},
+"steps": [
+[
+"w·L/2",
+"1.75127·1524.0000/2",
+"1334.47 N"
+],
+[
+"w·L^2/8",
+"1.75127·1524.0000^2/8",
+"508432 N·mm"
+],
+[
+"M/S",
+"508432/49161.2",
+"10.3 MPa"
+],
+[
+"sigma/Fa",
+"10.3/165.5",
+"0.0625"
+],
+[
+"5·w·L^4/(384·E·I)",
+"5·1.75127·1524.0000^4/(384·199948.0·4162310)",
+"0.1478 mm"
+]
+],
+"tsv": "M\tMaximum moment\t508432\tN·mm\nV\tMaximum shear\t1334.47\tN\nsigma\tBending stress\t10.3\tMPa\nratio\tStress ratio\t0.0625\t\ndelta\tMaximum deflection\t0.1478\tmm\n"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|low allowable": {
+"error": "Allowable stress (Fa) must be greater than 0 MPa"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|low inertia": {
+"error": "Second moment of area (I) must be greater than 0 mm⁴"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|low load": {
+"error": "Uniform load (w) must be greater than 0 N/mm"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|low modulus": {
+"error": "Elastic modulus (E) must be greater than 0 MPa"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|low section_modulus": {
+"error": "Section modulus (S) must be greater than 0 mm³"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|low span": {
+"error": "Span (L) must be greater than 0 mm"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x0.01 allowable": {
+"sha256": "8e8ebc700a5e56bc3c7d55a44b1aecf763687cde919e0f8164605b0a754e8f2e"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x0.01 inertia": {
+"sha256": "3dee557e260f99e87360d1806c14bf05f2675a133942c05ce483525ce45fbdf4"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x0.01 load": {
+"sha256": "991c557f920747be6ca5236766134a2403666bfe2876495028ac956ff04947e2"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x0.01 modulus": {
+"sha256": "54ec987ba1cf353b1fa69dfab4a432a8cc8fc6e1598b4cc716071c9066cf8f81"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x0.01 section_modulus": {
+"sha256": "271782e5889fd5e7a8d0ce815951c25a46d2975c77694f840dc5eff6e06b6fc9"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x0.01 span": {
+"sha256": "0ed98572a49d6f05d739f5572c434ceb258077c5401389e5293be159bf6c9312"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x0.1 allowable": {
+"sha256": "fe467a2c2f06d7efd57087fd64148fd86e5f8978cb201b91ef2d86e1e126c9d4"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x0.1 inertia": {
+"sha256": "4437d3d6ff7759a53c67ed783e018a14ea5d5a15294a20a957bac05cfe655a03"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x0.1 load": {
+"sha256": "355310797e30a0b33e6438068c04a16beb88f1d9f0983216a318c632b6cb4c58"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x0.1 modulus": {
+"sha256": "9209c19c75f0d1f376cd238bdd5ba6922721287b93f349a58245853e6dc23659"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x0.1 section_modulus": {
+"sha256": "537e0322a42c4309efc124bd9746c2444c0cc382aa23c0e014ea64fde021b63c"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x0.1 span": {
+"sha256": "af63a6745ce5ab0a159e2c3f849d0d92f08908edd7413e00e8dc91323ffb491d"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x10.0 allowable": {
+"sha256": "0d600b4f71e4c5f3cee3180936b1ccbeecfbd9ad782ead86f1337226ac9c0bbf"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x10.0 inertia": {
+"sha256": "c1f7a7ca37a6ecc8e1c7b5bd32d920aa7a2d5d9989df804a52b7cfd682232bd1"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x10.0 load": {
+"sha256": "dcf9d184924d307aee7b3f7dfee63da43e5f17236f5fd41f48b4c1b11899d1b9"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x10.0 modulus": {
+"sha256": "2268002865251ef69d2fbc80ffb9c8d8c757e84942201896567802aa927411dd"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x10.0 section_modulus": {
+"sha256": "c86015179fceba8c8cca70a9e81570171399fb08f78f62e0ad7336e5db848e90"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x10.0 span": {
+"sha256": "106e3405ddffd903411d2c160ff30d9a3422d5c7b0a62283d98ca63470472187"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x100.0 allowable": {
+"sha256": "27c3b72bb622125fb52f92de44f4dc36e31130d18eb3107d3e5aba4d3aeceec5"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x100.0 inertia": {
+"sha256": "2c68a6162ee28578e3f1e1f7743158b6cb4131b8f2b685605ffded66be8785eb"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x100.0 load": {
+"sha256": "1c0c432c8c666f6cdea594768c001ca60811f819d85dc384319c50fe6ad5af72"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x100.0 modulus": {
+"sha256": "ee4ba9fd5889f0160fc63c2d367c9fbc7da9b7e7501f57ba91a0e8af51948d22"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x100.0 section_modulus": {
+"sha256": "920976f68880d682a982377b8ffa8c2ca6c5de46db32c93efc87604c219a0db7"
+},
+"structural.simple_span_uniform_load|elastic|mm|.|x100.0 span": {
+"sha256": "c73327bef2fe28a449b17f6f893164fcd69034986e7c2659ddde20ce8a39a6d4"
 }
 }

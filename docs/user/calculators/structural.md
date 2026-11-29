@@ -1,4 +1,4 @@
-# Structural members: section properties
+# Structural members: section properties and beam checks
 
 Each section calculator takes a stock shape's dimensions as they're drawn and gives its
 section properties at once. No shape table is used, so the results are for the shape on
@@ -91,6 +91,47 @@ thickness t. The heel is at the origin, with the vertical leg along y.
 Give the depth d, the flange width bf, the flange thickness tf, and the web thickness tw,
 for a doubly symmetric shape. Ix = (bf·d³ − (bf − tw)·(d − 2·tf)³)/12.
 
+## Beam checks
+
+Four calculators check a prismatic beam bent about a principal axis of its section: a
+cantilever with a load at its free end, a cantilever with a uniform load (the usual first
+model of a post under wind), a simple span with a point load anywhere along it, and a
+simple span with a uniform load. Each gives:
+
+| Symbol | Result |
+|---|---|
+| M | The greatest bending moment, and where it acts |
+| V | The greatest shear |
+| σ (`sigma`) | The bending stress, M/S, at the face whose S you gave |
+| ratio | The stress ratio, σ over the allowable stress you gave |
+| δ (`delta`) | The greatest deflection, and where it is |
+
+The simple span with a point load also gives both reactions and the deflection's place,
+measured from the left support. Its load position must be between the supports.
+
+**You enter the section and the material:** the span, the load, E, I, S, and the
+allowable stress, each from a source you cite, such as a section calculator above for I
+and S, and your code or a materials reference for E and the allowable. For an
+unsymmetric section, run it once with each face's S. **The stress ratio is a number,
+never a verdict:** it compares σ with the allowable you gave, and says nothing about
+whether the member is adequate. That's a licensed engineer's call.
+
+**What the formulas assume:** small deflection of a straight, prismatic beam
+(Euler-Bernoulli), with shear deformation left out, which matters for a short, deep beam
+and for wood, and bending about a principal axis only. An angle bent about another axis
+bends both ways at once, which these don't model.
+
+| Calculator | M, where | V | δ, where |
+|---|---|---|---|
+| Cantilever, end load P | P·L, at the fixed end | P | P·L³/(3·E·I), at the free end |
+| Cantilever, uniform load w | w·L²/2, at the fixed end | w·L | w·L⁴/(8·E·I), at the free end |
+| Simple span, P at a (b = L − a) | P·a·b/L, under the load | the larger reaction | P·b·(L² − b²)^(3/2)/(9·√3·E·I·L), b the shorter part, √((L² − b²)/3) from the far support |
+| Simple span, uniform load w | w·L²/8, at midspan | w·L/2 | 5·w·L⁴/(384·E·I), at midspan |
+
+Loads are in force units (lbf, kip, N, kN), uniform loads in force per length (lbf/in,
+lbf/ft, kip/ft, N/m, kN/m), and moments in force times length (lbf·in, lbf·ft, kip·in,
+kip·ft, N·m, kN·m), each with its picker.
+
 ## Sources
 
 The exact properties are the standard results for plane areas: composite shapes moved
@@ -100,7 +141,16 @@ are also the USDA *Wood Handbook*'s (FPL-GTR-190, 2010, Ch. 9, Eq. 9-3). The tor
 constants cite Timoshenko & Goodier, *Theory of Elasticity*, for the rectangle, and AISC
 Design Guide 9 (Seaburg & Carter) for the tubes and open shapes.
 
-**Status:** only the I-shape's Ix is marked *verified*, against Baker & Haynes,
+The beams' deflections cite the USDA *Wood Handbook* (FPL-GTR-190, 2010, Ch. 9, Eq. 9-2
+and Table 9-1, whose coefficients are 1/3, 1/8, 1/48 and 5/384) and NASA TM X-73305, the
+*Astronautic Structures Manual* (§B4.1.1); the point load at any position cites the AISC
+*Steel Construction Manual*'s Table 3-23 and *Roark's Formulas*; and σ = M/S is the
+flexure formula (Gere & Goodno).
+
+**Status:** the simple span under a uniform load is *verified* for its deflection, against
+SkyCiv's worked example (10 m under 10 kN/m, E 200 GPa, I 0.0015 m⁴: 4.34 mm). The other
+beams stay *unverified*; each is checked in the test suite against statics and against
+its elastic curve integrated numerically from its moment diagram. Of the sections, only the I-shape's Ix is marked *verified*, against Baker & Haynes,
 *Engineering Statics* (LibreTexts), §10.4, Example 10.4.1, which gives 226 in⁴. Every other
 property stays *unverified* until a published worked example is found. Each one is still
 checked in the test suite: every step against its exact value, and the shape's area,

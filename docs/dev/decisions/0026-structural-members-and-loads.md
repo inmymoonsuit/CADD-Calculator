@@ -1,6 +1,6 @@
 # ADR-0026: Structural members and loads: section properties, beam checks and ASCE 7 wind
 
-* **Status:** **Accepted; section properties built** (maintainer, 2026-11-29; the pilot
+* **Status:** **Accepted; section properties and beam checks built** (maintainer, 2026-11-29; the pilot
   as built is in the amendments). The maintainer approved starting the structural
   calculators, ADR first, answered Q1 to Q4, and accepted it the same day (relayed by
   PM). Its amendments to ADR-0014, ADR-0019 and
@@ -353,3 +353,33 @@ Engine's. All four are decided:
 * **The optional check of LibreTexts' Example 10.4.1** (whether it prints each board's
   own centroidal I, which could verify the rectangle) wasn't done: its pages couldn't be
   read (HTTP 404). The rectangle stays `unverified`.
+
+### 2026-11-29: the beam checks, as built (build order step 4)
+
+* **Units:** `Dimension.FORCE` (N; N, kN, lbf, kip), `MOMENT` (N·mm; N·mm, N·m, kN·m,
+  lbf·in, lbf·ft, kip·in, kip·ft) and `FORCE_PER_LENGTH` (N/mm; N/mm, N/m, kN/m, lbf/in,
+  lbf/ft, kip/ft), declared, each factor exact from the pound-force (the avoirdupois pound
+  under standard gravity, SP 811 Appendix B.8, footnote 23). A set's system picks the shown
+  unit, as for stress: lbf, lbf·in and lbf/in beside inches or feet, the base units beside
+  metric lengths. Aliases carry no hyphen ("pound force"), since a hyphen in a unit's text
+  would join it to a number's minus sign; the names keep theirs.
+* **Calculators:** the four of §3, one method each, `elastic`. The simple span's point load
+  is anywhere between the supports, with both reactions and the deflection's place.
+* **One S per run:** §3 has S entered "top and bottom where they differ"; each calculator
+  takes one S, the face whose stress is wanted, and its help and the user guide say to run
+  an unsymmetric section once per face. A second S would double the inputs for a case the
+  user can run twice.
+* **Sources:** E and the allowable are entered values; the app records them as entered,
+  and the method's notes and the field's help say to take each from a cited source. No
+  text field for the source itself was added.
+* **Verification (Q1):** only the simple span under a uniform load is `verified`, for δ,
+  against SkyCiv's worked example (10 m, 10 kN/m, 200 GPa, 0.0015 m⁴: 4.34 mm). The Wood
+  Handbook and NASA's manual give the formulas and coefficients, not worked examples, so
+  the others stay `unverified`. Each is checked against statics (the reactions balance the
+  load and its moment; the moment diagram's peak) and against its elastic curve, M/(E·I)
+  integrated twice with its supports' conditions; the point load's mirror across midspan,
+  and two symmetric loads superposed, are checked too.
+* **Four long pages, pending the maintainer's approval:** each beam takes eight inputs and
+  gives five to eight results, so all four are taller than the launch height and scroll as
+  a whole (ADR-0023, C2). They're declared in the layout test's list beside the sections.
+* **Not built here:** step 5, velocity and wind.

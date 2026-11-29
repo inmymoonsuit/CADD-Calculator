@@ -61,6 +61,43 @@ AISC_360_HSS = Reference(
     "confirmed at source)",
 )
 
+WOOD_HANDBOOK_BEAMS = Reference(
+    "USDA Forest Products Laboratory, Wood Handbook: Wood as an Engineering Material "
+    "(FPL-GTR-190, 2010)",
+    "Ch. 9, Eq. 9-2 and Table 9-1: bending deflection, its coefficient k_b for a cantilever "
+    "and a simple span under a point and a uniform load",
+)
+NASA_BEAMS = Reference(
+    "NASA TM X-73305, Astronautic Structures Manual, Vol. I (1975)",
+    "§B4.1.1, Table B4.1.1-2: shear, moment and deflection of beams (its case numbers for the "
+    "simple span not confirmed)",
+)
+FLEXURE = Reference(
+    "Gere & Goodno, Mechanics of Materials",
+    "the flexure formula, σ = M/S, for bending about a principal axis (edition and page not "
+    "confirmed)",
+)
+BEAM_FORMULAS = Reference(
+    "AISC Steel Construction Manual",
+    "Table 3-23: shears, moments and deflections, a simple span with a point load at any "
+    "point (case number not confirmed); also Roark's Formulas for Stress and Strain, Table "
+    "8.1",
+)
+SKYCIV_UNIFORM = Reference(
+    "SkyCiv, beam deflection worked example",
+    "a simply supported span under a uniform load: its midspan deflection (title and page "
+    "as Support & Review's research recorded them)",
+)
+BEAM_NOTES = (
+    "Euler-Bernoulli small deflection of a prismatic beam: shear deformation is left out, "
+    "which matters for a short, deep beam and for wood (the Wood Handbook's Eq. 9-2 adds a "
+    "term for it).",
+    "Bending is about a principal axis of the section only; an angle bent about another "
+    "axis bends both ways at once, which this doesn't model.",
+    "E, I, S and the allowable stress are yours to enter, each from a source you cite. The "
+    "stress ratio is σ over that allowable: a number to compare, not a pass or a fail.",
+)
+
 LIBRETEXTS_I_SHAPE = Reference(
     "Baker & Haynes, Engineering Statics: Open and Interactive (LibreTexts)",
     "§10.4, Example 10.4.1: an I-shape's second moment of area about its strong axis",

@@ -66,7 +66,9 @@ STANDARD_GRAVITY = Fraction("9.80665")
 """Standard acceleration of free fall, in m/s², exactly (SP 811 Appendix B.8). With the
 pound, it defines the pound-force (B.8, footnote 23); B.8's own psi and ksi factors are
 rounded, so they come from these definitions instead."""
-PSI_MPA = POUND_KG * STANDARD_GRAVITY / INCH_MM**2
+LBF_N = POUND_KG * STANDARD_GRAVITY
+"""The pound-force, in newtons, exactly: the pound under standard gravity (B.8, fn. 23)."""
+PSI_MPA = LBF_N / INCH_MM**2
 """A pound-force per square inch, in N/mm², which is MPa."""
 
 _PI = Decimal("3.14159265358979323846264338327950288419716939937510582097494459")
@@ -125,6 +127,7 @@ LENGTH, ANGLE, RATIO, STRESS, AREA, COUNT, VOLUME, LENGTH4 = (
     Dimension.VOLUME,
     Dimension.LENGTH4,
 )
+FORCE, MOMENT, FORCE_PER_LENGTH = Dimension.FORCE, Dimension.MOMENT, Dimension.FORCE_PER_LENGTH
 SI, ACCEPTED, US, NONE = (
     UnitSystem.SI,
     UnitSystem.ACCEPTED,
@@ -162,12 +165,26 @@ DIMENSIONS = (
         follows_length=True,
         derivation=Derivation(LENGTH, 4),
     ),
+    DimensionSpec(FORCE, "a force", "N", Precision(6, significant=True), shown_with={US: "lbf"}),
+    DimensionSpec(
+        MOMENT, "a moment", "N·mm", Precision(6, significant=True), shown_with={US: "lbf·in"}
+    ),
+    DimensionSpec(
+        FORCE_PER_LENGTH,
+        "a force per length",
+        "N/mm",
+        Precision(6, significant=True),
+        shown_with={US: "lbf/in"},
+    ),
 )
 """Every dimension. A stress follows the length choice: ksi beside inches or feet, MPa
 otherwise (ADR-0005, amendments). An area is the square of the length choice, in² beside
 inches (ADR-0018 §3), to six significant figures, and a volume and a length to the fourth
 power its cube and fourth power, the same way (ADR-0026 §6). An angle shows in degrees, a
-ratio as a number, and a count as a whole number, with no decimals."""
+ratio as a number, and a count as a whole number, with no decimals. A force, a moment and a
+force per length follow the length's system, as a stress does: lbf, lbf·in and lbf/in
+beside inches or feet, and the base units N, N·mm and N/mm beside metric lengths, each to
+six significant figures (ADR-0026 §6)."""
 
 
 POWERS = {2: (AREA, "²", "sq"), 3: (VOLUME, "³", "cu"), 4: (LENGTH4, "⁴", "")}
@@ -490,3 +507,187 @@ POWERED: tuple[Unit, ...] = (
 (ADR-0018 §3, ADR-0019 §2, ADR-0026 §6)."""
 
 UNITS += POWERED
+
+DECLARED_PRODUCTS: tuple[Unit, ...] = (
+    _unit(
+        "N",
+        NP_("unit", "newton", "newtons"),
+        FORCE,
+        Fraction(1),
+        SI,
+        "Table 3 (newton)",
+        aliases=("newton", "newtons"),
+    ),
+    _unit(
+        "kN",
+        NP_("unit", "kilonewton", "kilonewtons"),
+        FORCE,
+        Fraction(1000),
+        SI,
+        "Table 3 (newton) and Table 5 (kilo)",
+        aliases=("kilonewton", "kilonewtons"),
+    ),
+    _unit(
+        "lbf",
+        NP_("unit", "pound-force", "pounds-force"),
+        FORCE,
+        LBF_N,
+        US,
+        "Appendix B.8: pound-force to newton; footnote 23",
+        aliases=("pound force", "pounds force"),
+    ),
+    _unit(
+        "kip",
+        NP_("unit", "kip", "kips"),
+        FORCE,
+        1000 * LBF_N,
+        US,
+        "Appendix B.8: pound-force to newton; kip (1 kip = 1000 lbf)",
+        aliases=("kips",),
+    ),
+    _unit(
+        "N·mm",
+        NP_("unit", "newton millimeter", "newton millimeters"),
+        MOMENT,
+        Fraction(1),
+        SI,
+        "Table 3 (newton), Table 1 (meter) and Table 5 (milli)",
+        aliases=(
+            "Nmm",
+            "newton millimeter",
+            "newton millimeters",
+            "newton millimetre",
+            "newton millimetres",
+        ),
+    ),
+    _unit(
+        "N·m",
+        NP_("unit", "newton meter", "newton meters"),
+        MOMENT,
+        Fraction(1000),
+        SI,
+        "Table 3 (newton) and Table 1 (meter)",
+        aliases=("Nm", "newton meter", "newton meters", "newton metre", "newton metres"),
+    ),
+    _unit(
+        "kN·m",
+        NP_("unit", "kilonewton meter", "kilonewton meters"),
+        MOMENT,
+        Fraction(1000000),
+        SI,
+        "Table 3 (newton), Table 1 (meter) and Table 5 (kilo)",
+        aliases=(
+            "kNm",
+            "kilonewton meter",
+            "kilonewton meters",
+            "kilonewton metre",
+            "kilonewton metres",
+        ),
+    ),
+    _unit(
+        "lbf·in",
+        NP_("unit", "pound-force inch", "pound-force inches"),
+        MOMENT,
+        LBF_N * INCH_MM,
+        US,
+        "Appendix B.8: pound-force inch to newton meter",
+        aliases=("pound force inch", "pound force inches"),
+    ),
+    _unit(
+        "lbf·ft",
+        NP_("unit", "pound-force foot", "pound-force feet"),
+        MOMENT,
+        LBF_N * 12 * INCH_MM,
+        US,
+        "Appendix B.8: pound-force foot to newton meter",
+        aliases=("pound force foot", "pound force feet"),
+    ),
+    _unit(
+        "kip·in",
+        NP_("unit", "kip inch", "kip inches"),
+        MOMENT,
+        1000 * LBF_N * INCH_MM,
+        US,
+        "Appendix B.8: pound-force inch to newton meter; kip (1 kip = 1000 lbf)",
+        aliases=("kip inch", "kip inches"),
+    ),
+    _unit(
+        "kip·ft",
+        NP_("unit", "kip foot", "kip feet"),
+        MOMENT,
+        1000 * LBF_N * 12 * INCH_MM,
+        US,
+        "Appendix B.8: pound-force foot to newton meter; kip (1 kip = 1000 lbf)",
+        aliases=("kip foot", "kip feet"),
+    ),
+    _unit(
+        "N/mm",
+        NP_("unit", "newton per millimeter", "newtons per millimeter"),
+        FORCE_PER_LENGTH,
+        Fraction(1),
+        SI,
+        "Table 3 (newton), Table 1 (meter) and Table 5 (milli)",
+        aliases=(
+            "newton per millimeter",
+            "newtons per millimeter",
+            "newton per millimetre",
+            "newtons per millimetre",
+        ),
+    ),
+    _unit(
+        "N/m",
+        NP_("unit", "newton per meter", "newtons per meter"),
+        FORCE_PER_LENGTH,
+        Fraction(1, 1000),
+        SI,
+        "Table 3 (newton) and Table 1 (meter)",
+        aliases=("newton per meter", "newtons per meter", "newton per metre", "newtons per metre"),
+    ),
+    _unit(
+        "kN/m",
+        NP_("unit", "kilonewton per meter", "kilonewtons per meter"),
+        FORCE_PER_LENGTH,
+        Fraction(1),
+        SI,
+        "Table 3 (newton), Table 1 (meter) and Table 5 (kilo)",
+        aliases=(
+            "kilonewton per meter",
+            "kilonewtons per meter",
+            "kilonewton per metre",
+            "kilonewtons per metre",
+        ),
+    ),
+    _unit(
+        "lbf/in",
+        NP_("unit", "pound-force per inch", "pounds-force per inch"),
+        FORCE_PER_LENGTH,
+        LBF_N / INCH_MM,
+        US,
+        "Appendix B.8: pound-force per inch to newton per meter",
+        aliases=("pound force per inch", "pounds force per inch"),
+    ),
+    _unit(
+        "lbf/ft",
+        NP_("unit", "pound-force per foot", "pounds-force per foot"),
+        FORCE_PER_LENGTH,
+        LBF_N / (12 * INCH_MM),
+        US,
+        "Appendix B.8: pound-force per foot to newton per meter",
+        aliases=("pound force per foot", "pounds force per foot"),
+    ),
+    _unit(
+        "kip/ft",
+        NP_("unit", "kip per foot", "kips per foot"),
+        FORCE_PER_LENGTH,
+        1000 * LBF_N / (12 * INCH_MM),
+        US,
+        "Appendix B.8: pound-force per foot to newton per meter; kip (1 kip = 1000 lbf)",
+        aliases=("kip per foot", "kips per foot"),
+    ),
+)
+"""The force, the moment and the force per length, each declared from SP 811's definitions:
+the pound-force is the pound under standard gravity, and the kip 1000 of them (ADR-0026
+§6). A moment and a force per length are products and quotients of a force and a length,
+which a derivation (a power of one dimension) can't express."""
+
+UNITS += DECLARED_PRODUCTS

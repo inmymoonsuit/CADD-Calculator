@@ -76,8 +76,23 @@ def test_derived_factors_equal_their_definitions() -> None:
 
 
 def test_symbols_keep_their_case_and_only_degrees_minutes_seconds_are_close_up() -> None:
-    """SP 811 §6.1.2 and §7.2: lower case but Pa's P and the M and G prefixes; ° ′ ″ close up."""
-    assert {u.symbol for u in UNITS if u.symbol != u.symbol.lower()} == {"MPa", "kPa", "GPa"}
+    """SP 811 §6.1.2 and §7.2: lower case but Pa's P, N, and the M and G prefixes; ° ′ ″ close up.
+
+    A unit named for a person is written with a capital: the pascal's Pa and the newton's N.
+    """
+    assert {u.symbol for u in UNITS if u.symbol != u.symbol.lower()} == {
+        "MPa",
+        "kPa",
+        "GPa",
+        "N",
+        "kN",
+        "N·mm",
+        "N·m",
+        "kN·m",
+        "N/mm",
+        "N/m",
+        "kN/m",
+    }
     assert {u.written for u in UNITS if u.close_up} == {"°", "′", "″"}
     assert get_unit("%").close_up is False, "the percent sign is spaced (§7.10.2)"
 

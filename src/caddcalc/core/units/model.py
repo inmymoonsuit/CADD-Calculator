@@ -37,6 +37,13 @@ class Dimension(Enum):
     """A length cubed, such as a section modulus (ADR-0026 §6)."""
     LENGTH4 = "length to the fourth power"
     """A length to the fourth power, such as a second moment of area (ADR-0026 §6)."""
+    FORCE = "force"
+    """A load, such as a beam's point load (ADR-0026 §6)."""
+    MOMENT = "moment"
+    """A force times a length, such as a bending moment: declared, not derived, since a
+    derivation is a power of one dimension (ADR-0026 §6)."""
+    FORCE_PER_LENGTH = "force per length"
+    """A load spread along a length, such as a beam's uniform load (ADR-0026 §6)."""
 
     @property
     def with_article(self) -> str:

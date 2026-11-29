@@ -544,6 +544,8 @@ QUOTED = {
     "3.1": "AISC Design Guide 9's table number, Table 3.1",
     "3.4": "AISC Design Guide 9's equation number, Eq. 3.4",
     "4.2": "AISC 360's section number, §B4.2",
+    "0.0015": "SkyCiv's worked example's I, 0.0015 m⁴",
+    "4.34": "SkyCiv's worked example's deflection, 4.34 mm",
 }
 """Numbers typed into the calculators' prose, each quoted from a source or derived from
 quoted ones, which stay as written (ADR-0020 §4). A derived one is said to be implied by

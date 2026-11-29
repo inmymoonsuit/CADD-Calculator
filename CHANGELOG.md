@@ -7,6 +7,17 @@ All notable changes are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- **Beam checks** (ADR-0026 §3), in the Structural members family: a cantilever with an end
+  load or a uniform load, and a simple span with a point load anywhere or a uniform load.
+  Each gives the greatest moment and shear, the bending stress, the deflection and where
+  it is, and a stress ratio against an allowable stress you enter: a number, never a pass
+  or a fail. You enter the span, the load, E, I, S and the allowable, each from your own
+  source. Small deflection, bending about a principal axis, shear deformation left out. The
+  uniformly loaded simple span is verified for its deflection against a published example.
+- Three new kinds of quantity, declared from their exact definitions: the force (N, kN,
+  lbf, kip), the moment (N·mm, N·m, kN·m, lbf·in, lbf·ft, kip·in, kip·ft) and the force
+  per length (N/mm, N/m, kN/m, lbf/in, lbf/ft, kip/ft). Inch-pound sets show lbf, lbf·in and
+  lbf/in; metric sets their newton base units.
 - **Section properties of stock shapes, from their drawn dimensions** (ADR-0026), in a new
   Structural members family: solid rectangle, solid round, rectangular or square tube with
   a corner radius, round tube, channel, angle, and I-shape. Each gives the area, the

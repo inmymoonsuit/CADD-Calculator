@@ -29,7 +29,8 @@ This is the short version. The *why* is in the [ADRs](decisions/README.md).
 │               StressConverter                                            │
 │  structural: RectangleSection, RoundSection, RectangularTubeSection,     │
 │              RoundTubeSection, ChannelSection, AngleSection,             │
-│              IShapeSection (ADR-0026)                                    │
+│              IShapeSection; CantileverPointLoad, CantileverUniformLoad,  │
+│              SimpleSpanPointLoad, SimpleSpanUniformLoad (ADR-0026)       │
 │  (future)   tolerancing, fasteners, loads, ...                           │
 └──────────────────────────────────┬────────────────────────────────────────┘
                                    ▼

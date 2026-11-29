@@ -89,6 +89,14 @@ msgstr ""
 msgid "Bends, flat patterns, press-brake tooling, and developments of sheet-metal parts."
 msgstr ""
 
+#: src/caddcalc/calculators/structural/beams.py
+msgid "Cantilever, end load"
+msgstr ""
+
+#: src/caddcalc/calculators/structural/beams.py
+msgid "Cantilever, uniform load"
+msgstr ""
+
 #: src/caddcalc/calculators/structural/sections.py
 msgid "Channel"
 msgstr ""
@@ -176,6 +184,20 @@ msgstr ""
 msgid "Match system"
 msgstr ""
 
+#: src/caddcalc/calculators/structural/beams.py
+msgid "Moment, shear, bending stress and deflection of a cantilever loaded at its end."
+msgstr ""
+
+#: src/caddcalc/calculators/structural/beams.py
+msgid ""
+"Moment, shear, bending stress and deflection of a cantilever under a uniform load, the usual "
+"first model of a post under wind."
+msgstr ""
+
+#: src/caddcalc/calculators/structural/beams.py
+msgid "Moment, shear, bending stress and deflection of a simply supported span under a uniform load."
+msgstr ""
+
 #: src/caddcalc/calculators/conversions/domain.py
 msgid "One value in every unit of its kind at once: lengths, angles, areas, and stresses."
 msgstr ""
@@ -200,6 +222,12 @@ msgstr ""
 
 #: src/caddcalc/gui/preferences/dialog.py
 msgid "Preferences"
+msgstr ""
+
+#: src/caddcalc/calculators/structural/beams.py
+msgid ""
+"Reactions, moment, shear, bending stress and deflection of a simply supported span with a point "
+"load anywhere along it."
 msgstr ""
 
 #: src/caddcalc/calculators/geometry/shapes.py
@@ -278,6 +306,14 @@ msgstr ""
 
 #: src/caddcalc/calculators/geometry/shapes.py
 msgid "Side, across flats, across corners, perimeter, and area of a regular polygon."
+msgstr ""
+
+#: src/caddcalc/calculators/structural/beams.py
+msgid "Simple span, point load"
+msgstr ""
+
+#: src/caddcalc/calculators/structural/beams.py
+msgid "Simple span, uniform load"
 msgstr ""
 
 #: src/caddcalc/calculators/structural/sections.py
@@ -531,8 +567,57 @@ msgstr ""
 
 #: src/caddcalc/core/units/builtin.py
 msgctxt "unit"
+msgid "kilonewton"
+msgid_plural "kilonewtons"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
+msgid "kilonewton meter"
+msgid_plural "kilonewton meters"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
+msgid "kilonewton per meter"
+msgid_plural "kilonewtons per meter"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
 msgid "kilopascal"
 msgid_plural "kilopascals"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
+msgid "kip"
+msgid_plural "kips"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
+msgid "kip foot"
+msgid_plural "kip feet"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
+msgid "kip inch"
+msgid_plural "kip inches"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
+msgid "kip per foot"
+msgid_plural "kips per foot"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -593,6 +678,41 @@ msgstr[1] ""
 
 #: src/caddcalc/core/units/builtin.py
 msgctxt "unit"
+msgid "newton"
+msgid_plural "newtons"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
+msgid "newton meter"
+msgid_plural "newton meters"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
+msgid "newton millimeter"
+msgid_plural "newton millimeters"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
+msgid "newton per meter"
+msgid_plural "newtons per meter"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
+msgid "newton per millimeter"
+msgid_plural "newtons per millimeter"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
 msgid "percent"
 msgid_plural "percent"
 msgstr[0] ""
@@ -609,6 +729,41 @@ msgstr ""
 msgctxt "unit"
 msgid "pound per square inch"
 msgid_plural "pounds per square inch"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
+msgid "pound-force"
+msgid_plural "pounds-force"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
+msgid "pound-force foot"
+msgid_plural "pound-force feet"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
+msgid "pound-force inch"
+msgid_plural "pound-force inches"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
+msgid "pound-force per foot"
+msgid_plural "pounds-force per foot"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
+msgid "pound-force per inch"
+msgid_plural "pounds-force per inch"
 msgstr[0] ""
 msgstr[1] ""
 
