@@ -136,10 +136,13 @@ caddcalc.cli ──▶ caddcalc.gui ──▶ caddcalc.preferences ──▶ cad
   MIN_RADIUS.
 * **Registration refuses a read of a property no library defines,** naming it, as an
   unknown domain is refused (ADR-0013 decision G).
-* **The material picker filters by them:** a calculator's page offers the materials that
-  have a value for every property its selected method reads, under the conditions
-  chosen; a family's settings page offers those that serve at least one of the family's
-  methods.
+* **The material picker filters by them, on whether a material has the property at all:**
+  a calculator's page offers the materials that have a value, under any condition, for
+  every property its selected method reads; a family's settings page offers those that
+  serve at least one of the family's methods, by the same rule. Conditions don't filter
+  the list, so an option never appears and disappears as a temper or thickness changes.
+  A current choice is kept when conditions change; a condition with no value gives the
+  `no_applicable_value` note, as a missing property does (§5).
 * **Sources that disagree** keep ADR-0014's rule M4: every value is shown with its source,
   and a check uses the conservative one. Which bases a read accepts is the read's to say;
   latest-loaded-wins never decides.
@@ -152,8 +155,16 @@ caddcalc.cli ──▶ caddcalc.gui ──▶ caddcalc.preferences ──▶ cad
   source in `reference`, so every result cites the library and its version: the pinning
   the prior art recommends.
 * **The field stays enterable:** an explicit value still wins, by the precedence rule.
-* **A material with no value for a property a method reads** gives the existing
-  `no_applicable_value` note (ADR-0013 §6), and the field takes an entered value.
+* **A material with no value for a property a method reads,** or none under the conditions
+  chosen, gives the existing `no_applicable_value` note (ADR-0013 §6), and the field takes
+  an entered value.
+* **Which value fills a derived field:** the built-in source's. A plugin's value for the
+  same property of the same item (§6) is offered as a separate source the user can select
+  in the choice, and is never substituted silently; nothing depends on the order plugins
+  load in. A test installs a plugin value and pins both: the built-in fills the field, and
+  the plugin's fills it only when selected. M4's rule, every value shown and the
+  conservative one used, stays for checks, where "conservative" is defined; a derived
+  field such as E has no conservative side.
 
 ### 6. Plugins add libraries, never shadow a built-in (amends ADR-0006)
 
@@ -162,8 +173,14 @@ caddcalc.cli ──▶ caddcalc.gui ──▶ caddcalc.preferences ──▶ cad
   calculators, so registration can check every read.
 * **A plugin's ids carry its namespace,** `<name>/<key>` (`acme/al:7075`), and so do its
   property definitions (`acme/HARDNESS`).
+  * `<name>` is the plugin's entry-point name, normalised as a distribution name is
+    (lowercase, runs of `-`, `_` and `.` as one `-`).
+  * Two plugins claiming the same namespace are both refused, naming both.
+  * A built-in key may never contain `/`, which the loader checks, so no built-in id can
+    look like a plugin's.
 * **It may add items, and its own sourced values for an existing item** (a plugin's value
-  of a built-in material's property, beside the built-in's, under its own source).
+  of a built-in material's property, beside the built-in's, under its own source), which
+  §5 offers as a separate source, never in the built-in's place.
 * **It may never redefine a built-in id, value or definition:** a collision is refused
   loudly, naming both, as a unit symbol's is (ADR-0019 §5).
 * **A plugin's citations are its own claims,** shown as given; ADR-0014 §5's checklist gates
@@ -225,7 +242,10 @@ caddcalc.cli ──▶ caddcalc.gui ──▶ caddcalc.preferences ──▶ cad
 * **One table kind for property sets and catalogs:** forcing a gauge into a property set,
   or a material into a catalog, loses one of their lookups.
 * **Latest-loaded wins, for a property with several sources:** silent, and order-dependent;
-  every source is kept and the read chooses (M4).
+  every source is kept, the built-in's fills a derived field, and a check takes the
+  conservative one (M4).
+* **The picker filtered by the conditions chosen:** options would appear and disappear as
+  a temper or thickness changed; it filters on whether a material has the property at all.
 * **TO 1-1A-9's typical strengths beside 5J's:** declined (Q1).
 * **α read from 5J's curves with a reading tolerance:** declined (Q2).
 * **Gauges moved when a second family reads them:** declined (Q3); one rule for all

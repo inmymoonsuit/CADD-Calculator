@@ -425,5 +425,7 @@ Once ADR-0027 is accepted, §4's "derived" slot is fed by the shared libraries t
 by Sheet Metal's own tables: a family's choice (a material and its conditions) resolves a
 library value into a shared setting, with its `InputSource` `DERIVED` and the table, its
 version and the value's source in `reference` (§5), so the result cites the library's
-version. An explicit value still wins, and a material with no value for a property a
+version. The built-in source's value fills the slot; a plugin's value for the same
+property is a separate source the user selects, never substituted by load order (ADR-0027
+§5). An explicit value still wins, and a material with no value for a property a
 method reads gives §6's `no_applicable_value` note, the field taking an entered value.

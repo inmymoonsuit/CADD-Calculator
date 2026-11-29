@@ -128,9 +128,12 @@ Once ADR-0027 is accepted:
 * **A third entry-point group, `caddcalc.libraries`,** names a plugin's table specs and its
   property and condition definitions. Libraries are registered first, before domains and
   calculators, so a calculator's `Method.reads` can be checked against them.
-* **A plugin's ids carry its namespace,** `<name>/<key>`, and so do its definitions. Built-in
-  ids have none.
+* **A plugin's ids carry its namespace,** `<name>/<key>`, and so do its definitions:
+  `<name>` is its entry-point name, normalised as a distribution name is. Built-in ids have
+  none, and a built-in key may never contain `/`. Two plugins claiming one namespace are
+  both refused, naming both.
 * **No shadowing:** a plugin may add items and its own sourced values for an existing
-  item, but redefining a built-in id, value or definition is refused, naming both, as a
+  item, which are offered as a separate source and never fill a field in the built-in's
+  place (ADR-0027 §5), but redefining a built-in id, value or definition is refused, naming both, as a
   unit symbol's collision is (ADR-0019 §5). A bad entry is recorded in `plugin_errors`, as
   the other groups' are.
