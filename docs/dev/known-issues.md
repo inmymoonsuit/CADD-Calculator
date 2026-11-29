@@ -19,9 +19,11 @@ or missing safeguard. **Low** means a limitation or cosmetic problem.
 * **For now.** Neither has a default, so a run waits for the user's own; the fields' help
   and the method's notes say to take each from a cited source, and the user guide says to
   note it beside the result.
-* **Fix.** Whether to record the source, and how, is the maintainer's call. The slot it
-  would use is `InputSource.label` (ADR-0013 §5); wind's seven coefficients (ADR-0026 §4)
-  need the same.
+* **Fix.** To be fixed by the input-source slice, before wind. The maintainer decided on
+  2026-11-29 to merge the beams with this entry, then build one source note for any typed
+  input: a field in the GUI and an option on the command line, shown in the work and the
+  JSON. Its slot is `InputSource.label` (ADR-0013 §5); wind's seven coefficients
+  (ADR-0026 §4) use it too.
 
 ### KI-034: Qt finds no plugins under a folder whose name has a comma (Low, worked around)
 

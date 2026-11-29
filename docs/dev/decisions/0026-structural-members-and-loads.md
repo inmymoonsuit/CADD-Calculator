@@ -260,6 +260,9 @@ Engine's. All four are decided:
 
 ## The build order
 
+*Amended 2026-11-29 by the maintainer's M1 decision:* an input-source slice (KI-035) comes
+between steps 4 and 5, before wind.
+
 1. **This ADR,** reviewed by S&R and accepted by the maintainer.
 2. **Units for sections:** L³ and L⁴, with their pickers and output sets (ADR-0024).
 3. **The section calculators** (the pilot), one shape at a time, rectangle and round
@@ -371,8 +374,8 @@ Engine's. All four are decided:
   user can run twice.
 * **Sources:** E and the allowable are entered values; the app records them as entered,
   and the method's notes and the field's help say to take each from a cited source. No
-  record of the source itself was added: a departure from §3, whose fix is the
-  maintainer's call (KI-035).
+  record of the source itself was added: a departure from §3 (KI-035), to be fixed by the
+  input-source slice, before wind.
 * **Verification (Q1):** only the simple span under a uniform load is `verified`, for δ,
   against SkyCiv's worked example (10 m, 10 kN/m, 200 GPa, 0.0015 m⁴: 4.34 mm). The Wood
   Handbook and NASA's manual give the formulas and coefficients, not worked examples, so
@@ -400,4 +403,7 @@ Engine's. All four are decided:
   it doesn't cover. The beams' 200 neutrality entries are recaptured; no other changed.
 * **The section modulus's help** says the smaller S gives the greatest stress, so the user
   knows which face governs.
-* **No source for E or the allowable** is KI-035, the maintainer's call.
+* **No source for E or the allowable** is KI-035, to be fixed by the input-source slice,
+  before wind. The maintainer decided on 2026-11-29: merge the beams with the KI entry,
+  then build one source note for any typed input, with a GUI field and a CLI option, shown
+  in the work and the JSON.
