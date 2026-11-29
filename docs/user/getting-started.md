@@ -39,6 +39,8 @@ uv run caddcalc-gui
   the field, such as `AISC 360-22, §A3`, shown beside the input in the work. It's one
   line of at most 120 characters, kept for the session only. The button is off while the
   field takes a family value or its default, since there's no value of yours to note.
+  The note goes with its value: clearing the field, or a copy of the family value or a
+  course example taking its place, clears it too.
 * Switching a picker re-reads the number you typed in the new unit, so `25` stays 25,
   now in millimeters; switching back is the undo. A value you didn't type, such as a
   default, keeps its size and is shown converted. Your first switch of a length's

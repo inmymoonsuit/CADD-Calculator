@@ -47,6 +47,7 @@ def test_a_note_is_kept_trimmed_on_one_line(text: str, kept: str) -> None:
         ("a\ttab", "one line"),
         ("a separator", "one line"),
         ("zero\u200bwidth", "one line"),
+        ("not\udcffUTF-8", "one line"),  # a lone surrogate, as POSIX argv gives a stray byte
         ("x" * (NOTE_LIMIT + 1), f"at most {NOTE_LIMIT} characters"),
     ],
 )

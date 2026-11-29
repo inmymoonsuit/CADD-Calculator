@@ -445,12 +445,17 @@ work and JSON)". The engine and the command line, as built:
   A note for an input not given is refused, since a note goes with a value the user gave.
 * **The desktop app's field** (UI/UX, the slice's second part, which resolves KI-035):
   each typed field has a **Source** button at the end of its row, which opens a one-line
-  note under the field, and a field with a note opens with it. The button is off, and the
-  note hidden with its text kept, while the field has no value of its own (inheriting, or
-  on its default). The note is checked by `checked_note` as the field's text is read: one
-  that can't be kept is outlined and listed with the input errors, and the run waits.
-  The text is kept per calculator and input for the session, and nothing saves it.
-  A note closed with its button goes with no run. A copy of the family value made by
-  unticking "Use … value" carries the field's note, as the engine allows. A choice
-  box's input (ADR-0024 §7) has no note yet: the maintainer's words were "any typed
-  input".
+  note under the field, and a field with a note opens with it. The button is off while
+  the field has no value of its own (inheriting, or on its default). The note is checked
+  by `checked_note` as the field's text is read: one that can't be kept is outlined and
+  listed with the input errors, and the run waits. It's kept per calculator and input for
+  the session, and nothing saves it; a note closed with its button goes with no run.
+  * **A value carries only the note the user wrote for it** (S&R's review). The note goes
+    when the field loses its value (inheriting, or cleared) or takes one of another
+    origin: a family copy made by unticking "Use … value", or a course example, starts
+    with none, and the user may write it one. Correcting a typed number keeps its note.
+  * A choice box's input (ADR-0024 §7) has no note yet: the maintainer's words were "any
+    typed input".
+* **`checked_note`** refuses a lone surrogate too (category Cs), as POSIX argv's
+  `surrogateescape` makes of bytes that aren't UTF-8, which can't be printed or written as
+  JSON (S&R's review).

@@ -91,7 +91,9 @@ def checked_note(text: str) -> str:
             than ``NOTE_LIMIT`` characters.
     """
     note = text.strip()
-    if any(unicodedata.category(c) in ("Cc", "Cf", "Zl", "Zp") for c in note):
+    # Cs: a lone surrogate, as POSIX argv's surrogateescape makes of bytes that aren't
+    # UTF-8, can't be printed or written as JSON.
+    if any(unicodedata.category(c) in ("Cc", "Cf", "Cs", "Zl", "Zp") for c in note):
         raise InputError("A source note is one line of text, with no line breaks or tabs")
     if len(note) > NOTE_LIMIT:
         raise InputError(

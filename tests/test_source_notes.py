@@ -66,8 +66,8 @@ def test_a_note_that_cant_be_kept_is_refused_as_a_value_is() -> None:
     window.close()
 
 
-def test_a_field_with_no_value_of_its_own_has_no_note() -> None:
-    """Inheriting, its button is off and its note hidden; overriding again brings it back."""
+def test_a_family_copy_never_carries_the_note_of_the_users_own_value() -> None:
+    """Inheriting, the button is off and the note goes; the copy on unticking has none."""
     window = open_window()
     window.select_domain("sheet_metal")
     type_into(window.setting_fields["thickness"][1], "0.25")
@@ -83,9 +83,51 @@ def test_a_field_with_no_value_of_its_own_has_no_note() -> None:
     assert not button.isEnabled() and note.isHidden()
     assert source_of(window, "thickness") == "Sheet Metal settings"
     window.inherit_boxes["thickness"].setChecked(False)
-    assert not window.source_fields["thickness"][1].isHidden(), "its text is kept, shown"
-    expected = f"copied from Sheet Metal settings, source: {CITED}"
-    assert source_of(window, "thickness") == expected, "a copy can carry the note too"
+    button, note = window.source_fields["thickness"]
+    assert source_of(window, "thickness") == "copied from Sheet Metal settings"
+    assert not button.isChecked() and note.text() == "", "the copy starts with no note"
+    note_on(window, "thickness", "Shop standard")
+    expected = "copied from Sheet Metal settings, source: Shop standard"
+    assert source_of(window, "thickness") == expected, "a note written for the copy"
+    window.close()
+
+
+def test_a_course_example_never_carries_the_note_of_the_users_own_value() -> None:
+    window = open_window()
+    window.select_calculator(BEND)
+    type_into(window.fields["inside_radius"][1], "0.1")
+    note_on(window, "inside_radius", CITED)
+    window.load_course_example()
+    button, note = window.source_fields["inside_radius"]
+    assert source_of(window, "inside_radius") == "course example"
+    assert not button.isChecked() and note.text() == ""
+    window.close()
+
+
+def test_clearing_a_field_clears_its_note() -> None:
+    """A new value typed after it doesn't take the old value's note."""
+    window = open_window()
+    window.select_calculator(BEND)
+    edit = window.fields["inside_radius"][1]
+    type_into(edit, "0.1")
+    note_on(window, "inside_radius", CITED)
+    type_into(edit, "")
+    button, note = window.source_fields["inside_radius"]
+    assert not button.isEnabled() and note.text() == ""
+    type_into(edit, "0.2")
+    assert source_of(window, "inside_radius") == "entered"
+    window.close()
+
+
+def test_retyping_a_value_keeps_its_note() -> None:
+    """Correcting a typed number keeps the note written for it: the same origin."""
+    window = open_window()
+    window.select_calculator(BEND)
+    edit = window.fields["inside_radius"][1]
+    type_into(edit, "0.1")
+    note_on(window, "inside_radius", CITED)
+    type_into(edit, "0.12")
+    assert source_of(window, "inside_radius") == f"entered, source: {CITED}"
     window.close()
 
 

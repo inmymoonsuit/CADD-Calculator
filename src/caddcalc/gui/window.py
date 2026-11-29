@@ -203,6 +203,14 @@ class FieldEntry:
 
 
 @dataclass(frozen=True)
+class _SourceNote:
+    """A field's source note as typed, and the origin of the value it was written for."""
+
+    origin: EntryOrigin
+    text: str = ""
+
+
+@dataclass(frozen=True)
 class _EditStart:
     """How a calculator field stood when the user began editing it."""
 
@@ -358,11 +366,12 @@ class MainWindow(QMainWindow):
         """Each shown field's offer to move a unit typed in it into its picker (Q5)."""
         self.source_fields: dict[str, tuple[QPushButton, QLineEdit]] = {}
         """Each shown field's Source button and the note it opens, by parameter key."""
-        self.source_notes: dict[tuple[str, str], str] = {}
-        """The text of each field's source note, as typed, by (calculator id, key).
+        self.source_notes: dict[tuple[str, str], _SourceNote] = {}
+        """Each field's source note, by (calculator id, key), for the session only, as the
+        values are (ADR-0013 B, amendments).
 
-        For the session only, as the values are (ADR-0013 B, amendments); a note goes with
-        the run only while its field has a value of its own.
+        A value carries only the note the user wrote for it: the note goes once the field
+        has no value of its own, or a value of another origin, such as a course example.
         """
         self.field_choices: dict[tuple[str, str], str] = {}
         """The unit or form each calculator field is picked in, by (calculator id, key),
@@ -968,15 +977,15 @@ class MainWindow(QMainWindow):
         the JSON (ADR-0013, amendments). It's open while its button is, which a field
         with a note starts with, and only while the field has a value of its own.
         """
+        kept = self.source_notes.get((calc.id, p.key))
         button = QPushButton("Source")
         button.setCheckable(True)
         button.setAccessibleName(f"Source note for {p.label}")
         note = QLineEdit()
         note.setAccessibleName(f"Source of {p.label}")
         note.setPlaceholderText("Where this value comes from, such as a code section or table")
-        text = self.source_notes.get((calc.id, p.key), "")
-        note.setText(text)
-        button.setChecked(bool(text))
+        note.setText("" if kept is None else kept.text)
+        button.setChecked(kept is not None)
         button.toggled.connect(_slot(self._on_source_toggled, p.key))
         note.textEdited.connect(_slot(self._on_source_edited, p.key))
         note.editingFinished.connect(self.recompute)
@@ -987,6 +996,9 @@ class MainWindow(QMainWindow):
 
     def _on_source_toggled(self, key: str, checked: bool) -> None:
         """Open a field's note, ready to type in, or close it, keeping its text."""
+        calc = self.calculator
+        if calc is not None and checked and (calc.id, key) not in self.source_notes:
+            self.source_notes[calc.id, key] = _SourceNote(self._entry_origin(calc, key))
         self.recompute()
         if checked:
             self.source_fields[key][1].setFocus()
@@ -994,15 +1006,20 @@ class MainWindow(QMainWindow):
     def _on_source_edited(self, key: str, text: str) -> None:
         calc = self.calculator
         if calc is not None:
-            self.source_notes[calc.id, key] = text
+            self.source_notes[calc.id, key] = _SourceNote(self._entry_origin(calc, key), text)
+
+    def _entry_origin(self, calc: Calculator, key: str) -> EntryOrigin:
+        entry = self.entries.get(calc.id, {}).get(key)
+        return EntryOrigin.TYPED if entry is None else entry.origin
 
     def _source_note(self, calc: Calculator, p: Param) -> str:
         """Return the note a field's value carries: its text as checked, while it's open."""
         shown = self.source_fields.get(p.key)
         if shown is None or not shown[0].isChecked():
             return ""
+        kept = self.source_notes.get((calc.id, p.key))
         try:
-            return checked_note(self.source_notes.get((calc.id, p.key), ""))
+            return "" if kept is None else checked_note(kept.text)
         except InputError:  # _refresh_fields has reported it, and the run waits for a fix
             return ""
 
@@ -1637,8 +1654,8 @@ class MainWindow(QMainWindow):
                 else None
             )
             edit.set_echo(None if typed is None else echo(typed, self.prefs))
-            has_own = entry is not None and not self._inherits(calc, p)
-            if source_problem := self._refresh_source(calc, p, own=has_own):
+            own_entry = None if self._inherits(calc, p) else entry
+            if source_problem := self._refresh_source(calc, p, own_entry):
                 problems.append(source_problem)
             fix_row, fix_note, fix_button = self.unit_fixes[key]
             fix = None if pending is None else self._unit_fix(p, pending)
@@ -1670,13 +1687,24 @@ class MainWindow(QMainWindow):
             note.setVisible(bool(text))
         return problems
 
-    def _refresh_source(self, calc: Calculator, p: Param, *, own: bool) -> str | None:
+    def _refresh_source(self, calc: Calculator, p: Param, entry: FieldEntry | None) -> str | None:
         """Show a field's Source button and note; return why its note can't be kept.
 
-        A field with no value of its own, inheriting or on its default, has nothing for a
-        note to go with, so its button is off and its note hidden, its text kept.
+        ``entry`` is the field's own value, or None while it inherits or is on its
+        default, when there's nothing for a note to go with and the button is off. A note
+        written for a value of another origin, or for one now gone, goes with it: a family
+        copy or a course example never shows a note the user wrote for their own value.
         """
         button, note = self.source_fields[p.key]
+        kept = self.source_notes.get((calc.id, p.key))
+        if kept is not None and (entry is None or entry.origin is not kept.origin):
+            del self.source_notes[calc.id, p.key]
+            kept = None
+            note.setText("")
+            button.blockSignals(True)
+            button.setChecked(False)
+            button.blockSignals(False)
+        own = entry is not None
         button.setEnabled(own)
         button.setToolTip(
             "Note where this value comes from, shown in the work and the JSON."
@@ -1686,9 +1714,9 @@ class MainWindow(QMainWindow):
         shown = own and button.isChecked()
         note.setVisible(shown)
         problem = None
-        if shown:
+        if shown and kept is not None:
             try:
-                checked_note(self.source_notes.get((calc.id, p.key), ""))
+                checked_note(kept.text)
             except InputError as exc:
                 problem = f"{p.label} source: {exc}"
         _set_outline(note, error_outline() if problem else None)
