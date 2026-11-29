@@ -65,6 +65,7 @@ uv run caddcalc run sheet_metal.bend_allowance T=0.1046 R=0.156 A=90 --method co
 uv run caddcalc run sheet_metal.segment_flat_length T=3mm R=4mm FVD=50mm A1=90 A2=90 --output-set mm
 uv run caddcalc run sheet_metal.bend_allowance A=45 --output-set in_64   # to the nearest 1/64"
 uv run caddcalc run geometry.circle --unit d=ft_in d=10-2 --output-set ft_in
+uv run caddcalc run structural.cantilever_point_load E=29000 Fa=24 --source "E=AISC 360-22, §A3"
 uv run caddcalc run sheet_metal.truncated_cone_layout --json        # machine-readable
 ```
 
@@ -87,6 +88,13 @@ only where it can mean one thing: a triangle's `a` is a side and `A` an angle, a
 its `B` is an angle the calculator gives, `B=30` is refused rather than read as side `b`.
 An input given twice, or one the method doesn't use, is refused too, with the method's
 inputs, so nothing you typed is silently dropped.
+
+**A value you give can say where it came from:** `--source NAME=TEXT`, as in `--source
+"E=AISC 360-22, §A3"`, puts your note beside that input, in the inputs list and in
+`--json`'s `source.note`: `E = 29000 ksi (entered, source: AISC 360-22, §A3)`. It's for any
+input you give, on any calculator, once per input; a blank note is none. A note is one
+line of at most 120 characters. Like every input, it's kept only for that run and never
+saved.
 
 ## Language and number format
 

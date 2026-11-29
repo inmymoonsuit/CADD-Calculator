@@ -979,11 +979,13 @@ def describe_source(source: InputSource) -> str:
 
     A domain value the user applied from a citation names it, e.g. ``"Sheet Metal
     settings, starting value from FAA-H-8083-31B, p. 4-63"`` (ADR-0014 M2). A reference is
-    named by its short form (``Reference.short``). The GUI and the CLI both use this, so
-    they word sources the same way (ADR-0013 §5).
+    named by its short form (``Reference.short``). An entered value with the user's note of
+    its source names it, e.g. ``"entered, source: AISC 360-22, Table B4.1b"``. The GUI and
+    the CLI both use this, so they word sources the same way (ADR-0013 §5).
     """
     if source.kind is SourceKind.EXPLICIT:
-        return source.label or "entered"
+        given = source.label or "entered"
+        return f"{given}, source: {source.note}" if source.note else given
     if source.kind is SourceKind.DEFAULT:
         return "default"
     domain = source.kind is SourceKind.DOMAIN

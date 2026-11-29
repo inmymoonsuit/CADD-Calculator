@@ -200,6 +200,7 @@ def test_json_reports_each_inputs_source() -> None:
         "label": "Shop settings",
         "domain": "shop",
         "reference": None,
+        "note": "",
     }
     assert data["inputs"]["width"]["source"]["kind"] == "default"
 

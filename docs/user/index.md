@@ -22,7 +22,8 @@ Each result shows:
 
 1. **Inputs**, with where each value came from: *entered* (you typed it), *default*
    (the calculator's built-in value), or a family setting such as *Sheet Metal
-   settings*.
+   settings*. A value you entered can carry your own note of its source, such as a
+   handbook's table: *entered, source: AISC 360-22, §A3*.
 2. **Results**, the numbers you asked for, rounded for display only. In the desktop app
    they sit in their own fields, which you can copy from; see
    [Results and copying](results.md).

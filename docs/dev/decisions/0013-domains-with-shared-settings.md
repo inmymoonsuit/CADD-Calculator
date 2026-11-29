@@ -418,3 +418,30 @@ and inputs stay session-only (ADR-0025 M3, relayed by PM). With ADR-0025 accepte
   different. It holds preferences, not settings; it's JSON through the standard library,
   with no `tomli-w` or `platformdirs`; and it lives in a preferences layer, not a
   services layer (ADR-0025 C1 to C3).
+
+### 2026-11-29: a source note on an entered value (KI-035)
+
+The maintainer decided on 2026-11-29 to give any typed input one source note, before wind
+(relayed by PM): "one source note for any typed input (GUI field, CLI option, shown in the
+work and JSON)". The engine and the command line, as built:
+
+* **`InputSource.note`,** beside §5's `label`, not in it. The label is the app's word for
+  who supplied the value ("course example", "copied from Sheet Metal settings") and stands
+  in for "entered"; the note is the user's own record of where the value came from, which
+  an overriding copy or a course example can carry as well. One slot for both would lose
+  one of them, and would show a user's text as if it were the app's word. `describe_source`
+  writes both: "entered, source: AISC 360-22, §A3".
+* **Only an explicit value has one.** A default, a domain value and a derived one carry
+  none; `InputSource` refuses a note on them. A family setting's note is left for later.
+* **One check, `core.checked_note`:** trimmed, one line (no control or format characters,
+  no line or paragraph separators), at most `NOTE_LIMIT` (120) characters; a blank note is
+  none. `InputSource` refuses a note that isn't as checked, so no front end can bypass it.
+* **Session only, as decision B keeps every value:** the note lives in the run's inputs and
+  results, and nothing writes it to a file (ADR-0025 M3). The JSON gives it as each input's
+  `source.note`, `""` for none.
+* **The command line:** `--source NAME=TEXT`, repeatable, as `--unit NAME=ID` is. A note
+  inside a value's text (`E=29000ksi@…`) was considered and not taken: a value's text has
+  its own grammar of arithmetic and units, and a note's free text can't be told from it.
+  A note for an input not given is refused, since a note goes with a value the user gave.
+* **The desktop app's field** is the slice's second part, UI/UX's; KI-035 is resolved when
+  it lands.

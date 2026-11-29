@@ -21,14 +21,18 @@ from dataclasses import replace
 from caddcalc import __version__
 from caddcalc.calculators import default_registry
 from caddcalc.core import (
+    NOTE_LIMIT,
     CaddCalcError,
     Calculator,
     InputError,
+    InputSource,
     Output,
     Param,
     Result,
+    SourceKind,
     TypedValue,
     UsageError,
+    checked_note,
     i18n,
 )
 from caddcalc.core.formatting import (
@@ -159,6 +163,15 @@ def _build_parser() -> argparse.ArgumentParser:
         help="read input NAME in the unit or form ID, as a field picked in it reads it, "
         "e.g. --unit L=ft_in L=10-2; a unit may be any of its spellings, as in2 or "
         "'sq in' for in²; repeatable",
+    )
+    p_run.add_argument(
+        "--source",
+        action="append",
+        default=[],
+        metavar="NAME=TEXT",
+        help="where input NAME's value came from, shown beside it in the inputs and in "
+        "--json, e.g. --source E='AISC 360-22, Table B4.1b'; one line of at most "
+        f"{NOTE_LIMIT} characters, for an input you give; repeatable",
     )
     p_run.add_argument(
         "--output-set",
@@ -365,6 +378,39 @@ def parse_inputs(
     return entries
 
 
+def parse_sources(
+    calc: Calculator,
+    items: Sequence[str],
+    entries: Mapping[str, TypedValue],
+    method: str | None = None,
+) -> dict[str, InputSource]:
+    """Read ``--source NAME=TEXT`` arguments into each given input's source, with its note.
+
+    A note goes with a value given for the run, as a GUI field's goes with its typed text;
+    a blank one is no note. Each is checked as every front end checks one (``checked_note``).
+
+    Raises:
+        InputError: An argument is malformed, names an unknown input or one twice, names an
+            input that isn't given, or its note is more than one line or too long.
+    """
+    used = calc.params_for(calc.get_method(method).key)
+    sources: dict[str, InputSource] = {}
+    for item in items:
+        name, sep, text = item.partition("=")
+        if not sep:
+            raise InputError(f"Expected --source NAME=TEXT, got {item!r}")
+        p = _resolve_param(calc, name.strip(), used)
+        if p.key in sources:
+            raise InputError(f"--source names {p.symbol}/{p.key} twice; give it once")
+        if p.key not in entries:
+            raise InputError(
+                f"--source {item} names {p.symbol}/{p.key}, which isn't given; a source "
+                f"goes with a value you give, as {p.symbol}=VALUE"
+            )
+        sources[p.key] = InputSource(SourceKind.EXPLICIT, note=checked_note(text))
+    return sources
+
+
 def _picked_choices(
     calc: Calculator, unit_items: Sequence[str], used: Sequence[Param]
 ) -> dict[str, tuple[str, str]]:
@@ -550,6 +596,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
     units = ShownUnits.generated()
     try:
         entries = parse_inputs(calc, args.inputs, args.method, unit_items=args.unit)
+        sources = parse_sources(calc, args.source, entries, args.method)
         if len(args.output_set) > 1:
             raise InputError(
                 f"--output-set is given {len(args.output_set)} times, as "
@@ -558,7 +605,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
         output_set = args.output_set[0] if args.output_set else None
         units = _output_units(calc, output_set, args.output_unit, entries)
         inputs = {key: entry.value for key, entry in entries.items()}
-        result = calc.run(inputs, method=args.method)
+        result = calc.run(inputs, method=args.method, explicit_sources=sources)
     except CaddCalcError as exc:
         _write_cause(exc)
         return _fail(describe_error(exc, units, prefs))

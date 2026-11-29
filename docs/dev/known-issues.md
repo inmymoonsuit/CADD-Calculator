@@ -16,9 +16,10 @@ or missing safeguard. **Low** means a limitation or cosmetic problem.
   entered, with no record of the handbook, code or report they came from.
 * **Why it matters.** An engineer reading a beam check can't tell where its E and its
   allowable came from, and the stress ratio is only as good as the allowable.
-* **For now.** Neither has a default, so a run waits for the user's own; the fields' help
-  and the method's notes say to take each from a cited source, and the user guide says to
-  note it beside the result.
+* **For now.** Neither has a default, so a run waits for the user's own. The engine and the
+  command line carry a source note on any entered input (`InputSource.note`, `--source
+  NAME=TEXT`), shown beside the input and in the JSON; the desktop app's field for it is
+  the slice's second part. This entry is resolved when that lands.
 * **Fix.** To be fixed by the input-source slice, before wind. The maintainer decided on
   2026-11-29 to merge the beams with this entry, then build one source note for any typed
   input: a field in the GUI and an option on the command line, shown in the work and the

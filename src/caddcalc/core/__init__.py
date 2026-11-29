@@ -26,7 +26,7 @@ from caddcalc.core.errors import (
 )
 from caddcalc.core.i18n import N_, NP_
 from caddcalc.core.notes import Note, NoteKind, Quantity
-from caddcalc.core.provenance import InputSource, SourceKind
+from caddcalc.core.provenance import NOTE_LIMIT, InputSource, SourceKind, checked_note
 from caddcalc.core.refdata import (
     Band,
     Basis,
@@ -54,6 +54,7 @@ from caddcalc.core.units import (
 )
 
 __all__ = [
+    "NOTE_LIMIT",
     "NP_",
     "N_",
     "Band",
@@ -108,6 +109,7 @@ __all__ = [
     "UsageError",
     "ValueOrigin",
     "Verification",
+    "checked_note",
     "load_table",
     "nominal",
     "parse_quantity",
