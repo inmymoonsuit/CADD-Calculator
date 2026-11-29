@@ -123,7 +123,7 @@ has been checked. The suite starts with sheet metal and grows by domain.
   and ASCE 7 wind pressure and wall or sign force, one method per edition (7-10, 7-16,
   7-22). No shape table ships: shapes are computed from dimensions. Weld size helpers
   remain for later.
-- **Shared reference libraries (ADR-0027, proposed):** a `caddcalc.libraries` layer for
+- **Shared reference libraries (ADR-0027, accepted):** a `caddcalc.libraries` layer for
   the materials and gauges every family reads, with typed property definitions, plugin
   libraries under their own namespace, and 6061 and 5052 from MIL-HDBK-5J; a beam's E
   from the chosen material.

@@ -1,9 +1,10 @@
 # ADR-0027: Shared reference libraries, in their own layer
 
-* **Status:** **Proposed** (2026-11-29). Its amendments to ADR-0003, ADR-0006, ADR-0013,
-  ADR-0014 and ADR-0026 take effect when it's accepted.
+* **Status:** **Accepted; not yet built** (maintainer, 2026-11-29). Its amendments to
+  ADR-0003, ADR-0006, ADR-0013, ADR-0014 and ADR-0026 took effect on acceptance.
 * **Date:** 2026-11-29
-* **Deciders:** the maintainer (the request, Q1 to Q3 and the data scope, relayed by PM)
+* **Deciders:** the maintainer (the request, Q1 to Q4, the data scope and acceptance,
+  relayed by PM)
 * **Drafted by:** Calculator Engine, from Support & Review's research (2026-11-29)
 * **Builds on:** ADR-0003 (layers), ADR-0006 (entry points), ADR-0013 (domains, the
   precedence rule), ADR-0014 (reference data, its release checklist), ADR-0019 (the units

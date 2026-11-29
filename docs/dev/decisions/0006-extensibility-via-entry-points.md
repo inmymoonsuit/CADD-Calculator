@@ -121,9 +121,9 @@ kept 0.3119 under the new method, a stale result again.
   `display_unit` moves to `core.formatting.ShownUnits`. A plugin may declare its own
   output sets (`Calculator.output_sets`), including one in a finer feet-and-inches form.
 
-### 2026-11-29: libraries as plugins (ADR-0027, proposed)
+### 2026-11-29: libraries as plugins (ADR-0027)
 
-Once ADR-0027 is accepted:
+With ADR-0027 accepted:
 
 * **A third entry-point group, `caddcalc.libraries`,** names a plugin's table specs and its
   property and condition definitions. Libraries are registered first, before domains and

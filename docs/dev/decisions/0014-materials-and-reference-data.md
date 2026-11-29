@@ -1194,9 +1194,9 @@ With ADR-0026 accepted (2026-11-29):
   only on the material, so it stays an input with its source.
 * The phase-2 schema, the precedence rule and the derived-value provenance stand.
 
-### 2026-11-29: the shared libraries' home and schema (ADR-0027, proposed)
+### 2026-11-29: the shared libraries' home and schema (ADR-0027)
 
-Once ADR-0027 is accepted, this ADR's reference data moves and grows:
+With ADR-0027 accepted, this ADR's reference data moves and grows:
 
 * **Its home:** `materials.toml` and `gauges.toml`, their loaders and `REFERENCE_TABLES` move
   from Sheet Metal into the new `caddcalc.libraries` layer (ADR-0027 §1, §3; Q3 moves the

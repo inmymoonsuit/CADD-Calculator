@@ -80,9 +80,9 @@ caddcalc.cli ──▶ caddcalc.gui ──▶ caddcalc.preferences ──▶ cad
 * The import-linter contracts, `docs/dev/architecture.md`, and guidelines §1 change in
   the commit that adds the package (ADR-0025's E1), since they describe the code.
 
-### 2026-11-29: a libraries layer (ADR-0027, proposed)
+### 2026-11-29: a libraries layer (ADR-0027)
 
-Once ADR-0027 is accepted, `caddcalc.libraries` sits between the calculators and core:
+With ADR-0027 accepted, `caddcalc.libraries` sits between the calculators and core:
 
 ```
 caddcalc.cli ──▶ caddcalc.gui ──▶ caddcalc.preferences ──▶ caddcalc.calculators ──▶ caddcalc.libraries ──▶ caddcalc.core

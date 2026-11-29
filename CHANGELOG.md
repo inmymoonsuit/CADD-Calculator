@@ -7,7 +7,7 @@ All notable changes are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
-- ADR-0027 (shared reference libraries, in their own layer), proposed, is in
+- ADR-0027 (shared reference libraries, in their own layer), accepted, is in
   `docs/dev/decisions/`, with amendments to ADR-0003, ADR-0006, ADR-0013, ADR-0014 and
   ADR-0026. Nothing is built yet.
 - **Beam checks** (ADR-0026 §3), in the Structural members family: a cantilever with an end

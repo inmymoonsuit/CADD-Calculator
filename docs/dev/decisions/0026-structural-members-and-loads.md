@@ -408,9 +408,9 @@ between steps 4 and 5, before wind.
   then build one source note for any typed input, with a GUI field and a CLI option, shown
   in the work and the JSON.
 
-### 2026-11-29: the beams read E from the library (ADR-0027, proposed)
+### 2026-11-29: the beams read E from the library (ADR-0027)
 
-Once ADR-0027 is accepted, §5's "E (and G) join it later" is planned:
+With ADR-0027 accepted, §5's "E (and G) join it later" is planned:
 
 * **Structural members gains a material choice,** as Sheet Metal has, from the shared
   library, and E becomes its shared setting, derived from the material and its conditions
