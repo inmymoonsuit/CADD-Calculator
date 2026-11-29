@@ -9526,7 +9526,7 @@ null,
 "web": "0,2500 in"
 },
 "method_notes": [
-"J is approximate: Σ b·t³/3 over the shape's rectangles, without fillets (AISC Design Guide 9, Eq. 3.4). The other properties are exact for the drawn, sharp-cornered shape.",
+"J is approximate: Σ b·t³/3 over its rectangles on their centrelines, the web d − tf long and each flange bf − tw/2, without fillets (AISC Design Guide 9, Eq. 3.4, for Σ b·t³/3). The other properties are exact for the drawn, sharp-cornered shape.",
 "A sloped-flange channel (C, MC) is modelled at its average flange thickness, without fillets, so its results are a little low against AISC's tabulated values, which include them.",
 "Not verified: no published worked example runs through this calculator in the tests yet (ADR-0010). Each step is checked against its exact value, and the shape's area, centroid, second moments and plastic moduli against the drawn shape integrated numerically, in the tests (ADR-0026, Q1)."
 ],
@@ -9564,13 +9564,13 @@ null,
 },
 "j": {
 "copies": {
-"full": "0.099609375",
-"shown": "0,0996094",
-"value": "0.0996094",
-"with_unit": "0.0996094 in⁴"
+"full": "0.09521484375",
+"shown": "0,0952148",
+"value": "0.0952148",
+"with_unit": "0.0952148 in⁴"
 },
-"shown": "0,0996094 in⁴",
-"spoken": "0,0996094 inches to the fourth power"
+"shown": "0,0952148 in⁴",
+"spoken": "0,0952148 inches to the fourth power"
 },
 "rx": {
 "copies": {
@@ -9715,12 +9715,12 @@ null,
 "1,33447 in³"
 ],
 [
-"(2·bf·tf^3 + (d - tf)·tw^3)/3",
-"(2·2,0000·0,3750^3 + (6,0000 - 0,3750)·0,2500^3)/3",
-"0,0996094 in⁴"
+"(2·(bf - tw/2)·tf^3 + (d - tf)·tw^3)/3",
+"(2·(2,0000 - 0,2500/2)·0,3750^3 + (6,0000 - 0,3750)·0,2500^3)/3",
+"0,0952148 in⁴"
 ]
 ],
-"tsv": "A\tArea\t2,81250\tin²\nxbar\tCentroid, from the back of the web\t0,5917\tin\nIx\tSecond moment about x\t14,8975\tin⁴\nIy\tSecond moment about y\t1,04277\tin⁴\nSx\tElastic section modulus about x\t4,96582\tin³\nSy_back\tElastic section modulus about y, at the web's back\t1,76243\tin³\nSy_toe\tElastic section modulus about y, at the flange toes\t0,740431\tin³\nrx\tRadius of gyration about x\t2,3015\tin\nry\tRadius of gyration about y\t0,6089\tin\nZx\tPlastic section modulus about x\t5,94141\tin³\nZy\tPlastic section modulus about y\t1,33447\tin³\nJ\tTorsion constant\t0,0996094\tin⁴\n"
+"tsv": "A\tArea\t2,81250\tin²\nxbar\tCentroid, from the back of the web\t0,5917\tin\nIx\tSecond moment about x\t14,8975\tin⁴\nIy\tSecond moment about y\t1,04277\tin⁴\nSx\tElastic section modulus about x\t4,96582\tin³\nSy_back\tElastic section modulus about y, at the web's back\t1,76243\tin³\nSy_toe\tElastic section modulus about y, at the flange toes\t0,740431\tin³\nrx\tRadius of gyration about x\t2,3015\tin\nry\tRadius of gyration about y\t0,6089\tin\nZx\tPlastic section modulus about x\t5,94141\tin³\nZy\tPlastic section modulus about y\t1,33447\tin³\nJ\tTorsion constant\t0,0952148\tin⁴\n"
 },
 "structural.channel_section|as_drawn|in|,|low depth": {
 "error": "Depth (d) must be greater than 0 in"
@@ -9738,52 +9738,52 @@ null,
 "sha256": "c1249b6efe171e02592f36933535f2a21a22dca012995eb1ad7f6ef8070b2dab"
 },
 "structural.channel_section|as_drawn|in|,|x0.01 flange": {
-"sha256": "18ebb5f6dc74ad8017f4b207d5c51bc111f052fd7f5d3e4cd4695b43e258ea98"
+"sha256": "7694dfceac7df6807346a5d21fbbf80083282ef9f6d5138dd9bf62937614e068"
 },
 "structural.channel_section|as_drawn|in|,|x0.01 flange_width": {
 "sha256": "311f7243714b2882ec3d8e5cf9470014419c0cb3da42c086e73606731303b594"
 },
 "structural.channel_section|as_drawn|in|,|x0.01 web": {
-"sha256": "9851ba9b0acddfdb663f3b526679eb5da16f36a1f8b5496a5f51e667eaae5f28"
+"sha256": "ef99b50841c1f996298d93266e212c3815e7088ebf163b49fbc125d5b107252a"
 },
 "structural.channel_section|as_drawn|in|,|x0.1 depth": {
 "sha256": "c1249b6efe171e02592f36933535f2a21a22dca012995eb1ad7f6ef8070b2dab"
 },
 "structural.channel_section|as_drawn|in|,|x0.1 flange": {
-"sha256": "6e61705aa0363c8ecd0f293f9ad6d0c33b6e570ae16f76aeed3ed3f33ce1c228"
+"sha256": "49604a3141c3a1262123193336438bf3ba235d86137a92d1eeff9f9ef2c83e27"
 },
 "structural.channel_section|as_drawn|in|,|x0.1 flange_width": {
 "sha256": "311f7243714b2882ec3d8e5cf9470014419c0cb3da42c086e73606731303b594"
 },
 "structural.channel_section|as_drawn|in|,|x0.1 web": {
-"sha256": "b9686e05081c829ddb698292b58436cb0424ceff3990d92534e2fae570375a27"
+"sha256": "d9772db83dd0d2df132c28deb4a1db8d87a8d70cac4d3b9447aab7d281e2dc1c"
 },
 "structural.channel_section|as_drawn|in|,|x10.0 depth": {
-"sha256": "35bb864acefe671679755818674f51fa101f98dbe8e47dafeb60f590ae9d9f42"
+"sha256": "406b6e79362fceca2037abdfc1ad02f04554b384733b6eae9d59d459a0478535"
 },
 "structural.channel_section|as_drawn|in|,|x10.0 flange": {
 "sha256": "c1249b6efe171e02592f36933535f2a21a22dca012995eb1ad7f6ef8070b2dab"
 },
 "structural.channel_section|as_drawn|in|,|x10.0 flange_width": {
-"sha256": "9a2972e80cba325504d90a9fed18742608f08eb6add267ea30a9c786f73ebc66"
+"sha256": "d4583e19f35e9c9c9db6dbdbda79321c799e80cdddbd2fd921c3d63ec34939f2"
 },
 "structural.channel_section|as_drawn|in|,|x10.0 web": {
 "sha256": "311f7243714b2882ec3d8e5cf9470014419c0cb3da42c086e73606731303b594"
 },
 "structural.channel_section|as_drawn|in|,|x100.0 depth": {
-"sha256": "7369c935b40d061fdab3986c5bc523f44c50c1239fb1f59e56877e20f90a4c1e"
+"sha256": "d480ae9097cb8d37bd20142c0f377d25a2fc47cc7fdfba8ff5d37777c55e17e2"
 },
 "structural.channel_section|as_drawn|in|,|x100.0 flange": {
 "sha256": "c1249b6efe171e02592f36933535f2a21a22dca012995eb1ad7f6ef8070b2dab"
 },
 "structural.channel_section|as_drawn|in|,|x100.0 flange_width": {
-"sha256": "fd85fe17d57d84fd10e2f849583bcd9813be345457a33f355710592f9d366594"
+"sha256": "3271087f522dbef8b1c1dfc31813b467356cfa85c4e14854e82b52b2386f4c27"
 },
 "structural.channel_section|as_drawn|in|,|x100.0 web": {
 "sha256": "311f7243714b2882ec3d8e5cf9470014419c0cb3da42c086e73606731303b594"
 },
 "structural.channel_section|as_drawn|in|.|defaults": {
-"cli": "Channel - As drawn\n\nInputs\n  d      Depth                                               6.0000 in  (default)\n  bf     Flange width                                        2.0000 in  (default)\n  tf     Flange thickness                                    0.3750 in  (default)\n  tw     Web thickness                                       0.2500 in  (default)\n\nWork\n  A = 2·bf·tf + (d - 2·tf)·tw\n    = 2·2.0000·0.3750 + (6.0000 - 2·0.3750)·0.2500\n    = 2.81250 in²\n  xbar = (d·tw^2/2 + tf·(bf^2 - tw^2))/A\n       = (6.0000·0.2500^2/2 + 0.3750·(2.0000^2 - 0.2500^2))/2.81250\n       = 0.5917 in\n  Ix = (bf·d^3 - (bf - tw)·(d - 2·tf)^3)/12\n     = (2.0000·6.0000^3 - (2.0000 - 0.2500)·(6.0000 - 2·0.3750)^3)/12\n     = 14.8975 in⁴\n  Iy = d·tw^3/12 + d·tw·(xbar - tw/2)^2 + tf·(bf - tw)^3/6 + 2·tf·(bf - tw)·((bf + tw)/2 - xbar)^2\n     = 6.0000·0.2500^3/12 + 6.0000·0.2500·(0.5917 - 0.2500/2)^2 + 0.3750·(2.0000 - 0.2500)^3/6 + 2·0.3750·(2.0000 - 0.2500)·((2.0000 + 0.2500)/2 - 0.5917)^2\n     = 1.04277 in⁴\n  Sx = 2·Ix/d\n     = 2·14.8975/6.0000\n     = 4.96582 in³\n  Sy_back = Iy/xbar\n          = 1.04277/0.5917\n          = 1.76243 in³\n  Sy_toe = Iy/(bf - xbar)\n         = 1.04277/(2.0000 - 0.5917)\n         = 0.740431 in³\n  rx = √(Ix/A)\n     = √(14.8975/2.81250)\n     = 2.3015 in\n  ry = √(Iy/A)\n     = √(1.04277/2.81250)\n     = 0.6089 in\n  Zx = bf·tf·(d - tf) + tw·(d - 2·tf)^2/4\n     = 2.0000·0.3750·(6.0000 - 0.3750) + 0.2500·(6.0000 - 2·0.3750)^2/4\n     = 5.94141 in³\n  xp = A/(2·d)\n     = 2.81250/(2·6.0000)\n     = 0.2344 in\n  Zy = d·xp^2/2 + d·(tw - xp)^2/2 + 2·tf·(bf - tw)·((bf + tw)/2 - xp)\n     = 6.0000·0.2344^2/2 + 6.0000·(0.2500 - 0.2344)^2/2 + 2·0.3750·(2.0000 - 0.2500)·((2.0000 + 0.2500)/2 - 0.2344)\n     = 1.33447 in³\n  J = (2·bf·tf^3 + (d - tf)·tw^3)/3\n    = (2·2.0000·0.3750^3 + (6.0000 - 0.3750)·0.2500^3)/3\n    = 0.0996094 in⁴\n\nResults\n  A      Area                                                2.81250 in²\n  xbar   Centroid, from the back of the web                  0.5917 in\n  Ix     Second moment about x                               14.8975 in⁴\n  Iy     Second moment about y                               1.04277 in⁴\n  Sx     Elastic section modulus about x                     4.96582 in³\n  Sy_back Elastic section modulus about y, at the web's back  1.76243 in³\n  Sy_toe Elastic section modulus about y, at the flange toes 0.740431 in³\n  rx     Radius of gyration about x                          2.3015 in\n  ry     Radius of gyration about y                          0.6089 in\n  Zx     Plastic section modulus about x                     5.94141 in³\n  Zy     Plastic section modulus about y                     1.33447 in³\n  J      Torsion constant                                    0.0996094 in⁴\n\nMethod status: unverified. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
+"cli": "Channel - As drawn\n\nInputs\n  d      Depth                                               6.0000 in  (default)\n  bf     Flange width                                        2.0000 in  (default)\n  tf     Flange thickness                                    0.3750 in  (default)\n  tw     Web thickness                                       0.2500 in  (default)\n\nWork\n  A = 2·bf·tf + (d - 2·tf)·tw\n    = 2·2.0000·0.3750 + (6.0000 - 2·0.3750)·0.2500\n    = 2.81250 in²\n  xbar = (d·tw^2/2 + tf·(bf^2 - tw^2))/A\n       = (6.0000·0.2500^2/2 + 0.3750·(2.0000^2 - 0.2500^2))/2.81250\n       = 0.5917 in\n  Ix = (bf·d^3 - (bf - tw)·(d - 2·tf)^3)/12\n     = (2.0000·6.0000^3 - (2.0000 - 0.2500)·(6.0000 - 2·0.3750)^3)/12\n     = 14.8975 in⁴\n  Iy = d·tw^3/12 + d·tw·(xbar - tw/2)^2 + tf·(bf - tw)^3/6 + 2·tf·(bf - tw)·((bf + tw)/2 - xbar)^2\n     = 6.0000·0.2500^3/12 + 6.0000·0.2500·(0.5917 - 0.2500/2)^2 + 0.3750·(2.0000 - 0.2500)^3/6 + 2·0.3750·(2.0000 - 0.2500)·((2.0000 + 0.2500)/2 - 0.5917)^2\n     = 1.04277 in⁴\n  Sx = 2·Ix/d\n     = 2·14.8975/6.0000\n     = 4.96582 in³\n  Sy_back = Iy/xbar\n          = 1.04277/0.5917\n          = 1.76243 in³\n  Sy_toe = Iy/(bf - xbar)\n         = 1.04277/(2.0000 - 0.5917)\n         = 0.740431 in³\n  rx = √(Ix/A)\n     = √(14.8975/2.81250)\n     = 2.3015 in\n  ry = √(Iy/A)\n     = √(1.04277/2.81250)\n     = 0.6089 in\n  Zx = bf·tf·(d - tf) + tw·(d - 2·tf)^2/4\n     = 2.0000·0.3750·(6.0000 - 0.3750) + 0.2500·(6.0000 - 2·0.3750)^2/4\n     = 5.94141 in³\n  xp = A/(2·d)\n     = 2.81250/(2·6.0000)\n     = 0.2344 in\n  Zy = d·xp^2/2 + d·(tw - xp)^2/2 + 2·tf·(bf - tw)·((bf + tw)/2 - xp)\n     = 6.0000·0.2344^2/2 + 6.0000·(0.2500 - 0.2344)^2/2 + 2·0.3750·(2.0000 - 0.2500)·((2.0000 + 0.2500)/2 - 0.2344)\n     = 1.33447 in³\n  J = (2·(bf - tw/2)·tf^3 + (d - tf)·tw^3)/3\n    = (2·(2.0000 - 0.2500/2)·0.3750^3 + (6.0000 - 0.3750)·0.2500^3)/3\n    = 0.0952148 in⁴\n\nResults\n  A      Area                                                2.81250 in²\n  xbar   Centroid, from the back of the web                  0.5917 in\n  Ix     Second moment about x                               14.8975 in⁴\n  Iy     Second moment about y                               1.04277 in⁴\n  Sx     Elastic section modulus about x                     4.96582 in³\n  Sy_back Elastic section modulus about y, at the web's back  1.76243 in³\n  Sy_toe Elastic section modulus about y, at the flange toes 0.740431 in³\n  rx     Radius of gyration about x                          2.3015 in\n  ry     Radius of gyration about y                          0.6089 in\n  Zx     Plastic section modulus about x                     5.94141 in³\n  Zy     Plastic section modulus about y                     1.33447 in³\n  J      Torsion constant                                    0.0952148 in⁴\n\nMethod status: unverified. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
 "inputs": {
 "depth": "6.0000 in",
 "flange": "0.3750 in",
@@ -9791,7 +9791,7 @@ null,
 "web": "0.2500 in"
 },
 "method_notes": [
-"J is approximate: Σ b·t³/3 over the shape's rectangles, without fillets (AISC Design Guide 9, Eq. 3.4). The other properties are exact for the drawn, sharp-cornered shape.",
+"J is approximate: Σ b·t³/3 over its rectangles on their centrelines, the web d − tf long and each flange bf − tw/2, without fillets (AISC Design Guide 9, Eq. 3.4, for Σ b·t³/3). The other properties are exact for the drawn, sharp-cornered shape.",
 "A sloped-flange channel (C, MC) is modelled at its average flange thickness, without fillets, so its results are a little low against AISC's tabulated values, which include them.",
 "Not verified: no published worked example runs through this calculator in the tests yet (ADR-0010). Each step is checked against its exact value, and the shape's area, centroid, second moments and plastic moduli against the drawn shape integrated numerically, in the tests (ADR-0026, Q1)."
 ],
@@ -9829,13 +9829,13 @@ null,
 },
 "j": {
 "copies": {
-"full": "0.099609375",
-"shown": "0.0996094",
-"value": "0.0996094",
-"with_unit": "0.0996094 in⁴"
+"full": "0.09521484375",
+"shown": "0.0952148",
+"value": "0.0952148",
+"with_unit": "0.0952148 in⁴"
 },
-"shown": "0.0996094 in⁴",
-"spoken": "0.0996094 inches to the fourth power"
+"shown": "0.0952148 in⁴",
+"spoken": "0.0952148 inches to the fourth power"
 },
 "rx": {
 "copies": {
@@ -9980,12 +9980,12 @@ null,
 "1.33447 in³"
 ],
 [
-"(2·bf·tf^3 + (d - tf)·tw^3)/3",
-"(2·2.0000·0.3750^3 + (6.0000 - 0.3750)·0.2500^3)/3",
-"0.0996094 in⁴"
+"(2·(bf - tw/2)·tf^3 + (d - tf)·tw^3)/3",
+"(2·(2.0000 - 0.2500/2)·0.3750^3 + (6.0000 - 0.3750)·0.2500^3)/3",
+"0.0952148 in⁴"
 ]
 ],
-"tsv": "A\tArea\t2.81250\tin²\nxbar\tCentroid, from the back of the web\t0.5917\tin\nIx\tSecond moment about x\t14.8975\tin⁴\nIy\tSecond moment about y\t1.04277\tin⁴\nSx\tElastic section modulus about x\t4.96582\tin³\nSy_back\tElastic section modulus about y, at the web's back\t1.76243\tin³\nSy_toe\tElastic section modulus about y, at the flange toes\t0.740431\tin³\nrx\tRadius of gyration about x\t2.3015\tin\nry\tRadius of gyration about y\t0.6089\tin\nZx\tPlastic section modulus about x\t5.94141\tin³\nZy\tPlastic section modulus about y\t1.33447\tin³\nJ\tTorsion constant\t0.0996094\tin⁴\n"
+"tsv": "A\tArea\t2.81250\tin²\nxbar\tCentroid, from the back of the web\t0.5917\tin\nIx\tSecond moment about x\t14.8975\tin⁴\nIy\tSecond moment about y\t1.04277\tin⁴\nSx\tElastic section modulus about x\t4.96582\tin³\nSy_back\tElastic section modulus about y, at the web's back\t1.76243\tin³\nSy_toe\tElastic section modulus about y, at the flange toes\t0.740431\tin³\nrx\tRadius of gyration about x\t2.3015\tin\nry\tRadius of gyration about y\t0.6089\tin\nZx\tPlastic section modulus about x\t5.94141\tin³\nZy\tPlastic section modulus about y\t1.33447\tin³\nJ\tTorsion constant\t0.0952148\tin⁴\n"
 },
 "structural.channel_section|as_drawn|in|.|low depth": {
 "error": "Depth (d) must be greater than 0 in"
@@ -10003,52 +10003,52 @@ null,
 "sha256": "c1249b6efe171e02592f36933535f2a21a22dca012995eb1ad7f6ef8070b2dab"
 },
 "structural.channel_section|as_drawn|in|.|x0.01 flange": {
-"sha256": "55f4a4e2f78f6250535fa281661487a6c997ee00f510bf1bc0c98304303c704b"
+"sha256": "c217204e7a48a0979f1f757fe3241d3c7de862ac2fb27f32aba105eee1470daf"
 },
 "structural.channel_section|as_drawn|in|.|x0.01 flange_width": {
 "sha256": "311f7243714b2882ec3d8e5cf9470014419c0cb3da42c086e73606731303b594"
 },
 "structural.channel_section|as_drawn|in|.|x0.01 web": {
-"sha256": "25531364072b76352b9fe1cd490fc1621c04ee134ad9e4e0f2177cf89f7b1d30"
+"sha256": "42f4b3842665e4efbd70bd7a6523740daa088aa955e50984aa476958e6c2ec0f"
 },
 "structural.channel_section|as_drawn|in|.|x0.1 depth": {
 "sha256": "c1249b6efe171e02592f36933535f2a21a22dca012995eb1ad7f6ef8070b2dab"
 },
 "structural.channel_section|as_drawn|in|.|x0.1 flange": {
-"sha256": "8a7af165fc7b815de6313c3fb5ce75db47bffdf70ed719350e419112660106b7"
+"sha256": "8a742b9bde85057446e8ab3b686fa1fb9421cbe591404760ad30b6c765d250a3"
 },
 "structural.channel_section|as_drawn|in|.|x0.1 flange_width": {
 "sha256": "311f7243714b2882ec3d8e5cf9470014419c0cb3da42c086e73606731303b594"
 },
 "structural.channel_section|as_drawn|in|.|x0.1 web": {
-"sha256": "c45f9c201cd1fa7ddd8ba50b832a201c733ea75e66672733f63e83e837305f6b"
+"sha256": "88ebcb6c9184e5fe71a4ddddc3201c83b7cbabc108ec4ee42c066f358245a4e7"
 },
 "structural.channel_section|as_drawn|in|.|x10.0 depth": {
-"sha256": "77c27b9a1acf900ce4cb81a88f8716fdc9246dbd590f38e663c20a5fd2d636cf"
+"sha256": "80b77fa9a56659642c81c4d921b96665226bee3537c86b60d9da7f2393f8b722"
 },
 "structural.channel_section|as_drawn|in|.|x10.0 flange": {
 "sha256": "c1249b6efe171e02592f36933535f2a21a22dca012995eb1ad7f6ef8070b2dab"
 },
 "structural.channel_section|as_drawn|in|.|x10.0 flange_width": {
-"sha256": "3f32ed0e4200c76db012a6d91af528ac6d34750cdfe1c06bb99c61aeaf2163f0"
+"sha256": "754acabdc9f9dd237062fd76c3d0d8bca806d39e8d6bd07b8fd212781a0e56db"
 },
 "structural.channel_section|as_drawn|in|.|x10.0 web": {
 "sha256": "311f7243714b2882ec3d8e5cf9470014419c0cb3da42c086e73606731303b594"
 },
 "structural.channel_section|as_drawn|in|.|x100.0 depth": {
-"sha256": "907be69770a6f3c2632e5644f1b34d540ee9c0abbdb5fe2ea74cf4c28b751714"
+"sha256": "cba937edbc81b507446c68ca7d54c63ab06c278b1bea057722f8aa481664ce9a"
 },
 "structural.channel_section|as_drawn|in|.|x100.0 flange": {
 "sha256": "c1249b6efe171e02592f36933535f2a21a22dca012995eb1ad7f6ef8070b2dab"
 },
 "structural.channel_section|as_drawn|in|.|x100.0 flange_width": {
-"sha256": "c42fde364c97ad128247119146b59dc5b91803b1b206c2b398258c7a0564db53"
+"sha256": "83966560508c7e8983b53d08fe7ff35459b3d08dd8b92c2f069d815ec06124b9"
 },
 "structural.channel_section|as_drawn|in|.|x100.0 web": {
 "sha256": "311f7243714b2882ec3d8e5cf9470014419c0cb3da42c086e73606731303b594"
 },
 "structural.channel_section|as_drawn|mm|.|defaults": {
-"cli": "Channel - As drawn\n\nInputs\n  d      Depth                                               152.4000 mm  (default)\n  bf     Flange width                                        50.8000 mm  (default)\n  tf     Flange thickness                                    9.5250 mm  (default)\n  tw     Web thickness                                       6.3500 mm  (default)\n\nWork\n  A = 2·bf·tf + (d - 2·tf)·tw\n    = 2·50.8000·9.5250 + (152.4000 - 2·9.5250)·6.3500\n    = 1814.51 mm²\n  xbar = (d·tw^2/2 + tf·(bf^2 - tw^2))/A\n       = (152.4000·6.3500^2/2 + 9.5250·(50.8000^2 - 6.3500^2))/1814.51\n       = 15.0283 mm\n  Ix = (bf·d^3 - (bf - tw)·(d - 2·tf)^3)/12\n     = (50.8000·152.4000^3 - (50.8000 - 6.3500)·(152.4000 - 2·9.5250)^3)/12\n     = 6200790 mm⁴\n  Iy = d·tw^3/12 + d·tw·(xbar - tw/2)^2 + tf·(bf - tw)^3/6 + 2·tf·(bf - tw)·((bf + tw)/2 - xbar)^2\n     = 152.4000·6.3500^3/12 + 152.4000·6.3500·(15.0283 - 6.3500/2)^2 + 9.5250·(50.8000 - 6.3500)^3/6 + 2·9.5250·(50.8000 - 6.3500)·((50.8000 + 6.3500)/2 - 15.0283)^2\n     = 434035 mm⁴\n  Sx = 2·Ix/d\n     = 2·6200790/152.4000\n     = 81375.2 mm³\n  Sy_back = Iy/xbar\n          = 434035/15.0283\n          = 28881.1 mm³\n  Sy_toe = Iy/(bf - xbar)\n         = 434035/(50.8000 - 15.0283)\n         = 12133.5 mm³\n  rx = √(Ix/A)\n     = √(6200790/1814.51)\n     = 58.4579 mm\n  ry = √(Iy/A)\n     = √(434035/1814.51)\n     = 15.4662 mm\n  Zx = bf·tf·(d - tf) + tw·(d - 2·tf)^2/4\n     = 50.8000·9.5250·(152.4000 - 9.5250) + 6.3500·(152.4000 - 2·9.5250)^2/4\n     = 97362.2 mm³\n  xp = A/(2·d)\n     = 1814.51/(2·152.4000)\n     = 5.9531 mm\n  Zy = d·xp^2/2 + d·(tw - xp)^2/2 + 2·tf·(bf - tw)·((bf + tw)/2 - xp)\n     = 152.4000·5.9531^2/2 + 152.4000·(6.3500 - 5.9531)^2/2 + 2·9.5250·(50.8000 - 6.3500)·((50.8000 + 6.3500)/2 - 5.9531)\n     = 21868.1 mm³\n  J = (2·bf·tf^3 + (d - tf)·tw^3)/3\n    = (2·50.8000·9.5250^3 + (152.4000 - 9.5250)·6.3500^3)/3\n    = 41460.6 mm⁴\n\nResults\n  A      Area                                                1814.51 mm²\n  xbar   Centroid, from the back of the web                  15.0283 mm\n  Ix     Second moment about x                               6200790 mm⁴\n  Iy     Second moment about y                               434035 mm⁴\n  Sx     Elastic section modulus about x                     81375.2 mm³\n  Sy_back Elastic section modulus about y, at the web's back  28881.1 mm³\n  Sy_toe Elastic section modulus about y, at the flange toes 12133.5 mm³\n  rx     Radius of gyration about x                          58.4579 mm\n  ry     Radius of gyration about y                          15.4662 mm\n  Zx     Plastic section modulus about x                     97362.2 mm³\n  Zy     Plastic section modulus about y                     21868.1 mm³\n  J      Torsion constant                                    41460.6 mm⁴\n\nMethod status: unverified. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
+"cli": "Channel - As drawn\n\nInputs\n  d      Depth                                               152.4000 mm  (default)\n  bf     Flange width                                        50.8000 mm  (default)\n  tf     Flange thickness                                    9.5250 mm  (default)\n  tw     Web thickness                                       6.3500 mm  (default)\n\nWork\n  A = 2·bf·tf + (d - 2·tf)·tw\n    = 2·50.8000·9.5250 + (152.4000 - 2·9.5250)·6.3500\n    = 1814.51 mm²\n  xbar = (d·tw^2/2 + tf·(bf^2 - tw^2))/A\n       = (152.4000·6.3500^2/2 + 9.5250·(50.8000^2 - 6.3500^2))/1814.51\n       = 15.0283 mm\n  Ix = (bf·d^3 - (bf - tw)·(d - 2·tf)^3)/12\n     = (50.8000·152.4000^3 - (50.8000 - 6.3500)·(152.4000 - 2·9.5250)^3)/12\n     = 6200790 mm⁴\n  Iy = d·tw^3/12 + d·tw·(xbar - tw/2)^2 + tf·(bf - tw)^3/6 + 2·tf·(bf - tw)·((bf + tw)/2 - xbar)^2\n     = 152.4000·6.3500^3/12 + 152.4000·6.3500·(15.0283 - 6.3500/2)^2 + 9.5250·(50.8000 - 6.3500)^3/6 + 2·9.5250·(50.8000 - 6.3500)·((50.8000 + 6.3500)/2 - 15.0283)^2\n     = 434035 mm⁴\n  Sx = 2·Ix/d\n     = 2·6200790/152.4000\n     = 81375.2 mm³\n  Sy_back = Iy/xbar\n          = 434035/15.0283\n          = 28881.1 mm³\n  Sy_toe = Iy/(bf - xbar)\n         = 434035/(50.8000 - 15.0283)\n         = 12133.5 mm³\n  rx = √(Ix/A)\n     = √(6200790/1814.51)\n     = 58.4579 mm\n  ry = √(Iy/A)\n     = √(434035/1814.51)\n     = 15.4662 mm\n  Zx = bf·tf·(d - tf) + tw·(d - 2·tf)^2/4\n     = 50.8000·9.5250·(152.4000 - 9.5250) + 6.3500·(152.4000 - 2·9.5250)^2/4\n     = 97362.2 mm³\n  xp = A/(2·d)\n     = 1814.51/(2·152.4000)\n     = 5.9531 mm\n  Zy = d·xp^2/2 + d·(tw - xp)^2/2 + 2·tf·(bf - tw)·((bf + tw)/2 - xp)\n     = 152.4000·5.9531^2/2 + 152.4000·(6.3500 - 5.9531)^2/2 + 2·9.5250·(50.8000 - 6.3500)·((50.8000 + 6.3500)/2 - 5.9531)\n     = 21868.1 mm³\n  J = (2·(bf - tw/2)·tf^3 + (d - tf)·tw^3)/3\n    = (2·(50.8000 - 6.3500/2)·9.5250^3 + (152.4000 - 9.5250)·6.3500^3)/3\n    = 39631.4 mm⁴\n\nResults\n  A      Area                                                1814.51 mm²\n  xbar   Centroid, from the back of the web                  15.0283 mm\n  Ix     Second moment about x                               6200790 mm⁴\n  Iy     Second moment about y                               434035 mm⁴\n  Sx     Elastic section modulus about x                     81375.2 mm³\n  Sy_back Elastic section modulus about y, at the web's back  28881.1 mm³\n  Sy_toe Elastic section modulus about y, at the flange toes 12133.5 mm³\n  rx     Radius of gyration about x                          58.4579 mm\n  ry     Radius of gyration about y                          15.4662 mm\n  Zx     Plastic section modulus about x                     97362.2 mm³\n  Zy     Plastic section modulus about y                     21868.1 mm³\n  J      Torsion constant                                    39631.4 mm⁴\n\nMethod status: unverified. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
 "inputs": {
 "depth": "152.4000 mm",
 "flange": "9.5250 mm",
@@ -10056,7 +10056,7 @@ null,
 "web": "6.3500 mm"
 },
 "method_notes": [
-"J is approximate: Σ b·t³/3 over the shape's rectangles, without fillets (AISC Design Guide 9, Eq. 3.4). The other properties are exact for the drawn, sharp-cornered shape.",
+"J is approximate: Σ b·t³/3 over its rectangles on their centrelines, the web d − tf long and each flange bf − tw/2, without fillets (AISC Design Guide 9, Eq. 3.4, for Σ b·t³/3). The other properties are exact for the drawn, sharp-cornered shape.",
 "A sloped-flange channel (C, MC) is modelled at its average flange thickness, without fillets, so its results are a little low against AISC's tabulated values, which include them.",
 "Not verified: no published worked example runs through this calculator in the tests yet (ADR-0010). Each step is checked against its exact value, and the shape's area, centroid, second moments and plastic moduli against the drawn shape integrated numerically, in the tests (ADR-0026, Q1)."
 ],
@@ -10094,13 +10094,13 @@ null,
 },
 "j": {
 "copies": {
-"full": "41460.55216",
-"shown": "41460.6",
-"value": "41460.6",
-"with_unit": "41460.6 mm⁴"
+"full": "39631.41015",
+"shown": "39631.4",
+"value": "39631.4",
+"with_unit": "39631.4 mm⁴"
 },
-"shown": "41460.6 mm⁴",
-"spoken": "41460.6 millimeters to the fourth power"
+"shown": "39631.4 mm⁴",
+"spoken": "39631.4 millimeters to the fourth power"
 },
 "rx": {
 "copies": {
@@ -10245,12 +10245,12 @@ null,
 "21868.1 mm³"
 ],
 [
-"(2·bf·tf^3 + (d - tf)·tw^3)/3",
-"(2·50.8000·9.5250^3 + (152.4000 - 9.5250)·6.3500^3)/3",
-"41460.6 mm⁴"
+"(2·(bf - tw/2)·tf^3 + (d - tf)·tw^3)/3",
+"(2·(50.8000 - 6.3500/2)·9.5250^3 + (152.4000 - 9.5250)·6.3500^3)/3",
+"39631.4 mm⁴"
 ]
 ],
-"tsv": "A\tArea\t1814.51\tmm²\nxbar\tCentroid, from the back of the web\t15.0283\tmm\nIx\tSecond moment about x\t6200790\tmm⁴\nIy\tSecond moment about y\t434035\tmm⁴\nSx\tElastic section modulus about x\t81375.2\tmm³\nSy_back\tElastic section modulus about y, at the web's back\t28881.1\tmm³\nSy_toe\tElastic section modulus about y, at the flange toes\t12133.5\tmm³\nrx\tRadius of gyration about x\t58.4579\tmm\nry\tRadius of gyration about y\t15.4662\tmm\nZx\tPlastic section modulus about x\t97362.2\tmm³\nZy\tPlastic section modulus about y\t21868.1\tmm³\nJ\tTorsion constant\t41460.6\tmm⁴\n"
+"tsv": "A\tArea\t1814.51\tmm²\nxbar\tCentroid, from the back of the web\t15.0283\tmm\nIx\tSecond moment about x\t6200790\tmm⁴\nIy\tSecond moment about y\t434035\tmm⁴\nSx\tElastic section modulus about x\t81375.2\tmm³\nSy_back\tElastic section modulus about y, at the web's back\t28881.1\tmm³\nSy_toe\tElastic section modulus about y, at the flange toes\t12133.5\tmm³\nrx\tRadius of gyration about x\t58.4579\tmm\nry\tRadius of gyration about y\t15.4662\tmm\nZx\tPlastic section modulus about x\t97362.2\tmm³\nZy\tPlastic section modulus about y\t21868.1\tmm³\nJ\tTorsion constant\t39631.4\tmm⁴\n"
 },
 "structural.channel_section|as_drawn|mm|.|low depth": {
 "error": "Depth (d) must be greater than 0 mm"
@@ -10268,46 +10268,46 @@ null,
 "sha256": "c1249b6efe171e02592f36933535f2a21a22dca012995eb1ad7f6ef8070b2dab"
 },
 "structural.channel_section|as_drawn|mm|.|x0.01 flange": {
-"sha256": "9134e171fa119984a0cbcad9a2958ea15e5588c48513539f79d08652c751e11d"
+"sha256": "0175bfcc9edf8d3bfe467ca22a1722e8eeec0af53b4d02cbe1086a24b6af46b7"
 },
 "structural.channel_section|as_drawn|mm|.|x0.01 flange_width": {
 "sha256": "311f7243714b2882ec3d8e5cf9470014419c0cb3da42c086e73606731303b594"
 },
 "structural.channel_section|as_drawn|mm|.|x0.01 web": {
-"sha256": "8042b090aeaee3940be37f0a1e2383b8593fc775a181b8c6a1faa9d5a4d7bf30"
+"sha256": "4f472e92918689b3d38cd9de72fbdbe528f8ac645b14f4dc143acee9a79869ab"
 },
 "structural.channel_section|as_drawn|mm|.|x0.1 depth": {
 "sha256": "c1249b6efe171e02592f36933535f2a21a22dca012995eb1ad7f6ef8070b2dab"
 },
 "structural.channel_section|as_drawn|mm|.|x0.1 flange": {
-"sha256": "1df62ba0e20494ea71d8a0fe1cba3926f133f4e998fee5f10ade0fb70f5e307d"
+"sha256": "526f9b46a5e8e2be9b53a49780d29245b38b26d1a7cb0ae088d8f00fed08f594"
 },
 "structural.channel_section|as_drawn|mm|.|x0.1 flange_width": {
 "sha256": "311f7243714b2882ec3d8e5cf9470014419c0cb3da42c086e73606731303b594"
 },
 "structural.channel_section|as_drawn|mm|.|x0.1 web": {
-"sha256": "e2852785652b1b1fd18f15086e1c4072055bbe564d8e923274707c1424661a91"
+"sha256": "cc554b921eae46877e4af8a72a81d05be114b9167235cb89e89e0419404efc3d"
 },
 "structural.channel_section|as_drawn|mm|.|x10.0 depth": {
-"sha256": "d71b3c183ff9362e6de6e0b9d6de7d282fbaa1f1ab712c9e7bb3d286a5b23976"
+"sha256": "3a7e1347b4bae44b6fb8b4d49b08173f7148ccade041c28ecf8d579603db8356"
 },
 "structural.channel_section|as_drawn|mm|.|x10.0 flange": {
 "sha256": "c1249b6efe171e02592f36933535f2a21a22dca012995eb1ad7f6ef8070b2dab"
 },
 "structural.channel_section|as_drawn|mm|.|x10.0 flange_width": {
-"sha256": "16547d3db8d70f26079427ac410b6c0ac3b9fb93aed4a41933fde0506e667d08"
+"sha256": "100b47ebe438e3c214660bd653dab5d4eff5a6d792c0204ecf9d68233bdfbf39"
 },
 "structural.channel_section|as_drawn|mm|.|x10.0 web": {
 "sha256": "311f7243714b2882ec3d8e5cf9470014419c0cb3da42c086e73606731303b594"
 },
 "structural.channel_section|as_drawn|mm|.|x100.0 depth": {
-"sha256": "90a1d8011c9ec1397b0677145b488ac67964ce7bc8d5909ca18c535893148bad"
+"sha256": "e1e6c1e2131ef854f91aa3be5aa6ab68b0f2c1123ad37bea3cbaec5b86ff7aae"
 },
 "structural.channel_section|as_drawn|mm|.|x100.0 flange": {
 "sha256": "c1249b6efe171e02592f36933535f2a21a22dca012995eb1ad7f6ef8070b2dab"
 },
 "structural.channel_section|as_drawn|mm|.|x100.0 flange_width": {
-"sha256": "1c3a3711ced3de0a030c83093125b059238a2afcd4410b1abcbb10ddd0c9c3d0"
+"sha256": "db543ca2ce07c14a27d9c70adce75795e3e70a177150439b3da11ed5932ec9e1"
 },
 "structural.channel_section|as_drawn|mm|.|x100.0 web": {
 "sha256": "311f7243714b2882ec3d8e5cf9470014419c0cb3da42c086e73606731303b594"

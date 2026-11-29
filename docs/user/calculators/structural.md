@@ -29,7 +29,8 @@ Bending about x uses the shape's depth: the y direction on the page.
 Saint-Venant's series, summed until the terms left out don't matter, so it's exact to
 the arithmetic's last digit. For a rectangular tube it's Bredt-Batho's thin-walled
 approximation, on the wall's midline. For a channel, angle and I-shape it's Σ b·t³/3
-over the shape's rectangles (AISC Design Guide 9, Eq. 3.4), without fillets. Each
+over the shape's rectangles, each on its centreline (AISC Design Guide 9, Eq. 3.4),
+without fillets. Each
 method's notes say which.
 
 ## Solid rectangle

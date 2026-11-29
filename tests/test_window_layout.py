@@ -550,8 +550,9 @@ LONG_PAGES = {
 }
 """Pages taller than the launch height at 9 pt, which scroll as a whole (rule C; KI-024)
 until ADR-0023's layout contract replaces this list with a flag each page declares. The
-section calculators give ten to nineteen properties at once (ADR-0026 §2); declaring them
-long is the maintainer's to approve, as the right triangle was (ADR-0023, C2)."""
+section calculators give ten to nineteen properties at once (ADR-0026 §2); the maintainer
+approved them as long pages on 2026-11-29, as the right triangle was (ADR-0023, C2;
+ADR-0026, amendments)."""
 
 
 def test_every_long_page_is_a_builtin_calculator() -> None:

@@ -418,7 +418,10 @@ class ChannelSection(Calculator):
             PLANE_AREAS,
             DG9_OPEN,
             notes=(
-                APPROXIMATE_J_OPEN,
+                "J is approximate: Σ b·t³/3 over its rectangles on their centrelines, "
+                "the web d − tf long and each flange bf − tw/2, without fillets (AISC "
+                "Design Guide 9, Eq. 3.4, for Σ b·t³/3). The other properties are exact "
+                "for the drawn, sharp-cornered shape.",
                 "A sloped-flange channel (C, MC) is modelled at its average flange "
                 "thickness, without fillets, so its results are a little low against AISC's "
                 "tabulated values, which include them.",
@@ -503,7 +506,7 @@ class ChannelSection(Calculator):
         ctx.calc("Zy", zy, label="Plastic modulus about y", dimension=VOLUME, output="zy")
         ctx.calc(
             "J",
-            "(2*bf*tf**3 + (d - tf)*tw**3)/3",
+            "(2*(bf - tw/2)*tf**3 + (d - tf)*tw**3)/3",
             label="Torsion constant",
             dimension=LENGTH4,
             output="j",

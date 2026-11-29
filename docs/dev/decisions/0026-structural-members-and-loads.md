@@ -333,3 +333,23 @@ Engine's. All four are decided:
   the drawn shape integrated numerically in thin strips (area, centroid, second moments,
   plastic moduli, the angle's Ixy), and the angle's principal moments against a sweep of
   axes.
+* **Five long pages, approved by the maintainer (2026-11-29).** The rectangle, the
+  rectangular tube, the channel, the angle and the I-shape give ten to nineteen
+  properties and are taller than the launch height, so they scroll as a whole, as the
+  right triangle does (ADR-0023, C2; ADR-0021, rule C). Asked whether to approve the five
+  as declared long pages, the maintainer answered "Approve them". The round and round
+  tube fit.
+
+### 2026-11-29: the channel's J on its centrelines (S&R's review of ce79f47)
+
+* **The channel's J was (2·bf·tf³ + (d − tf)·tw³)/3,** which counts the web's overlap
+  with each flange twice: Σ b·t³/3 takes each element's centreline length, and a
+  channel's flange runs bf − tw/2 from the web's centreline. It's now (2·(bf − tw/2)·tf³ +
+  (d − tf)·tw³)/3, as the angle's legs already were, (b − t/2) + (d − t/2). The I-shape's
+  stays: its flanges are bf on their centreline, with the web in the middle.
+* **The citation stays AISC Design Guide 9, Eq. 3.4, for Σ b·t³/3 only.** S&R recalled
+  that the guide defines b′ = bf − tw/2 for a channel, but it couldn't be confirmed at
+  the source, so the centreline length isn't attributed to it.
+* **The optional check of LibreTexts' Example 10.4.1** (whether it prints each board's
+  own centroidal I, which could verify the rectangle) wasn't done: its pages couldn't be
+  read (HTTP 404). The rectangle stays `unverified`.

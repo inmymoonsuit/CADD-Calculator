@@ -153,6 +153,23 @@ def test_the_channel_matches_its_drawn_shape() -> None:
     _close(channel["sy_back"], channel["iy"] / channel["xbar"])
 
 
+def test_a_channels_j_takes_its_elements_on_their_centrelines() -> None:
+    """Σ b·t³/3 with each flange bf − tw/2 long, as the angle's legs are on theirs.
+
+    So the web's overlap with a flange isn't counted twice. The I-shape's flanges are bf
+    on their centreline, with the web in the middle.
+    """
+    d, bf, tf, tw = 150.0, 60.0, 9.0, 6.0
+    channel = ChannelSection().run({"depth": d, "flange_width": bf, "flange": tf, "web": tw})
+    expected = (2 * (bf - tw / 2) * tf**3 + (d - tf) * tw**3) / 3
+    assert channel.outputs["j"] == pytest.approx(expected, rel=1e-15)
+    shape = IShapeSection().run({"depth": d, "flange_width": bf, "flange": tf, "web": tw})
+    assert shape.outputs["j"] == pytest.approx((2 * bf * tf**3 + (d - tf) * tw**3) / 3, rel=1e-15)
+    angle = AngleSection().run({"leg_x": bf, "leg_y": d, "thickness": tf})
+    centrelines = (bf - tf / 2) + (d - tf / 2)
+    assert angle.outputs["j"] == pytest.approx(centrelines * tf**3 / 3, rel=1e-15)
+
+
 def test_a_channels_plastic_axis_may_lie_in_its_web() -> None:
     """A thick web holds more than half the area, so the axis about y is inside it."""
     d, bf, tf, tw = 100.0, 40.0, 5.0, 30.0
