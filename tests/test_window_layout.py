@@ -540,9 +540,18 @@ def test_the_window_opens_on_a_builtin_even_below_a_plugins_calculator() -> None
     window.close()
 
 
-LONG_PAGES = {"geometry.right_triangle"}
+LONG_PAGES = {
+    "geometry.right_triangle",
+    "structural.rectangle_section",
+    "structural.rectangular_tube_section",
+    "structural.channel_section",
+    "structural.angle_section",
+    "structural.i_shape_section",
+}
 """Pages taller than the launch height at 9 pt, which scroll as a whole (rule C; KI-024)
-until ADR-0023's layout contract replaces this list with a flag each page declares."""
+until ADR-0023's layout contract replaces this list with a flag each page declares. The
+section calculators give ten to nineteen properties at once (ADR-0026 §2); declaring them
+long is the maintainer's to approve, as the right triangle was (ADR-0023, C2)."""
 
 
 def test_every_long_page_is_a_builtin_calculator() -> None:

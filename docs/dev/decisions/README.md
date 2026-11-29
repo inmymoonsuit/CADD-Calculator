@@ -38,4 +38,4 @@ Start from [template.md](template.md). Number sequentially and never reuse numbe
 | [0023](0023-layout-contract.md) | The layout contract | Accepted; not yet built (after 0024) |
 | [0024](0024-units-on-fields.md) | Units on fields | Accepted; built (stops 1–3) |
 | [0025](0025-saved-preferences.md) | Saved preferences, starting with light and dark | Accepted; built (the pilot) |
-| [0026](0026-structural-members-and-loads.md) | Structural members and loads: section properties, beam checks and ASCE 7 wind | Accepted; not yet built |
+| [0026](0026-structural-members-and-loads.md) | Structural members and loads: section properties, beam checks and ASCE 7 wind | Accepted; section properties built |

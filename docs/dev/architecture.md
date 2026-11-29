@@ -27,7 +27,10 @@ This is the short version. The *why* is in the [ADRs](decisions/README.md).
 │             ArcSector                                                    │
 │  conversions: LengthConverter, AngleConverter, AreaConverter,            │
 │               StressConverter                                            │
-│  (future)   tolerancing, fasteners, structural, ...                      │
+│  structural: RectangleSection, RoundSection, RectangularTubeSection,     │
+│              RoundTubeSection, ChannelSection, AngleSection,             │
+│              IShapeSection (ADR-0026)                                    │
+│  (future)   tolerancing, fasteners, loads, ...                           │
 └──────────────────────────────────┬────────────────────────────────────────┘
                                    ▼
 ┌───────────────────── caddcalc.core  (stdlib only) ───────────────────────┐

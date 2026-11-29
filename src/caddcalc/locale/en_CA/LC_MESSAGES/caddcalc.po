@@ -53,7 +53,7 @@ msgid ""
 "square meters."
 msgstr ""
 
-#: src/caddcalc/calculators/conversions/converters.py
+#: src/caddcalc/calculators/conversions/converters.py src/caddcalc/calculators/structural/sections.py
 msgid "Angle"
 msgstr ""
 
@@ -89,6 +89,10 @@ msgstr ""
 
 #: src/caddcalc/calculators/sheet_metal/domain.py
 msgid "Bends, flat patterns, press-brake tooling, and developments of sheet-metal parts."
+msgstr ""
+
+#: src/caddcalc/calculators/structural/sections.py
+msgid "Channel"
 msgstr ""
 
 #: src/caddcalc/calculators/geometry/shapes.py
@@ -148,6 +152,10 @@ msgstr ""
 msgid "High contrast is on in your system's settings, so the system chooses the colors."
 msgstr ""
 
+#: src/caddcalc/calculators/structural/sections.py
+msgid "I-shape"
+msgstr ""
+
 #: src/caddcalc/calculators/sheet_metal/cone.py
 msgid "Inside radius, outside radius, and sweep angle of the flat pattern for a cone frustum."
 msgstr ""
@@ -200,6 +208,10 @@ msgstr ""
 msgid "Rectangle"
 msgstr ""
 
+#: src/caddcalc/calculators/structural/sections.py
+msgid "Rectangular or square tube"
+msgstr ""
+
 #: src/caddcalc/calculators/geometry/shapes.py
 msgid "Regular polygon"
 msgstr ""
@@ -211,6 +223,48 @@ msgstr ""
 
 #: src/caddcalc/calculators/geometry/triangles.py
 msgid "Right triangle"
+msgstr ""
+
+#: src/caddcalc/calculators/structural/sections.py
+msgid "Round tube"
+msgstr ""
+
+#: src/caddcalc/calculators/structural/sections.py
+msgid "Section properties of a channel from its depth, flange width, and thicknesses."
+msgstr ""
+
+#: src/caddcalc/calculators/structural/sections.py
+msgid "Section properties of a doubly symmetric I-shape from its depth, flange width, and thicknesses."
+msgstr ""
+
+#: src/caddcalc/calculators/structural/sections.py
+msgid ""
+"Section properties of a rectangular or square tube from its outside size, wall, and outside "
+"corner radius."
+msgstr ""
+
+#: src/caddcalc/calculators/structural/sections.py
+msgid "Section properties of a round tube or pipe from its outside diameter and wall."
+msgstr ""
+
+#: src/caddcalc/calculators/structural/sections.py
+msgid "Section properties of a solid rectangular bar from its width and depth."
+msgstr ""
+
+#: src/caddcalc/calculators/structural/sections.py
+msgid "Section properties of a solid round bar from its diameter."
+msgstr ""
+
+#: src/caddcalc/calculators/structural/sections.py
+msgid ""
+"Section properties of an angle from its legs and thickness, with its product of inertia and "
+"principal axes."
+msgstr ""
+
+#: src/caddcalc/calculators/structural/domain.py
+msgid ""
+"Section properties of stock shapes from their drawn dimensions: area, centroid, second moments, "
+"section moduli, radii of gyration, plastic moduli and torsion constant."
 msgstr ""
 
 #: src/caddcalc/calculators/sheet_metal/domain.py
@@ -228,8 +282,20 @@ msgstr ""
 msgid "Side, across flats, across corners, perimeter, and area of a regular polygon."
 msgstr ""
 
+#: src/caddcalc/calculators/structural/sections.py
+msgid "Solid rectangle"
+msgstr ""
+
+#: src/caddcalc/calculators/structural/sections.py
+msgid "Solid round"
+msgstr ""
+
 #: src/caddcalc/calculators/conversions/converters.py
 msgid "Stress and pressure"
+msgstr ""
+
+#: src/caddcalc/calculators/structural/domain.py
+msgid "Structural members"
 msgstr ""
 
 #: src/caddcalc/calculators/sheet_metal/bends.py
@@ -334,6 +400,48 @@ msgstr[1] ""
 
 #: src/caddcalc/core/units/builtin.py
 msgctxt "unit"
+msgid "centimeter to the fourth power"
+msgid_plural "centimeters to the fourth power"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
+msgid "cubic centimeter"
+msgid_plural "cubic centimeters"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
+msgid "cubic foot"
+msgid_plural "cubic feet"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
+msgid "cubic inch"
+msgid_plural "cubic inches"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
+msgid "cubic meter"
+msgid_plural "cubic meters"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
+msgid "cubic millimeter"
+msgid_plural "cubic millimeters"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
 msgid "degree"
 msgid_plural "degrees"
 msgstr[0] ""
@@ -375,6 +483,13 @@ msgstr[1] ""
 
 #: src/caddcalc/core/units/builtin.py
 msgctxt "unit"
+msgid "foot to the fourth power"
+msgid_plural "feet to the fourth power"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
 msgid "gigapascal"
 msgid_plural "gigapascals"
 msgstr[0] ""
@@ -391,6 +506,13 @@ msgstr[1] ""
 msgctxt "unit"
 msgid "inch"
 msgid_plural "inches"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
+msgid "inch to the fourth power"
+msgid_plural "inches to the fourth power"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -439,8 +561,22 @@ msgstr[1] ""
 
 #: src/caddcalc/core/units/builtin.py
 msgctxt "unit"
+msgid "meter to the fourth power"
+msgid_plural "meters to the fourth power"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
 msgid "millimeter"
 msgid_plural "millimeters"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/caddcalc/core/units/builtin.py
+msgctxt "unit"
+msgid "millimeter to the fourth power"
+msgid_plural "millimeters to the fourth power"
 msgstr[0] ""
 msgstr[1] ""
 

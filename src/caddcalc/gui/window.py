@@ -2311,6 +2311,8 @@ DIMENSION_PLURALS = {
     Dimension.ANGLE: "Angles",
     Dimension.STRESS: "Stresses",
     Dimension.AREA: "Areas",
+    Dimension.VOLUME: "Volumes",
+    Dimension.LENGTH4: "Lengths to the fourth power",
 }
 """How an announcement names the fields of a dimension that follow a pick (ADR-0024 §3)."""
 

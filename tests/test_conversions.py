@@ -77,7 +77,7 @@ def _fraction(typed: str, fineness: int = 16, units: ShownUnits = IN) -> tuple[s
 
 
 def test_conversions_comes_after_geometry_with_six_converters() -> None:
-    assert [d.id for d in BUILTIN_DOMAINS] == ["geometry", "conversions", "sheet_metal"]
+    assert [d.id for d in BUILTIN_DOMAINS][:3] == ["geometry", "conversions", "sheet_metal"]
     registry = default_registry(load_plugins=False)
     ids = [c.id for c in registry if c.domain == "conversions"]
     assert sorted(ids) == [

@@ -1,8 +1,9 @@
 # ADR-0026: Structural members and loads: section properties, beam checks and ASCE 7 wind
 
-* **Status:** **Accepted; not yet built** (maintainer, 2026-11-29). The maintainer
-  approved starting the structural calculators, ADR first, answered Q1 to Q4, and
-  accepted it the same day (relayed by PM). Its amendments to ADR-0014, ADR-0019 and
+* **Status:** **Accepted; section properties built** (maintainer, 2026-11-29; the pilot
+  as built is in the amendments). The maintainer approved starting the structural
+  calculators, ADR first, answered Q1 to Q4, and accepted it the same day (relayed by
+  PM). Its amendments to ADR-0014, ADR-0019 and
   ADR-0024 took effect on acceptance.
 * **Date:** 2026-11-29
 * **Deciders:** the maintainer (Q1–Q4); PM's working answers, recorded below as S1–S5
@@ -308,3 +309,27 @@ Engine's. All four are decided:
 * A review needs a load or check beyond these: embedment, biaxial bending, fillets.
 * ASCE publishes a new edition, or a user outside the US needs the SI form.
 * A free worked example appears for an `unverified` method.
+
+## Amendments
+
+### 2026-11-29: the section properties pilot, as built (build order steps 2 and 3)
+
+* **Units:** `Dimension.VOLUME` and `Dimension.LENGTH4` (its id "length to the fourth
+  power", so its message name ends with it), each a `Derivation` of the length. Every
+  length unit gets its cube and fourth power (mm, cm, m, in, ft), not only §6's mm, cm
+  and in, so a set whose length is m or ft shows its own (ADR-0024's amendment: they
+  follow the set's length as area does). The squares, cubes and fourth powers share one
+  generator, `builtin._power`; the squares are unchanged.
+* **Calculators:** the seven shapes of §2 in `calculators/structural/`, one method each,
+  plus the rectangular tube's "AISC HSS design wall" (Q2). The rectangle's J sums
+  Saint-Venant's series in code to n = 20,001 and records it as a step with its series
+  in the note, since a series can't be one formula; every other value is a formula step,
+  which the exact-reference test re-evaluates.
+* **AISC's design wall wasn't confirmed at the source:** every AISC page refused the
+  fetch (HTTP 403). The method's notes say so and tell the user to check AISC 360 §B4.2
+  and the Manual; the method stays `unverified`.
+* **Verification (Q1):** only the I-shape is `verified`, for Ix, against LibreTexts
+  §10.4, Example 10.4.1 (226 in⁴). The others are `unverified`. Each is checked against
+  the drawn shape integrated numerically in thin strips (area, centroid, second moments,
+  plastic moduli, the angle's Ixy), and the angle's principal moments against a sweep of
+  axes.

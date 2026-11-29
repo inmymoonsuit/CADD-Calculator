@@ -539,6 +539,11 @@ QUOTED = {
     "0.156": "the course's hard-coded P",
     "0.1046": "the course example's thickness, 12 ga",
     "0.0747": "the course example's thickness, 14 ga",
+    "0.93": "AISC 360 §B4.2's design wall, 0.93 × the nominal, for ERW HSS (ADR-0026, Q2)",
+    "10.4": "LibreTexts' section number, Baker & Haynes §10.4, its worked example",
+    "3.1": "AISC Design Guide 9's table number, Table 3.1",
+    "3.4": "AISC Design Guide 9's equation number, Eq. 3.4",
+    "4.2": "AISC 360's section number, §B4.2",
 }
 """Numbers typed into the calculators' prose, each quoted from a source or derived from
 quoted ones, which stay as written (ADR-0020 §4). A derived one is said to be implied by

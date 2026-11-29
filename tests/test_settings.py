@@ -353,7 +353,7 @@ def test_the_domain_values_carry_the_selections_in_effect() -> None:
 
 @pytest.mark.parametrize("dimension", list(Dimension))
 def test_every_dimension_has_its_name_with_an_article(dimension: Dimension) -> None:
-    article, name = dimension.with_article.split()
+    article, name = dimension.with_article.split(maxsplit=1)
     assert (article, name) == ("an" if name[0] in "aeiou" else "a", dimension.value)
 
 

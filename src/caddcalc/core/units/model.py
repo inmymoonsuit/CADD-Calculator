@@ -33,6 +33,10 @@ class Dimension(Enum):
     AREA = "area"
     COUNT = "count"
     """How many of something, such as a polygon's sides: always a whole number."""
+    VOLUME = "volume"
+    """A length cubed, such as a section modulus (ADR-0026 §6)."""
+    LENGTH4 = "length to the fourth power"
+    """A length to the fourth power, such as a second moment of area (ADR-0026 §6)."""
 
     @property
     def with_article(self) -> str:

@@ -115,13 +115,15 @@ def _unit(
     )
 
 
-LENGTH, ANGLE, RATIO, STRESS, AREA, COUNT = (
+LENGTH, ANGLE, RATIO, STRESS, AREA, COUNT, VOLUME, LENGTH4 = (
     Dimension.LENGTH,
     Dimension.ANGLE,
     Dimension.RATIO,
     Dimension.STRESS,
     Dimension.AREA,
     Dimension.COUNT,
+    Dimension.VOLUME,
+    Dimension.LENGTH4,
 )
 SI, ACCEPTED, US, NONE = (
     UnitSystem.SI,
@@ -144,38 +146,63 @@ DIMENSIONS = (
         derivation=Derivation(LENGTH, 2),
     ),
     DimensionSpec(COUNT, "a count", "", Precision(0)),
+    DimensionSpec(
+        VOLUME,
+        "a volume",
+        "mm³",
+        Precision(6, significant=True),
+        follows_length=True,
+        derivation=Derivation(LENGTH, 3),
+    ),
+    DimensionSpec(
+        LENGTH4,
+        "a length to the fourth power",
+        "mm⁴",
+        Precision(6, significant=True),
+        follows_length=True,
+        derivation=Derivation(LENGTH, 4),
+    ),
 )
 """Every dimension. A stress follows the length choice: ksi beside inches or feet, MPa
 otherwise (ADR-0005, amendments). An area is the square of the length choice, in² beside
-inches (ADR-0018 §3), to six significant figures. An angle shows in degrees, a ratio as a
-number, and a count as a whole number, with no decimals."""
+inches (ADR-0018 §3), to six significant figures, and a volume and a length to the fourth
+power its cube and fourth power, the same way (ADR-0026 §6). An angle shows in degrees, a
+ratio as a number, and a count as a whole number, with no decimals."""
 
 
-def _square(
+POWERS = {2: (AREA, "²", "sq"), 3: (VOLUME, "³", "cu"), 4: (LENGTH4, "⁴", "")}
+"""Each power of a length declared, with its dimension, its superscript, and the word
+people type before a unit for it ("sq in", "cu in"), if there is one."""
+
+
+def _power(
     root: Unit,
-    symbol: str,
+    power: int,
     names: tuple[str, str],
     locator: str,
     *,
     aliases: tuple[str, ...],
 ) -> Unit:
-    """Declare the square of the length unit ``root``, in exact arithmetic (ADR-0019 §2).
+    """Declare a power of the length unit ``root``, in exact arithmetic (ADR-0019 §2).
 
-    Its factor is ``root``'s exact factor squared, so the square foot is 92 903.04 mm²
-    exactly, which ``304.8**2`` misses by a unit in the last place. ``symbol`` is how SP
+    Its factor is ``root``'s exact factor to the power, so the square foot is 92 903.04 mm²
+    exactly, which ``304.8**2`` misses by a unit in the last place. Its symbol is how SP
     811 writes it, in² (§6.1.8 refuses "sq in"), and the forms people type, such as
     ``in^2``, ``in2`` and ``sq in``, are aliases, read but never written.
     """
     if root.exact is None:
-        raise SpecError(f"unit {root.symbol!r} has no exact factor to square")
-    exact = root.exact**2
-    source = cite(f"sp811_{root.symbol}2", SP_811, locator)
+        raise SpecError(f"unit {root.symbol!r} has no exact factor to raise to a power")
+    dimension, superscript, word = POWERS[power]
+    exact = root.exact**power
+    source = cite(f"sp811_{root.symbol}{power}", SP_811, locator)
     name, plural = names
-    typed = (f"{root.symbol}^2", f"{root.symbol}2", f"sq {root.symbol}")
+    typed: tuple[str, ...] = (f"{root.symbol}^{power}", f"{root.symbol}{power}")
+    if word:
+        typed += (f"{word} {root.symbol}",)
     return Unit(
-        symbol,
+        f"{root.symbol}{superscript}",
         name,
-        AREA,
+        dimension,
         float(exact),  # the exact definition, rounded once
         (*typed, *aliases),
         plural,
@@ -342,10 +369,10 @@ expected dimension wins (ADR-0019 §3). The squares follow."""
 
 _ROOTS = {unit.symbol: unit for unit in UNITS}
 
-SQUARES: tuple[Unit, ...] = (
-    _square(
+POWERED: tuple[Unit, ...] = (
+    _power(
         _ROOTS["mm"],
-        "mm²",
+        2,
         NP_("unit", "square millimeter", "square millimeters"),
         "Table 2 (area: square meter) and Table 5 (milli)",
         aliases=(
@@ -355,9 +382,9 @@ SQUARES: tuple[Unit, ...] = (
             "square millimetres",
         ),
     ),
-    _square(
+    _power(
         _ROOTS["cm"],
-        "cm²",
+        2,
         NP_("unit", "square centimeter", "square centimeters"),
         "Table 2 (area: square meter) and Table 5 (centi)",
         aliases=(
@@ -367,28 +394,99 @@ SQUARES: tuple[Unit, ...] = (
             "square centimetres",
         ),
     ),
-    _square(
+    _power(
         _ROOTS["m"],
-        "m²",
+        2,
         NP_("unit", "square meter", "square meters"),
         "Table 2 (area: square meter)",
         aliases=("square meter", "square meters", "square metre", "square metres"),
     ),
-    _square(
+    _power(
         _ROOTS["in"],
-        "in²",
+        2,
         NP_("unit", "square inch", "square inches"),
         "Appendix B.8 (square inch to square meter)",
         aliases=("square inch", "square inches"),
     ),
-    _square(
+    _power(
         _ROOTS["ft"],
-        "ft²",
+        2,
         NP_("unit", "square foot", "square feet"),
         "Appendix B.8 (square foot to square meter)",
         aliases=("square foot", "square feet"),
     ),
+    _power(
+        _ROOTS["mm"],
+        3,
+        NP_("unit", "cubic millimeter", "cubic millimeters"),
+        "Table 2 (volume: cubic meter) and Table 5 (milli)",
+        aliases=("cubic millimeter", "cubic millimeters", "cubic millimetre", "cubic millimetres"),
+    ),
+    _power(
+        _ROOTS["cm"],
+        3,
+        NP_("unit", "cubic centimeter", "cubic centimeters"),
+        "Table 2 (volume: cubic meter) and Table 5 (centi)",
+        aliases=("cubic centimeter", "cubic centimeters", "cubic centimetre", "cubic centimetres"),
+    ),
+    _power(
+        _ROOTS["m"],
+        3,
+        NP_("unit", "cubic meter", "cubic meters"),
+        "Table 2 (volume: cubic meter)",
+        aliases=("cubic meter", "cubic meters", "cubic metre", "cubic metres"),
+    ),
+    _power(
+        _ROOTS["in"],
+        3,
+        NP_("unit", "cubic inch", "cubic inches"),
+        "Appendix B.8 (cubic inch to cubic meter)",
+        aliases=("cubic inch", "cubic inches"),
+    ),
+    _power(
+        _ROOTS["ft"],
+        3,
+        NP_("unit", "cubic foot", "cubic feet"),
+        "Appendix B.8 (cubic foot to cubic meter)",
+        aliases=("cubic foot", "cubic feet"),
+    ),
+    _power(
+        _ROOTS["mm"],
+        4,
+        NP_("unit", "millimeter to the fourth power", "millimeters to the fourth power"),
+        "Table 1 (meter), to the fourth power and Table 5 (milli)",
+        aliases=(),
+    ),
+    _power(
+        _ROOTS["cm"],
+        4,
+        NP_("unit", "centimeter to the fourth power", "centimeters to the fourth power"),
+        "Table 1 (meter), to the fourth power and Table 5 (centi)",
+        aliases=(),
+    ),
+    _power(
+        _ROOTS["m"],
+        4,
+        NP_("unit", "meter to the fourth power", "meters to the fourth power"),
+        "Table 1 (meter), to the fourth power",
+        aliases=(),
+    ),
+    _power(
+        _ROOTS["in"],
+        4,
+        NP_("unit", "inch to the fourth power", "inches to the fourth power"),
+        "Appendix B.8 (inch to the fourth power to meter to the fourth power)",
+        aliases=(),
+    ),
+    _power(
+        _ROOTS["ft"],
+        4,
+        NP_("unit", "foot to the fourth power", "feet to the fourth power"),
+        "Appendix B.8 (foot to meter), to the fourth power",
+        aliases=(),
+    ),
 )
-"""The squares of the length units, generated from them (ADR-0018 §3, ADR-0019 §2)."""
+"""The squares, cubes and fourth powers of the length units, generated from them
+(ADR-0018 §3, ADR-0019 §2, ADR-0026 §6)."""
 
-UNITS += SQUARES
+UNITS += POWERED

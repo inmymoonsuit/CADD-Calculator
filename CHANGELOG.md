@@ -7,6 +7,18 @@ All notable changes are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- **Section properties of stock shapes, from their drawn dimensions** (ADR-0026), in a new
+  Structural members family: solid rectangle, solid round, rectangular or square tube with
+  a corner radius, round tube, channel, angle, and I-shape. Each gives the area, the
+  centroid, the second moments, the section moduli (at each face of an unsymmetric
+  shape), the radii of gyration, the plastic moduli, and the torsion constant, labelled
+  exact or approximate. The angle adds its product of inertia and principal axes. The
+  rectangular tube has a second method, AISC's HSS design wall (0.93 × the nominal wall,
+  corner radius 2 × the wall), whose wording couldn't be confirmed at the source. No shape
+  table is used. Only the I-shape's Ix is verified, against a published example.
+- Two new kinds of quantity, the volume (mm³, cm³, m³, in³, ft³) for section moduli and the
+  length to the fourth power (mm⁴ to ft⁴) for second moments, each shown in the cube or
+  fourth power of the **Show in** set's length, as areas are in its square.
 - **Saved preferences, starting with light and dark** (ADR-0025). File > Preferences…
   (Ctrl+, on Windows, ⌘, on macOS) chooses Match system, Light or Dark. The choice
   applies at once and is saved between runs in `preferences.json`, in

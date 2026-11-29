@@ -66,8 +66,9 @@ INVALID = (
     "3,5 mm",
 )
 """Text the parser has always refused, each with its own message."""
-NEW_DIMENSIONS = {Dimension.AREA, Dimension.COUNT}
-"""The dimensions added since: the area (ADR-0018 §3) and the count (KI-025)."""
+NEW_DIMENSIONS = {Dimension.AREA, Dimension.COUNT, Dimension.VOLUME, Dimension.LENGTH4}
+"""The dimensions added since: the area (ADR-0018 §3), the count (KI-025), and the volume
+and length to the fourth power (ADR-0026 §6)."""
 OLD_DIMENSIONS = {d: old.Dimension(d.value) for d in Dimension if d not in NEW_DIMENSIONS}
 """The dimensions the old module had, by the new ones."""
 OLD_UNITS = tuple(
@@ -248,7 +249,7 @@ def test_dimensions_and_base_units_are_as_they_were() -> None:
         d.value: u for d, u in old.BASE_UNITS.items()
     }
     assert list(Dimension)[: len(OLD_DIMENSIONS)] == list(OLD_DIMENSIONS)
-    assert base_unit_names() == f"{old.base_unit_names()}, mm², count"
+    assert base_unit_names() == f"{old.base_unit_names()}, mm², count, mm³, mm⁴"
     for dimension in OLD_DIMENSIONS:
         assert dimension.with_article == OLD_DIMENSIONS[dimension].with_article
         was = [u.symbol for u in old.units_for(OLD_DIMENSIONS[dimension])]

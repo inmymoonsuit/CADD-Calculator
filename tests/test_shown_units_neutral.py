@@ -9,7 +9,8 @@ again, character for character. A scaled run is held by the SHA-256 of its text 
 canonical JSON, to keep the file small.
 
 The converters' entries were captured again when U3 rebuilt them as one value in and one
-out, from that commit; every other entry is E-3's (ADR-0024's U3 amendment).
+out, from that commit; every other entry is E-3's (ADR-0024's U3 amendment), but the
+section calculators', captured when they were added (ADR-0026, amendments).
 """
 
 from __future__ import annotations

@@ -9,6 +9,8 @@ The same example is MH29's (29th ed.) Fig. 12, pp. 1347 and 1351, with the same 
 EDD5 = Madsen & Madsen, Engineering Drawing and Design, 5th ed., Cengage, 2012.
 SP 811 = NIST Special Publication 811, 2008 Edition, Appendix B.8; it's public domain, and
 only its factors are used here.
+LibreTexts = Baker & Haynes, Engineering Statics: Open and Interactive, §10.4 (CC BY-NC-SA
+4.0): only its numbers are used, as cited facts.
 """
 
 from __future__ import annotations
@@ -33,6 +35,8 @@ from caddcalc.calculators.sheet_metal import (
     TruncatedConeLayout,
 )
 from caddcalc.calculators.sheet_metal.common import EDD5_BEND_ALLOWANCE, MH31_FIG13
+from caddcalc.calculators.structural import IShapeSection
+from caddcalc.calculators.structural.common import LIBRETEXTS_I_SHAPE
 from caddcalc.core import Calculator, Dimension, Reference, Verification, parse_quantity
 from caddcalc.core.formatting import (
     CopyForm,
@@ -174,6 +178,28 @@ def test_sp811_b8_degree() -> None:
     assert float(_full(AngleConverter(), "1 deg", Dimension.ANGLE, "rad")) == printed(0.01745329, 8)
 
 
+def test_libretexts_10_4_1_i_shape() -> None:
+    """LibreTexts §10.4, Example 10.4.1: an I-shape's Ix, 226 in⁴.
+
+    It's 8.5 in deep, with 5.5 in flanges and a flange and web 1.5 in thick; Ix is printed
+    to the whole in⁴.
+    """
+    shape = IShapeSection()
+    result = shape.run(
+        {
+            key: parse_quantity(text, Dimension.LENGTH, "in")
+            for key, text in (
+                ("depth", "8.5"),
+                ("flange_width", "5.5"),
+                ("flange", "1.5"),
+                ("web", "1.5"),
+            )
+        }
+    )
+    inch4 = 25.4**4
+    assert result.outputs["ix"] / inch4 == printed(226, 0)
+
+
 VERIFIED: dict[tuple[str, str], tuple[str, Reference, str]] = {
     ("sheet_metal.bend_allowance", "course"): (
         "test_mh31_fig13_soft_steel_part",
@@ -208,17 +234,24 @@ VERIFIED: dict[tuple[str, str], tuple[str, Reference, str]] = {
     ),
     ("conversions.stress", "exact"): ("test_sp811_b8_psi_and_ksi", SP811_B8, "for psi and ksi"),
     ("conversions.angle", "exact"): ("test_sp811_b8_degree", SP811_B8, "for the degree"),
+    ("structural.i_shape_section", "as_drawn"): (
+        "test_libretexts_10_4_1_i_shape",
+        LIBRETEXTS_I_SHAPE,
+        "for Ix",
+    ),
 }
 """Each verified method, by calculator: the test of the published worked example that runs
 through that calculator, the method's reference to its source, and the scope its status
 writes, which is all the example covers (ADR-0010, amendments). No other method is
 verified: the cones (KI-001, KI-007), the V-die rules (KI-003, KI-004), the fixed
-K-factor's flat length of a segment, and the Geometry calculators have no such example."""
+K-factor's flat length of a segment, the Geometry calculators, and every section but the
+I-shape's Ix have no such example (ADR-0026, Q1)."""
 
 LOCATED = {
     MH31_FIG13: ("13", "Fig. 13,"),
     EDD5_BEND_ALLOWANCE: ("19.12", "Fig. 19.12,"),
     SP811_B8: ("B.8", "Appendix B.8,"),
+    LIBRETEXTS_I_SHAPE: ("10.4.1", "Example 10.4.1,"),
 }
 """Where each source's example is: in its citation, and as its method's note names it."""
 

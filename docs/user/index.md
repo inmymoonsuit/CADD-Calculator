@@ -10,6 +10,7 @@ Every answer shows its work.
 * [Geometry calculators](calculators/geometry.md): circles, rectangles, triangles, polygons, arcs
 * [Conversions](calculators/conversions.md): a length, angle, area, or stress in another unit, and a fraction to a decimal and back
 * [Sheet-metal calculators](calculators/sheet-metal.md): what each one computes, and the formulas
+* [Section properties](calculators/structural.md): area, second moments, section moduli and torsion constants of stock shapes from their dimensions
 * [Results and copying](results.md): the result fields, copying values, the keyboard
 * [Units and precision](units-and-precision.md): typing fractions and mm, rounding
 * [Glossary](glossary.md): bend angle, K-factor, outside setback, and other terms

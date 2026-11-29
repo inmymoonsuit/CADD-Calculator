@@ -144,19 +144,31 @@ def test_calculators_are_grouped_by_domain_and_sorted_by_name() -> None:
     registry.register_domain(ACME)
     registry.register(_AcmeWidget)
     grouped = registry.by_domain()
-    assert [d.name for d in grouped] == ["Geometry", "Conversions", "Sheet Metal", "Acme Tools"]
+    assert [d.name for d in grouped] == [
+        "Geometry",
+        "Conversions",
+        "Sheet Metal",
+        "Structural members",
+        "Acme Tools",
+    ]
     assert [c.id for c in grouped[ACME]] == ["acme.widget"]
-    for domain_id in ("geometry", "conversions", "sheet_metal"):
+    for domain_id in ("geometry", "conversions", "sheet_metal", "structural"):
         names = [c.name for c in grouped[registry.domain(domain_id)]]
         assert names == sorted(names)
-    assert [d.id for d in registry.domains()] == ["geometry", "conversions", "sheet_metal", "acme"]
+    assert [d.id for d in registry.domains()] == [
+        "geometry",
+        "conversions",
+        "sheet_metal",
+        "structural",
+        "acme",
+    ]
 
 
 def test_the_built_in_families_are_listed_general_tools_first() -> None:
     """ADR-0018 §1: the order is BUILTIN_DOMAINS', never the names' alphabetical order."""
     registry = default_registry(load_plugins=False)
     assert [d.id for d in registry.domains()] == [d.id for d in BUILTIN_DOMAINS]
-    assert BUILTIN_DOMAINS[0].id == "geometry" and BUILTIN_DOMAINS[-1].id == "sheet_metal"
+    assert BUILTIN_DOMAINS[0].id == "geometry" and BUILTIN_DOMAINS[-1].id == "structural"
     assert next(c.domain for c in registry) == "geometry", "iteration follows it too"
 
 
