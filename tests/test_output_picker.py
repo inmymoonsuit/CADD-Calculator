@@ -487,14 +487,19 @@ def test_decimal_to_fraction_s_fineness_is_a_choice_box() -> None:
     from PySide6.QtCore import Qt
 
     def next_stop(widget: Any) -> Any:
-        """The widget Tab moves to: the next in the chain that takes the focus by Tab."""
+        """The widget Tab moves to: the next in the chain that's shown and takes Tab."""
         after = widget.nextInFocusChain()
-        while not after.focusPolicy() & Qt.FocusPolicy.TabFocus:
+        while not (after.focusPolicy() & Qt.FocusPolicy.TabFocus and after.isVisibleTo(window)):
             after = after.nextInFocusChain()
         return after
 
-    stops = [window.fields["value"][1], window.pickers["value"], window.allowed_boxes["fineness"]]
-    assert [next_stop(stops[0]), next_stop(stops[1])] == stops[1:], "in Tab order"
+    stops = [
+        window.fields["value"][1],
+        window.pickers["value"],
+        window.source_fields["value"][0],  # the value's Source button (ADR-0013, amendments)
+        window.allowed_boxes["fineness"],
+    ]
+    assert [next_stop(stop) for stop in stops[:-1]] == stops[1:], "in Tab order"
     window.close()
 
 

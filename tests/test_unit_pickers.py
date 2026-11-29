@@ -105,9 +105,17 @@ def test_a_pickers_list_shows_the_symbol_and_name_and_it_says_the_name() -> None
 
 
 def test_tab_goes_from_each_field_to_its_picker() -> None:
+    """Field, then its picker, then its Source button, down the page.
+
+    ADR-0024 §1's order, as ADR-0013's 2026-11-29 amendment extends it.
+    """
     window = open_window()
     window.select_calculator(BEND)
-    stops = [s for k, (_p, e) in window.fields.items() for s in (e, window.pickers[k])]
+    stops = [
+        s
+        for k, (_p, e) in window.fields.items()
+        for s in (e, window.pickers[k], window.source_fields[k][0])
+    ]
     for before, after in pairwise(stops):
         assert before.nextInFocusChain() is after or _skips_to(before, after)
     window.close()

@@ -456,6 +456,13 @@ work and JSON)". The engine and the command line, as built:
     with none, and the user may write it one. Correcting a typed number keeps its note.
   * A choice box's input (ADR-0024 §7) has no note yet: the maintainer's words were "any
     typed input".
+  * **Keyboard:** the Source button is a Tab stop, in the row's reading order, extending
+    ADR-0024's "field, then its picker": the field, its picker, its Source button and its
+    "Use … value" box, then the note under the row. A disabled button, on a field with no
+    value of its own, takes no Tab, so those rows keep field → picker → the next field.
+    Space opens the note and puts the focus in it. A shortcut on the field, with the
+    button out of the Tab order, was considered and not taken: a keyboard or screen-reader
+    user would have to know the shortcut to find the note at all.
 * **`checked_note`** refuses a lone surrogate too (category Cs), as POSIX argv's
   `surrogateescape` makes of bytes that aren't UTF-8, which can't be printed or written as
   JSON (S&R's review).

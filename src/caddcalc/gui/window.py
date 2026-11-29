@@ -1048,7 +1048,12 @@ class MainWindow(QMainWindow):
         self.recompute()
 
     def _chain_tabs(self) -> None:
-        """Tab down the page: the inputs, each result's copy button, Copy all, the document."""
+        """Tab down the page: the inputs, each result's copy button, Copy all, the document.
+
+        An input's stops follow its row as it reads: the field, its picker, its Source
+        button and its "Use … value" box, then the note under the row (ADR-0013,
+        amendments). A disabled or hidden stop takes no Tab.
+        """
         stops: list[QWidget] = []
         for key in [p.key for p in self.calculator.params] if self.calculator else []:
             if key in self.allowed_boxes:
@@ -1060,9 +1065,11 @@ class MainWindow(QMainWindow):
             if key in self.pickers:
                 stops.append(self.pickers[key])
             if key in self.source_fields:
-                stops += list(self.source_fields[key])
+                stops.append(self.source_fields[key][0])
             if key in self.inherit_boxes:
                 stops.append(self.inherit_boxes[key])
+            if key in self.source_fields:
+                stops.append(self.source_fields[key][1])
         stops += [*self.results.focus_chain(), self.output]
         for before, after in pairwise(stops):
             QWidget.setTabOrder(before, after)

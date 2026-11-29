@@ -144,3 +144,31 @@ def test_a_note_is_each_calculators_own_for_the_session() -> None:
     assert note.text() == CITED and not note.isHidden()
     assert source_of(window, "inside_radius") == f"entered, source: {CITED}"
     window.close()
+
+
+def test_the_keyboard_reaches_the_note_by_tab_and_space() -> None:
+    """Field → picker → Source → the note; a disabled Source takes no Tab (ADR-0013, amendments)."""
+    from PySide6.QtCore import Qt
+    from PySide6.QtTest import QTest
+    from PySide6.QtWidgets import QApplication
+
+    window = open_window()
+    window.select_calculator(BEND)
+    window.show()
+    window.activateWindow()
+    keys = list(window.fields)
+    first, second = keys[0], keys[1]
+    window.pickers[first].setFocus()
+    QApplication.processEvents()
+    QTest.keyClick(QApplication.focusWidget(), Qt.Key.Key_Tab)
+    assert QApplication.focusWidget() is window.fields[second][1], "past a disabled Source"
+    type_into(window.fields[first][1], "0.1")
+    window.pickers[first].setFocus()
+    QApplication.processEvents()
+    QTest.keyClick(QApplication.focusWidget(), Qt.Key.Key_Tab)
+    button, note = window.source_fields[first]
+    assert QApplication.focusWidget() is button
+    QTest.keyClick(button, Qt.Key.Key_Space)
+    QApplication.processEvents()
+    assert not note.isHidden() and QApplication.focusWidget() is note
+    window.close()
