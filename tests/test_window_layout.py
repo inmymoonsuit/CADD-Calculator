@@ -556,8 +556,8 @@ LONG_PAGES = {
 until ADR-0023's layout contract replaces this list with a flag each page declares. The
 section calculators give ten to nineteen properties at once (ADR-0026 §2); the maintainer
 approved them as long pages on 2026-11-29, as the right triangle was (ADR-0023, C2;
-ADR-0026, amendments). The four beam checks take eight inputs each; declaring them long
-is the maintainer's to approve."""
+ADR-0026, amendments). The four beam checks take eight inputs each; the
+maintainer approved them as long pages the same day."""
 
 
 def test_every_long_page_is_a_builtin_calculator() -> None:

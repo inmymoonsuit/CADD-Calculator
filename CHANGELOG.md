@@ -12,7 +12,8 @@ All notable changes are recorded here. The format follows
   Each gives the greatest moment and shear, the bending stress, the deflection and where
   it is, and a stress ratio against an allowable stress you enter: a number, never a pass
   or a fail. You enter the span, the load, E, I, S and the allowable, each from your own
-  source. Small deflection, bending about a principal axis, shear deformation left out. The
+  source; E and the allowable have no default, so the result waits for both. The result
+  doesn't yet record where they came from (KI-035). Small deflection, bending about a principal axis, shear deformation left out. The
   uniformly loaded simple span is verified for its deflection against a published example.
 - Three new kinds of quantity, declared from their exact definitions: the force (N, kN,
   lbf, kip), the moment (N·mm, N·m, kN·m, lbf·in, lbf·ft, kip·in, kip·ft) and the force

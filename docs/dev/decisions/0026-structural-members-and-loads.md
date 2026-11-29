@@ -371,7 +371,8 @@ Engine's. All four are decided:
   user can run twice.
 * **Sources:** E and the allowable are entered values; the app records them as entered,
   and the method's notes and the field's help say to take each from a cited source. No
-  text field for the source itself was added.
+  record of the source itself was added: a departure from §3, whose fix is the
+  maintainer's call (KI-035).
 * **Verification (Q1):** only the simple span under a uniform load is `verified`, for δ,
   against SkyCiv's worked example (10 m, 10 kN/m, 200 GPa, 0.0015 m⁴: 4.34 mm). The Wood
   Handbook and NASA's manual give the formulas and coefficients, not worked examples, so
@@ -379,7 +380,24 @@ Engine's. All four are decided:
   load and its moment; the moment diagram's peak) and against its elastic curve, M/(E·I)
   integrated twice with its supports' conditions; the point load's mirror across midspan,
   and two symmetric loads superposed, are checked too.
-* **Four long pages, pending the maintainer's approval:** each beam takes eight inputs and
-  gives five to eight results, so all four are taller than the launch height and scroll as
-  a whole (ADR-0023, C2). They're declared in the layout test's list beside the sections.
+* **Four long pages, approved by the maintainer (2026-11-29).** Each beam takes eight inputs
+  and gives five to eight results, so all four are taller than the launch height and scroll
+  as a whole, as the section pages do (ADR-0023, C2). Asked whether to approve them as long
+  pages, the maintainer answered "Approve them". They're declared in the layout test's list
+  beside the sections.
 * **Not built here:** step 5, velocity and wind.
+
+### 2026-11-29: E and the allowable have no default (S&R's review of d66eac7)
+
+* **No default for E or the allowable.** The first build shipped 29000 ksi and 24 ksi. A
+  shipped allowable is a code-dependent value reaching users by another route, which
+  ADR-0014's amendment keeps out of the materials library, and the stress ratio would
+  compare against a value nobody gave. Neither has a default now: the run refuses with
+  the precedence rule's "Missing input" until the user enters both (ADR-0013 §4). Their
+  pickers start in ksi. The span, load and section keep illustrative defaults.
+* **The tests that run every calculator** take a made-up value for each input with no
+  default, from one table (`tests/helpers.py`, `EXAMPLE_INPUTS`), which refuses a new one
+  it doesn't cover. The beams' 200 neutrality entries are recaptured; no other changed.
+* **The section modulus's help** says the smaller S gives the greatest stress, so the user
+  knows which face governs.
+* **No source for E or the allowable** is KI-035, the maintainer's call.

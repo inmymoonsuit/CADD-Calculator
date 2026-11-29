@@ -161,6 +161,16 @@ def test_a_simple_span_with_a_uniform_load_matches_statics_and_its_curve() -> No
     assert place == pytest.approx(span / 2, abs=span / STEPS)
 
 
+@pytest.mark.parametrize("key", ["modulus", "allowable"])
+def test_a_beam_waits_for_the_users_e_and_allowable(key: str) -> None:
+    """Neither has a default: a shipped one would be a value nobody gave (ADR-0026, M2)."""
+    for calc in (CantileverPointLoad, CantileverUniformLoad, SimpleSpanUniformLoad):
+        assert calc.params[[p.key for p in calc.params].index(key)].default is None
+        inputs = {k: v for k, v in SECTION.items() if k != key}
+        with pytest.raises(InputError, match="Missing input"):
+            calc().run({"span": 2000.0, "load": 1.0, **inputs})
+
+
 @pytest.mark.parametrize("position", [0.0, 4000.0, 4500.0])
 def test_a_load_off_the_span_is_refused(position: float) -> None:
     """At a support by its field's range; at or past the far one by the span."""

@@ -19,6 +19,7 @@ from caddcalc.core.calculator import Calculator, Result
 from caddcalc.core.errors import CaddCalcError
 from caddcalc.core.expr import FUNCTIONS, evaluate, tan_is_undefined
 from caddcalc.core.steps import Step
+from tests.helpers import required_inputs
 from tests.reference_math import FUNCTIONS as REFERENCE_FUNCTIONS
 from tests.reference_math import reference
 
@@ -34,7 +35,7 @@ ABSOLUTE = Decimal("1e-12")
 
 def _swept(calc: Calculator, method: str, rng: random.Random) -> Iterator[Result]:
     """Yield the method's run on its defaults, then on valid inputs drawn around them."""
-    base = calc.run(method=method)
+    base = calc.run(required_inputs(calc, method), method=method)
     yield base
     params = {p.key: p for p in calc.params_for(method)}
     for _ in range(SAMPLES):
@@ -165,5 +166,10 @@ def test_every_formula_step_is_within_rounding_of_its_exact_value(calc: Calculat
             checked += sum(_checked(step) for step in result.steps)
             misses.extend(_misses(result))
     assert misses == [], "\n".join(misses[:20])
-    formulas = [s for m in calc.methods for s in calc.run(method=m.key).steps if s.expression]
+    formulas = [
+        s
+        for m in calc.methods
+        for s in calc.run(required_inputs(calc, m.key), method=m.key).steps
+        if s.expression
+    ]
     assert checked > 0 or not formulas, f"{calc.id} has formula steps, and none was checked"

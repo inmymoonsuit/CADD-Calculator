@@ -9706,7 +9706,7 @@ null,
 "sha256": "f5b66ad8b005f6d30e070daf6b96b1885ce91216b08e8225ce5f1f6a51956aeb"
 },
 "structural.cantilever_point_load|elastic|in|.|defaults": {
-"cli": "Cantilever, end load - Elastic, small deflection\n\nInputs\n  L      Span                             60.0000 in  (default)\n  P      Point load                       500.000 lbf  (default)\n  E      Elastic modulus                  29000.0 ksi  (default)\n  I      Second moment of area            10.0000 in⁴  (default)\n  S      Section modulus                  3.00000 in³  (default)\n  Fa     Allowable stress                 24.0 ksi  (default)\n\nWork\n  M = P·L\n    = 500.000·60.0000\n    = 30000.0 lbf·in\n  V = P\n    = 500.000\n    = 500.000 lbf\n  sigma = M/S\n        = 30000.0/3.00000\n        = 10.0 ksi\n  ratio = sigma/Fa\n        = 10.0/24.0\n        = 0.4167\n  delta = P·L^3/(3·E·I)\n        = 500.000·60.0000^3/(3·29000.0·10.0000)\n        = 0.1241 in\n\nResults\n  M      Maximum moment                   30000.0 lbf·in\n  V      Maximum shear                    500.000 lbf\n  sigma  Bending stress                   10.0 ksi\n  ratio  Stress ratio                     0.4167\n  delta  Maximum deflection               0.1241 in\n\nMethod status: unverified. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
+"cli": "Cantilever, end load - Elastic, small deflection\n\nInputs\n  L      Span                             60.0000 in  (default)\n  P      Point load                       500.000 lbf  (default)\n  E      Elastic modulus                  29000.0 ksi  (entered)\n  I      Second moment of area            10.0000 in⁴  (default)\n  S      Section modulus                  3.00000 in³  (default)\n  Fa     Allowable stress                 24.0 ksi  (entered)\n\nWork\n  M = P·L\n    = 500.000·60.0000\n    = 30000.0 lbf·in\n  V = P\n    = 500.000\n    = 500.000 lbf\n  sigma = M/S\n        = 30000.0/3.00000\n        = 10.0 ksi\n  ratio = sigma/Fa\n        = 10.0/24.0\n        = 0.4167\n  delta = P·L^3/(3·E·I)\n        = 500.000·60.0000^3/(3·29000.0·10.0000)\n        = 0.1241 in\n\nResults\n  M      Maximum moment                   30000.0 lbf·in\n  V      Maximum shear                    500.000 lbf\n  sigma  Bending stress                   10.0 ksi\n  ratio  Stress ratio                     0.4167\n  delta  Maximum deflection               0.1241 in\n\nMethod status: unverified. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
 "inputs": {
 "allowable": "24.0 ksi",
 "inertia": "10.0000 in⁴",
@@ -9822,79 +9822,79 @@ null,
 "error": "Span (L) must be greater than 0 in"
 },
 "structural.cantilever_point_load|elastic|in|.|x0.01 allowable": {
-"sha256": "c4c4b1b698cf11f87890cec8a94ad983aba8e00d46c55177eec1a74252a60e37"
+"sha256": "bcb41b27ef578093e328b26b7378c418405d12b0380f92b0ed6fe4044739fb8b"
 },
 "structural.cantilever_point_load|elastic|in|.|x0.01 inertia": {
-"sha256": "8645ce70353885fd608052fcc6629ac40b82ad3ae392eebcc91a22739e239e1b"
+"sha256": "a8a55ca9ae6c38df2384dc498f88490afb5a44f84ba9698f77f5aeccaa902d46"
 },
 "structural.cantilever_point_load|elastic|in|.|x0.01 load": {
-"sha256": "9443249607e73cfba3fd4b7cba1aff17206156a226f2e25fe45aecbc2630ac6b"
+"sha256": "241777f24d81c420cbfb7f9f38a6621e126678a7683fb5350d84ff48c7f2c42e"
 },
 "structural.cantilever_point_load|elastic|in|.|x0.01 modulus": {
-"sha256": "66d5549602d3f4ff3aa34961639d92c03c52e89b2409cdd1fbacd741f3da673c"
+"sha256": "f17eaac3a7616ac7785eb920d8e49eb0791dc21eaa048c7f5e79ad1e404c4374"
 },
 "structural.cantilever_point_load|elastic|in|.|x0.01 section_modulus": {
-"sha256": "bc995171dfe4cdf6eb8fd2acdcd0439db28333a7044466580823efaaa2006876"
+"sha256": "631674499fa08a1fbbb724ffbca14a55b0fb5d0fa2926761921152287e9a655e"
 },
 "structural.cantilever_point_load|elastic|in|.|x0.01 span": {
-"sha256": "707d0c1e92a95898b0e55c0340713610ed65b763b8ecab3b968812d3102d7d5a"
+"sha256": "2d38143db8059492dbda2a68f5ebf2a1895fd42cf1ee59d09a5251df3d58359a"
 },
 "structural.cantilever_point_load|elastic|in|.|x0.1 allowable": {
-"sha256": "c2e3ad80f521c12c55eafeaf4ee3fcfb28ea0ad770e590a307efaaa8eac5d7cf"
+"sha256": "cf2f1d2c729d691448134ba32af19565be34eacd45dad141bee8955c30ca9dc7"
 },
 "structural.cantilever_point_load|elastic|in|.|x0.1 inertia": {
-"sha256": "2f9c0b24198e5b4bdfaa5566af65b60c0f5f44076c19771a1b92a82e63a973d6"
+"sha256": "111c20566367e81920b6e8e4f138a2ac405d6f3135cc23508a6914812144e5a7"
 },
 "structural.cantilever_point_load|elastic|in|.|x0.1 load": {
-"sha256": "b6414f2f072d3c5620f2e1227438d95da394a0c018906d6b59b2b73bcc70bd7f"
+"sha256": "1d744976aa6e73ba864cd9dfde0b922ea340d46cda89bffcd9b3be2d33ca5df2"
 },
 "structural.cantilever_point_load|elastic|in|.|x0.1 modulus": {
-"sha256": "68b4d3ac9e3ac71d03cc0cb1066dd5ab8d76b59bcee87224fa5bf9cdbe0ffaf8"
+"sha256": "48ec4073899cb06aafd8cd12c907d865c556fcebe8ec1ecae1c88905102e9025"
 },
 "structural.cantilever_point_load|elastic|in|.|x0.1 section_modulus": {
-"sha256": "e796820bc18fdce81853f879e3c3f59817ea8686d257e58c36316c0c2e7b5ccd"
+"sha256": "dbdb8bab27363c8107d67c6c9495146542b32dde8fadeba4969ba6f259ba85c7"
 },
 "structural.cantilever_point_load|elastic|in|.|x0.1 span": {
-"sha256": "87855e3cf0d502aadff67b67fe0a3562ddcd6ec342dd73d69c60478c35744041"
+"sha256": "0fa0a36ab871bdb9aa3b8548bb805910e93a8ae23fe4fbe3e32940fb1f69d378"
 },
 "structural.cantilever_point_load|elastic|in|.|x10.0 allowable": {
-"sha256": "f9e72bd4c2376e45d46efd1152615f77f56945d98188f05d544ff88a83602d13"
+"sha256": "d20df1661d1460c07e37d6b2ccd8cf675ff3be163c4547d6dccc410087eb0736"
 },
 "structural.cantilever_point_load|elastic|in|.|x10.0 inertia": {
-"sha256": "f5f58f1a3101285fb7f0ac04960baa2cbdab78c7e355d3a5fd876a7ce6a497e6"
+"sha256": "bcd1984a0f73e134dfcd199150f082e4fdc7627141a07c6107128ae1264ef2ec"
 },
 "structural.cantilever_point_load|elastic|in|.|x10.0 load": {
-"sha256": "562e63cddf795c09184ef255e38193424890f67888a39f7def1459439ef82aee"
+"sha256": "103e70e2a95965ff755e318fe23eb9a53ee445ef87e8821b8319579a3a3927b0"
 },
 "structural.cantilever_point_load|elastic|in|.|x10.0 modulus": {
-"sha256": "0d03e03c58e927b3d43fb0c968e7eba62883672e1a6b41fd7fd63ea2e4b249aa"
+"sha256": "9215efa4d0ece4be86b2d3554b2d6669774ca4c1ecc1c79ab69bbf5e70a9b53f"
 },
 "structural.cantilever_point_load|elastic|in|.|x10.0 section_modulus": {
-"sha256": "aaa58595bc0053d8ea1747713bc28781ad63ddc10da91694169a7477c49bcbf6"
+"sha256": "d0c7a36157dff2a4878e068ccf896b378ceb05ea5c2058fae874dce4b3e2ae0b"
 },
 "structural.cantilever_point_load|elastic|in|.|x10.0 span": {
-"sha256": "7d7d9341a8cc9df7e23e40ac2a4303f91d6b39e47e7a02b2b92592cc96a9b836"
+"sha256": "afaeedd21485a400fbf28112ad269671fffcf212f5a4b7731dc4355ad22b3ce7"
 },
 "structural.cantilever_point_load|elastic|in|.|x100.0 allowable": {
-"sha256": "3a37e479bbf4687ffaf0057f1453b98458a008bec3a52708800b0167850aa759"
+"sha256": "83dbb7158d1522c91321c28c827701195f893cae51f41a165e405c5858473989"
 },
 "structural.cantilever_point_load|elastic|in|.|x100.0 inertia": {
-"sha256": "060c67175d653c111ca2c9667c6f7c8abf9269e469ada42bf347cc0bdafcc6ec"
+"sha256": "586df9e8778fc222b5ed44d9ad00613bcab9c9c20c11c9ca89501b8ceb42d8d0"
 },
 "structural.cantilever_point_load|elastic|in|.|x100.0 load": {
-"sha256": "55e0dc5820eaad6e556976db8084df9358f4a8115d50eee3aa059fc5c395fc69"
+"sha256": "392e1b6e864fd8aa58dd3f121ab9d11943dea9aed4afa50ef559b0a7d2d92c40"
 },
 "structural.cantilever_point_load|elastic|in|.|x100.0 modulus": {
-"sha256": "bf87b67e1244e00a33008e3c1805339546b68ef1ebdd32e34b3ab315624d6450"
+"sha256": "a70eb79aaf5f7e4baabe7d091df218525caeb6c8a703d3a9c3e23e27cf4605d4"
 },
 "structural.cantilever_point_load|elastic|in|.|x100.0 section_modulus": {
-"sha256": "df48e66b89902d7aa090d929ea9ac2a0bc1b0b1466b49d47d3c19e9c1910091b"
+"sha256": "579baef560d02c8ccb5b4b790a97521ef92ca1117eac6a5a085b87cee13c87fb"
 },
 "structural.cantilever_point_load|elastic|in|.|x100.0 span": {
-"sha256": "a44f8a2a995c49de801b6848af0ef55e881b0cefb5a20427ddb3b7b718fb2952"
+"sha256": "1092cee9e2735af7165714e5d21cc8bb7def69ef0ad368ab52559615fae554db"
 },
 "structural.cantilever_point_load|elastic|mm|.|defaults": {
-"cli": "Cantilever, end load - Elastic, small deflection\n\nInputs\n  L      Span                             1524.0000 mm  (default)\n  P      Point load                       2224.11 N  (default)\n  E      Elastic modulus                  199948.0 MPa  (default)\n  I      Second moment of area            4162310 mm⁴  (default)\n  S      Section modulus                  49161.2 mm³  (default)\n  Fa     Allowable stress                 165.5 MPa  (default)\n\nWork\n  M = P·L\n    = 2224.11·1524.0000\n    = 3389540 N·mm\n  V = P\n    = 2224.11\n    = 2224.11 N\n  sigma = M/S\n        = 3389540/49161.2\n        = 68.9 MPa\n  ratio = sigma/Fa\n        = 68.9/165.5\n        = 0.4167\n  delta = P·L^3/(3·E·I)\n        = 2224.11·1524.0000^3/(3·199948.0·4162310)\n        = 3.1531 mm\n\nResults\n  M      Maximum moment                   3389540 N·mm\n  V      Maximum shear                    2224.11 N\n  sigma  Bending stress                   68.9 MPa\n  ratio  Stress ratio                     0.4167\n  delta  Maximum deflection               3.1531 mm\n\nMethod status: unverified. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
+"cli": "Cantilever, end load - Elastic, small deflection\n\nInputs\n  L      Span                             1524.0000 mm  (default)\n  P      Point load                       2224.11 N  (default)\n  E      Elastic modulus                  199948.0 MPa  (entered)\n  I      Second moment of area            4162310 mm⁴  (default)\n  S      Section modulus                  49161.2 mm³  (default)\n  Fa     Allowable stress                 165.5 MPa  (entered)\n\nWork\n  M = P·L\n    = 2224.11·1524.0000\n    = 3389540 N·mm\n  V = P\n    = 2224.11\n    = 2224.11 N\n  sigma = M/S\n        = 3389540/49161.2\n        = 68.9 MPa\n  ratio = sigma/Fa\n        = 68.9/165.5\n        = 0.4167\n  delta = P·L^3/(3·E·I)\n        = 2224.11·1524.0000^3/(3·199948.0·4162310)\n        = 3.1531 mm\n\nResults\n  M      Maximum moment                   3389540 N·mm\n  V      Maximum shear                    2224.11 N\n  sigma  Bending stress                   68.9 MPa\n  ratio  Stress ratio                     0.4167\n  delta  Maximum deflection               3.1531 mm\n\nMethod status: unverified. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
 "inputs": {
 "allowable": "165.5 MPa",
 "inertia": "4162310 mm⁴",
@@ -10010,76 +10010,76 @@ null,
 "error": "Span (L) must be greater than 0 mm"
 },
 "structural.cantilever_point_load|elastic|mm|.|x0.01 allowable": {
-"sha256": "39dcd1dc283e802fc445172683896dab276d11d37e3a65c33e6e6b0972c46c18"
+"sha256": "3d8050944c7ee9cf2a1bcaa33eeda82aab719d33e5aa66a901601b6f0a9c0edb"
 },
 "structural.cantilever_point_load|elastic|mm|.|x0.01 inertia": {
-"sha256": "0c1a3308a2ae77d19076b4b16f0f9eb669b99e479836c1a20d18f3b85acd3d13"
+"sha256": "1771ff9d2117f33f2fe0294f359661ecbc3445935a4aa6966a3ab28824bec15e"
 },
 "structural.cantilever_point_load|elastic|mm|.|x0.01 load": {
-"sha256": "33db50949c71b56d9b7a4f5c84476e6c9a066a7f7f4cc9ffae1bfe6f8171401f"
+"sha256": "713b8363d71bbdd45641a6df1a43e42e6c8f7384f516b0b45388b5d5e05c676f"
 },
 "structural.cantilever_point_load|elastic|mm|.|x0.01 modulus": {
-"sha256": "a71bc818f2bc92b854b41f2b9ef2e7c263e1b8a78d48b9ba0f6236fea8602521"
+"sha256": "273cd65b6fb00f90e67ef501a8cae6fb6d412de19a20cd18d19c3cbf5fbe2842"
 },
 "structural.cantilever_point_load|elastic|mm|.|x0.01 section_modulus": {
-"sha256": "12bd8a4f00c57b58585627af64584786a40642f358557669db89dc368940c7cf"
+"sha256": "d7e2146981417a54132c45de25f741991ea461a2a35b8cbe76bf6f47cd921e53"
 },
 "structural.cantilever_point_load|elastic|mm|.|x0.01 span": {
-"sha256": "6e5589f4969686ddfdde880f3f81b7c95c2524bb7734c75ec471b1dbfd5dd4df"
+"sha256": "c185d6e24362be2b02f6c0cbbfcad05c25c6ed8b0400a9763a7213ae4ff1be0e"
 },
 "structural.cantilever_point_load|elastic|mm|.|x0.1 allowable": {
-"sha256": "3ec99ce16a5d2c2bec0607379d5171f8348d640f8aaf3f542aa77067fce21a68"
+"sha256": "2d092c9c0cc26545ef7325e3bbfce0af19ea3e6f222bd191e544a92d00c1be19"
 },
 "structural.cantilever_point_load|elastic|mm|.|x0.1 inertia": {
-"sha256": "5c58331cbd422c9c92e45812b636e4dee4a63af649c62d45c868b4e7565497ff"
+"sha256": "f02ceb20969a27820cff531da1d1f90ea490eeae477bbfaced8f4732be4c5e21"
 },
 "structural.cantilever_point_load|elastic|mm|.|x0.1 load": {
-"sha256": "2bcdc0d8e78e3896cac56dc92e1d6642cff36ee1eff5ac73dbc270e89cfc18d2"
+"sha256": "c48bdf9571f714f364a79c1103f90a065615bc7846cabc4f45183e4f43bb3772"
 },
 "structural.cantilever_point_load|elastic|mm|.|x0.1 modulus": {
-"sha256": "e5fd542e3a9824d5bf7a6823e649f0dbc9ec5fcd89f21ba21a45bbb907b6a0d8"
+"sha256": "f7afe2b00a2f7901c89732858f3c26712c9e9bf501a432a3a4773fa46bd9efa6"
 },
 "structural.cantilever_point_load|elastic|mm|.|x0.1 section_modulus": {
-"sha256": "03bef76c03a3e3a77145db6cfca5ae100f05db82b7553cac734ad8d20d1d527c"
+"sha256": "54f1768675ce0cee87c10237fa0bf14510a53a9cc680e5f49c67fc446aec08e7"
 },
 "structural.cantilever_point_load|elastic|mm|.|x0.1 span": {
-"sha256": "2072bc65bc0223b693a6393f45935b26af77cc1866440831427cd13cc053786b"
+"sha256": "43b8879f52aaaa1c6eb96df06a1febc3cb5a03f6440950f2ebcd18ca6c38b118"
 },
 "structural.cantilever_point_load|elastic|mm|.|x10.0 allowable": {
-"sha256": "8100f9625a351a6c32039e692186b2fac62cfee87a0fbecde7e0a9965526dad4"
+"sha256": "0bcf5e5657c99880e2e475d8c48c9a18c4097b32340c23a2ada1a230c23fd9f5"
 },
 "structural.cantilever_point_load|elastic|mm|.|x10.0 inertia": {
-"sha256": "f442c17563d6d434c2ad19eb1b19ccfb0e59bc2855b07e72d9566725df503099"
+"sha256": "6e39e2a750969d6830e1f789b94619878ffee026cb35f093265094e550bbdafb"
 },
 "structural.cantilever_point_load|elastic|mm|.|x10.0 load": {
-"sha256": "51763dda3089f115cfa1f6d189d2e17b3b42e5193129015ff96ed3a6d7b84f7f"
+"sha256": "58fda68c658936d3a7bfb49bb58bd8f8a969018c78bfaaf5f6e44880265cb188"
 },
 "structural.cantilever_point_load|elastic|mm|.|x10.0 modulus": {
-"sha256": "591c2b44e6b4d21e1355da5c746f04fad141311e9729090cf2c47c12ecbc5026"
+"sha256": "df78211e80f9693b8ba3439ac4bf2b16ebda0b9e64c311b3cd427731ea3e1c68"
 },
 "structural.cantilever_point_load|elastic|mm|.|x10.0 section_modulus": {
-"sha256": "aea3df0d9f932403a38b27f15155ef6a46d361e293fe40bf63ac13860ea51751"
+"sha256": "435397983eae55d03f984d52a345886666e020fdaaad52d42b6272148180563f"
 },
 "structural.cantilever_point_load|elastic|mm|.|x10.0 span": {
-"sha256": "0d9d3455e2bcc5e9a639670ef83367df0666f0e0b56740f05a54e023a167a765"
+"sha256": "b5c2c80e6b6ada1c323d5dd2b2d790b90a6ca759303a770ef1ce1f62638295e9"
 },
 "structural.cantilever_point_load|elastic|mm|.|x100.0 allowable": {
-"sha256": "0101e637bbf83dc3b84d2c9e3195e0006412811c49bd7cf76e05a3a86990fd9e"
+"sha256": "554bc6e9f5e384cd066146f26420739ca7bbc1cf43100911a361ebc355f95e25"
 },
 "structural.cantilever_point_load|elastic|mm|.|x100.0 inertia": {
-"sha256": "55d9190104af48475c018b3af0646f7482d323f6eeaa89a2218d6718c842e756"
+"sha256": "ee520a0cca8fdf5989e401f36eed5c32c41741465122ceee5bf5d5052b7ffa2c"
 },
 "structural.cantilever_point_load|elastic|mm|.|x100.0 load": {
-"sha256": "8d1cb6710f4f32338c3209123eef89bca8364714a0c221caa24215ddf53f1871"
+"sha256": "bf6a58302c0e27d6e83960bb9dd2b5c7b65b6832f3ee7ba6743c18d612e681db"
 },
 "structural.cantilever_point_load|elastic|mm|.|x100.0 modulus": {
-"sha256": "83c681927ccf9c1de5cdfaca75e673a931e7cb8c71c97181ab51fa0e3057df16"
+"sha256": "2d3ef04fb711d03e1064696d6149b6ad1a6bf01cdfdf72368de47c5cab977cd2"
 },
 "structural.cantilever_point_load|elastic|mm|.|x100.0 section_modulus": {
-"sha256": "ff761e6202aaf1a34ee64ae8696b9a679b55b20e72c8387e6a649aa6653e3cbc"
+"sha256": "dead27e08d96b461df0b2b223fefad5ca3bbe4041dbffa0244249d6a923d7ecf"
 },
 "structural.cantilever_point_load|elastic|mm|.|x100.0 span": {
-"sha256": "f579479dcb506782a645517efc73e5ec05b8069679d5aa0095a9f3046ae81d1f"
+"sha256": "c47f3411dc211e169168be6b77f691d2d73fd627e1119259d6cff3b947341596"
 },
 "structural.cantilever_uniform_load|elastic|in|,|defaults": {
 "inputs": {
@@ -10269,7 +10269,7 @@ null,
 "sha256": "b346bdbfff4d7e88bfe6a48544b617af131b30bc0810a322156f44cd1ee60c9a"
 },
 "structural.cantilever_uniform_load|elastic|in|.|defaults": {
-"cli": "Cantilever, uniform load - Elastic, small deflection\n\nInputs\n  L      Span                             60.0000 in  (default)\n  w      Uniform load                     10.0000 lbf/in  (default)\n  E      Elastic modulus                  29000.0 ksi  (default)\n  I      Second moment of area            10.0000 in⁴  (default)\n  S      Section modulus                  3.00000 in³  (default)\n  Fa     Allowable stress                 24.0 ksi  (default)\n\nWork\n  M = w·L^2/2\n    = 10.0000·60.0000^2/2\n    = 18000.0 lbf·in\n  V = w·L\n    = 10.0000·60.0000\n    = 600.000 lbf\n  sigma = M/S\n        = 18000.0/3.00000\n        = 6.0 ksi\n  ratio = sigma/Fa\n        = 6.0/24.0\n        = 0.2500\n  delta = w·L^4/(8·E·I)\n        = 10.0000·60.0000^4/(8·29000.0·10.0000)\n        = 0.0559 in\n\nResults\n  M      Maximum moment                   18000.0 lbf·in\n  V      Maximum shear                    600.000 lbf\n  sigma  Bending stress                   6.0 ksi\n  ratio  Stress ratio                     0.2500\n  delta  Maximum deflection               0.0559 in\n\nMethod status: unverified. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
+"cli": "Cantilever, uniform load - Elastic, small deflection\n\nInputs\n  L      Span                             60.0000 in  (default)\n  w      Uniform load                     10.0000 lbf/in  (default)\n  E      Elastic modulus                  29000.0 ksi  (entered)\n  I      Second moment of area            10.0000 in⁴  (default)\n  S      Section modulus                  3.00000 in³  (default)\n  Fa     Allowable stress                 24.0 ksi  (entered)\n\nWork\n  M = w·L^2/2\n    = 10.0000·60.0000^2/2\n    = 18000.0 lbf·in\n  V = w·L\n    = 10.0000·60.0000\n    = 600.000 lbf\n  sigma = M/S\n        = 18000.0/3.00000\n        = 6.0 ksi\n  ratio = sigma/Fa\n        = 6.0/24.0\n        = 0.2500\n  delta = w·L^4/(8·E·I)\n        = 10.0000·60.0000^4/(8·29000.0·10.0000)\n        = 0.0559 in\n\nResults\n  M      Maximum moment                   18000.0 lbf·in\n  V      Maximum shear                    600.000 lbf\n  sigma  Bending stress                   6.0 ksi\n  ratio  Stress ratio                     0.2500\n  delta  Maximum deflection               0.0559 in\n\nMethod status: unverified. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
 "inputs": {
 "allowable": "24.0 ksi",
 "inertia": "10.0000 in⁴",
@@ -10385,79 +10385,79 @@ null,
 "error": "Span (L) must be greater than 0 in"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x0.01 allowable": {
-"sha256": "3cb6b8f8f07aef85e0cd68b3fd1449088ceb5eed77d733127ba65623a108e826"
+"sha256": "90384e1c556f526c3343769108955e8459bd0aeca65e3ae576672e71d99796dc"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x0.01 inertia": {
-"sha256": "7d02e83b639213bf45abb39f621c71a5227189093c4922faa2df3c127b6e35b6"
+"sha256": "56e528e904294307e21ec38ed8713b16179d7dabc45fafa2c48ffe320966e04a"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x0.01 load": {
-"sha256": "9ae3d49ddbc7fe7c398e2694a33b36bc9c232e2bc4f2a374cc49e2afd9d711a1"
+"sha256": "bde608a708da93c6b599cd689dbdf548dc2c1ed3de317d50cdc135b335fbe2a0"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x0.01 modulus": {
-"sha256": "0c6c90801b74d9fc298097b7ebae3424bdc751ac1f663f279b2ec9c548fefaec"
+"sha256": "27bc042623d4e9650dd0d8165b3b68f9f7d8897ee23e6ea17461005d80777f58"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x0.01 section_modulus": {
-"sha256": "f2aaa4aacb8b4a861bdc58880a8d33c26b491c1586145b1287f36dcb2930da17"
+"sha256": "d996edf9640cd1d73d4da827880a339ccf26f1ac6ce8390b1d42ac1f3c951a0c"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x0.01 span": {
-"sha256": "b08d780af8d77a7c5ec2bfceacd0ae704fe589150b72b5c73a149e7d50736b61"
+"sha256": "d28095e8cf76864a8a0d016abd2946b02ee41ba8b1318557b9f295e924a0dabc"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x0.1 allowable": {
-"sha256": "a072a5138b641a9854fb5c717bff135e831b3a468b083f8ba87370898ef29149"
+"sha256": "01a72b669250a7ab6905b48f4686982a67030ff1bc4dee13943d3583be136eca"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x0.1 inertia": {
-"sha256": "ee8e8a2ada57459365661902ffe321fad177a07605cfb9b5c3baa747dcf70c2a"
+"sha256": "b112f97acddceed451025cb60bbde23756805de8489f0e8cf0f3728445389864"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x0.1 load": {
-"sha256": "115b8a59576ae605a7b2dbb9f10b37f5d5bd8d69b3b9091e13c798e363e2e00a"
+"sha256": "e8ea471f20244927ba7160370cb584d8801b28eb7c429463a30e0f9425496772"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x0.1 modulus": {
-"sha256": "83ce12ea502a93ed1ce7bd3081561fe02b301d7a74119b1c926b331b6659a5df"
+"sha256": "025f0606d18725f32e189f26c04d19ba8e5725a24ee2db23aeaa0c031bc5f979"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x0.1 section_modulus": {
-"sha256": "d4df16616f94c9c68dcdf994e2ac3ff89fc419ec1be3e738a2ff700c76e5033f"
+"sha256": "141fe6056e4a181f1e39140ac5ba5377c860495e668ee342f6d3fd21906e24e4"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x0.1 span": {
-"sha256": "4ba912c8f88e6f555181876afcb0e961ffb007337c3580812d4f149e20f6a471"
+"sha256": "4c61ecb896cb94b3874c9c909642febfaacd9c14608724b70821c786f7856772"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x10.0 allowable": {
-"sha256": "9426540dc162d51fcdc33135dcf4d6f3966ea1513150aa22dfdebde1e9e06c66"
+"sha256": "5dd479866f1b741df2cc43e55d3820b07e8d7aa351afca0fd683cc95bfe118b4"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x10.0 inertia": {
-"sha256": "f659b50dcd176cfb07798a5e50236f0e0ca11502220d5c820e6469bf26cf099e"
+"sha256": "d3e1a3b668f8ed37bdaead69d11d538e19987d1ca984ebe3944f8975c11f5105"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x10.0 load": {
-"sha256": "f88e960bd54a087f4c24283aa3fa16205b9a844342871a04184dea2482050367"
+"sha256": "90a73e83c56be4b2d6abf14c22bc1219ad25a9254f55c8fad7855c56f61df6eb"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x10.0 modulus": {
-"sha256": "c6a9fa101d427093de0493a9959b64d49bdc2dd3808bf492c4378ad9e5efd87d"
+"sha256": "4edfc4042ea644b7a71b3ad21b3a64bcab17df1c68a594df2067a5f85e913bb7"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x10.0 section_modulus": {
-"sha256": "97e7dfeec08ab78da68a1803d6c7c09447aa64c497d5a2df2b44d298df42de6a"
+"sha256": "3f94ae263a18532c2a4b17972c8f56a70a21e11b41930761143719bfe165dbc0"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x10.0 span": {
-"sha256": "1dfc34dae4f88ada20ebbee5ed6e55581a0ca839dd704ccc69fa39e96d9c26b6"
+"sha256": "2be49af7558ec4dbd355fbd2a50b794ac17bbfeb6c59ac1951c77f20753ba4d5"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x100.0 allowable": {
-"sha256": "4251d55ab1048af0d18a2a91c433a0cb5a21b74fc63d440d7bda5b7184f9c34c"
+"sha256": "a4b47b0f56f8386c3359083b01b2f2905974606f51f6275ec2857860e00208d1"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x100.0 inertia": {
-"sha256": "af6a94139b26f3eb45aed470b0cbc768bb1d27607ed87c5295e6c420c1965b71"
+"sha256": "fb646f92fe8ac754543cc6d7d94076a06ab8a8262c0c88cebc41d575da665bcf"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x100.0 load": {
-"sha256": "19c07d9a2074541e03f1964884d52d397fbcc591e91e9bfe869d47dc11bbf704"
+"sha256": "12651092473d440f5f4dcb651b110cf8415a9cd066103a29f673ed186259f01b"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x100.0 modulus": {
-"sha256": "5d9708f58904d2609df80bdc9631c85e060d50c17ffd41ac82a0e090930ae142"
+"sha256": "6db541978dde6f243c350dc6eddca28c05cdaced3763f851b36098c180339300"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x100.0 section_modulus": {
-"sha256": "f8a75e8076b55ae052188d4debc5bbb44f4e491ae99114411cbd4967959c0aa7"
+"sha256": "109227e0549611a65ce3ad48722b12ad936896c391a39ebcba1d84c5b880af86"
 },
 "structural.cantilever_uniform_load|elastic|in|.|x100.0 span": {
-"sha256": "d612debec06e4a6731bc45fc65d9a5d9243556ed076b95ff24b96febb73a9ee0"
+"sha256": "01898bbf9ee23a0bd6207b6ca80d077683361841e60d46619f0b39666917ccfa"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|defaults": {
-"cli": "Cantilever, uniform load - Elastic, small deflection\n\nInputs\n  L      Span                             1524.0000 mm  (default)\n  w      Uniform load                     1.75127 N/mm  (default)\n  E      Elastic modulus                  199948.0 MPa  (default)\n  I      Second moment of area            4162310 mm⁴  (default)\n  S      Section modulus                  49161.2 mm³  (default)\n  Fa     Allowable stress                 165.5 MPa  (default)\n\nWork\n  M = w·L^2/2\n    = 1.75127·1524.0000^2/2\n    = 2033730 N·mm\n  V = w·L\n    = 1.75127·1524.0000\n    = 2668.93 N\n  sigma = M/S\n        = 2033730/49161.2\n        = 41.4 MPa\n  ratio = sigma/Fa\n        = 41.4/165.5\n        = 0.2500\n  delta = w·L^4/(8·E·I)\n        = 1.75127·1524.0000^4/(8·199948.0·4162310)\n        = 1.4189 mm\n\nResults\n  M      Maximum moment                   2033730 N·mm\n  V      Maximum shear                    2668.93 N\n  sigma  Bending stress                   41.4 MPa\n  ratio  Stress ratio                     0.2500\n  delta  Maximum deflection               1.4189 mm\n\nMethod status: unverified. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
+"cli": "Cantilever, uniform load - Elastic, small deflection\n\nInputs\n  L      Span                             1524.0000 mm  (default)\n  w      Uniform load                     1.75127 N/mm  (default)\n  E      Elastic modulus                  199948.0 MPa  (entered)\n  I      Second moment of area            4162310 mm⁴  (default)\n  S      Section modulus                  49161.2 mm³  (default)\n  Fa     Allowable stress                 165.5 MPa  (entered)\n\nWork\n  M = w·L^2/2\n    = 1.75127·1524.0000^2/2\n    = 2033730 N·mm\n  V = w·L\n    = 1.75127·1524.0000\n    = 2668.93 N\n  sigma = M/S\n        = 2033730/49161.2\n        = 41.4 MPa\n  ratio = sigma/Fa\n        = 41.4/165.5\n        = 0.2500\n  delta = w·L^4/(8·E·I)\n        = 1.75127·1524.0000^4/(8·199948.0·4162310)\n        = 1.4189 mm\n\nResults\n  M      Maximum moment                   2033730 N·mm\n  V      Maximum shear                    2668.93 N\n  sigma  Bending stress                   41.4 MPa\n  ratio  Stress ratio                     0.2500\n  delta  Maximum deflection               1.4189 mm\n\nMethod status: unverified. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
 "inputs": {
 "allowable": "165.5 MPa",
 "inertia": "4162310 mm⁴",
@@ -10573,76 +10573,76 @@ null,
 "error": "Span (L) must be greater than 0 mm"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x0.01 allowable": {
-"sha256": "9595e6f201ab96a65e3df8be5a29607e2b0d3efbf0c007b15099ae252d94498c"
+"sha256": "ba9032ca7991a2bf4d01f68358da1ae1425a3113ec72a45988d3a0453ff489ef"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x0.01 inertia": {
-"sha256": "db7831c994c61086d3815475f3df3cb5b4055456c78900b1159179d1c4d2f3c2"
+"sha256": "6d9367f8e1f683881742b69bca8266efd822345a00fdac44347646fb28afe068"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x0.01 load": {
-"sha256": "b345d6ec3b3ddc8e9e9c8609a5da52cfbcf01d5f610c8db0c7f360b239346666"
+"sha256": "4bec7497535ad69fbcc02a53783c1d1635b74543246a9d44b7f73a34801204ed"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x0.01 modulus": {
-"sha256": "a4c8a98083a44154d449cfe7f3423ccad3ddd30cc008c0ee4be8b9cf71411c67"
+"sha256": "d43094dfc269f444c49fe30defcf261e9b8177ea7765c9625572a881c232846b"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x0.01 section_modulus": {
-"sha256": "a49dabf3037d356039f1c6ef07738a9208078bcbd3ed970968fd85c1839299d0"
+"sha256": "c657316d52ff548109816ca9692b895069a4709eebc20b3283918598b2c8b51b"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x0.01 span": {
-"sha256": "20b3e749c41b2e02fce8299635106ffdaf5c5e738af80b5790f95952481f5333"
+"sha256": "fdc8126d36aad88ab47c5cf4a242d36791bb6858f083d1c5bec8beec768297e3"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x0.1 allowable": {
-"sha256": "0bd8ad86af40aa7407b6d0693cf23e8c11664fa8513504ff989316a23ad1b9f7"
+"sha256": "f39e90aae8b175ccadf9aa169312779ba6a3577cb467c39321ded05bdd08a428"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x0.1 inertia": {
-"sha256": "c5764d4149f40fcf2b48f25df193d2dc393b03a08cc257d41f734f26462424a2"
+"sha256": "a32f5959522148cdad9054244750704816cc4f2ef901af29df4cc8ea7590bb2c"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x0.1 load": {
-"sha256": "7fd0563de1137e57b3ce886afac6b1abd618acbd1b408545d0183636dad964c3"
+"sha256": "9e029ff2d794af57cf48f0953620d55cca65a72279cb1855552687a53c9f7bc8"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x0.1 modulus": {
-"sha256": "7c4e821fed8ed13b9647550dc776061aa010b0e45afcc9bed421bce3701f7bba"
+"sha256": "f68af6760ccc7ffe8946bc623fd8b4b3964d57c24b72c4e0871a267b2bca13c9"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x0.1 section_modulus": {
-"sha256": "d4d70a5f309f899d29c9723538fb422599d53b7518417ee5430d4d27019bdd2d"
+"sha256": "8d7c7a89ca77773a444f7f644d808669026d24e43ab85eabdc2d602772e90a1f"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x0.1 span": {
-"sha256": "82ca84234ec8aedcd3955564eba04b626039fae6f2a5937063dfaf509a6cdc7c"
+"sha256": "147b6873096e1e32847a1d7fb06f78e63effa76f5c28a5070c8e27ac35a1b532"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x10.0 allowable": {
-"sha256": "a2ba9fc8668897c73baaad00d0ab9893176f1c200c1b3751476af122fe399524"
+"sha256": "8d2122495bc0d7ba71c27d323f6235deaad3d343553d29ae0a2d74d2e250b175"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x10.0 inertia": {
-"sha256": "46b8132f53cc364bc9c7708ca39907ecb622594d8c03af48068fd00087d157ef"
+"sha256": "561e1801359b0e406e6ebf051e843a7c8911623d89b3c956264aa336d897cecc"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x10.0 load": {
-"sha256": "01eb2f8e480d3d91e29212905c8f5922e1548752cd6f4511b747359065d62b5d"
+"sha256": "59092bc9d24cd3e92c21ffaf4c6164137d8269d1d9f410aedb4524451a4bf70a"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x10.0 modulus": {
-"sha256": "cd035402f40739eeb3f8ad7785575945cfdeaa6a9bcce69f6cfacddc3825ae52"
+"sha256": "09cb324e516067c91b7f3d51384a67cd3be24d21b13d10f18ae310af9b43bddd"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x10.0 section_modulus": {
-"sha256": "f0977736495fce99595fc513bba8f41253ce339309e6d55116565083348917a2"
+"sha256": "cccb813f48be68ffd759bd0543818dcc072fc64fb7fcc669448a9311b5c59e09"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x10.0 span": {
-"sha256": "88c87175eafaa5d54689889a94061eb397668d95e2f8d776360a7523eb028009"
+"sha256": "5a704868251d91203f0d47facd6d3415513ca330f0785bec36c0f4587b0bcf5b"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x100.0 allowable": {
-"sha256": "8d8dcdb00eaea03efd9ced2a58f10f72540a744c2a983788cb55905a76d65078"
+"sha256": "d20c2f39da829be298f21cbfff213724b5e9a28c06288b22585596bf99af094a"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x100.0 inertia": {
-"sha256": "6ed6b24c249f713f35fef4b7618be9439640f4a3352c80aab2569dce8250662e"
+"sha256": "f4d7240ad8af544aedd19d2bfc2f1e27eff6da6c03efe28a1f00a11b03b71dbb"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x100.0 load": {
-"sha256": "322c51321d259785bc9a0ac30854f71d402c034e9124866d3c8cee4deafbf304"
+"sha256": "be71c59decc0bd6fb69108e7a243b9d6383314482139bcb213446cf6de450e68"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x100.0 modulus": {
-"sha256": "9827f22c3109431028863049f902ffc55b71c7806b5f215e1a8f5d015b1258df"
+"sha256": "6d9410c78a9f14d5e24ed9c9ce234891d602f724a87aa95c00b101813a96b453"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x100.0 section_modulus": {
-"sha256": "b781b83f99b928683e240f8c4383fb72c15eba7ae8431242d085bc0fd783353c"
+"sha256": "ce441c524d32eb92e750fdf36f169bb39a7c7217b61839a23a8d9d4738e5c607"
 },
 "structural.cantilever_uniform_load|elastic|mm|.|x100.0 span": {
-"sha256": "cf5825a736806c3c043fbe9aeea893c2acc2ce589747b07e3d6455533c94dc72"
+"sha256": "a735de610ad43d612f8563e3c7903c469ab2d6654afed49294dec6bbc04165c0"
 },
 "structural.channel_section|as_drawn|in|,|defaults": {
 "inputs": {
@@ -15606,7 +15606,7 @@ null,
 "sha256": "ccf0cce0b4fcfc2c478a0a2c17e0802763005cda262f4ed7b80c2b995b092a3a"
 },
 "structural.simple_span_point_load|elastic|in|.|defaults": {
-"cli": "Simple span, point load - Elastic, small deflection\n\nInputs\n  L      Span                             60.0000 in  (default)\n  P      Point load                       500.000 lbf  (default)\n  a      Load position                    30.0000 in  (default)\n  E      Elastic modulus                  29000.0 ksi  (default)\n  I      Second moment of area            10.0000 in⁴  (default)\n  S      Section modulus                  3.00000 in³  (default)\n  Fa     Allowable stress                 24.0 ksi  (default)\n\nWork\n  b = L - a\n    = 60.0000 - 30.0000\n    = 30.0000 in\n  R1 = P·b/L\n     = 500.000·30.0000/60.0000\n     = 250.000 lbf\n  R2 = P·a/L\n     = 500.000·30.0000/60.0000\n     = 250.000 lbf\n  V = max(R1, R2)\n    = max(250.000, 250.000)\n    = 250.000 lbf\n  M = P·a·b/L\n    = 500.000·30.0000·30.0000/60.0000\n    = 7500.00 lbf·in\n  sigma = M/S\n        = 7500.00/3.00000\n        = 2.5 ksi\n  ratio = sigma/Fa\n        = 2.5/24.0\n        = 0.1042\n  bs = min(a, b)\n     = min(30.0000, 30.0000)\n     = 30.0000 in\n  delta = P·bs·(L^2 - bs^2)^1.5/(9·√(3)·E·I·L)\n        = 500.000·30.0000·(60.0000^2 - 30.0000^2)^1.5/(9·√(3)·29000.0·10.0000·60.0000)\n        = 0.0078 in\n  xs = √((L^2 - bs^2)/3)\n     = √((60.0000^2 - 30.0000^2)/3)\n     = 30.0000 in\n  xd = xs\n     = 30.0000\n     = 30.0000 in\n\nResults\n  M      Maximum moment                   7500.00 lbf·in\n  V      Maximum shear                    250.000 lbf\n  sigma  Bending stress                   2.5 ksi\n  ratio  Stress ratio                     0.1042\n  delta  Maximum deflection               0.0078 in\n  R1     Left reaction                    250.000 lbf\n  R2     Right reaction                   250.000 lbf\n  xd     Maximum deflection's place       30.0000 in\n\nMethod status: unverified. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
+"cli": "Simple span, point load - Elastic, small deflection\n\nInputs\n  L      Span                             60.0000 in  (default)\n  P      Point load                       500.000 lbf  (default)\n  a      Load position                    30.0000 in  (default)\n  E      Elastic modulus                  29000.0 ksi  (entered)\n  I      Second moment of area            10.0000 in⁴  (default)\n  S      Section modulus                  3.00000 in³  (default)\n  Fa     Allowable stress                 24.0 ksi  (entered)\n\nWork\n  b = L - a\n    = 60.0000 - 30.0000\n    = 30.0000 in\n  R1 = P·b/L\n     = 500.000·30.0000/60.0000\n     = 250.000 lbf\n  R2 = P·a/L\n     = 500.000·30.0000/60.0000\n     = 250.000 lbf\n  V = max(R1, R2)\n    = max(250.000, 250.000)\n    = 250.000 lbf\n  M = P·a·b/L\n    = 500.000·30.0000·30.0000/60.0000\n    = 7500.00 lbf·in\n  sigma = M/S\n        = 7500.00/3.00000\n        = 2.5 ksi\n  ratio = sigma/Fa\n        = 2.5/24.0\n        = 0.1042\n  bs = min(a, b)\n     = min(30.0000, 30.0000)\n     = 30.0000 in\n  delta = P·bs·(L^2 - bs^2)^1.5/(9·√(3)·E·I·L)\n        = 500.000·30.0000·(60.0000^2 - 30.0000^2)^1.5/(9·√(3)·29000.0·10.0000·60.0000)\n        = 0.0078 in\n  xs = √((L^2 - bs^2)/3)\n     = √((60.0000^2 - 30.0000^2)/3)\n     = 30.0000 in\n  xd = xs\n     = 30.0000\n     = 30.0000 in\n\nResults\n  M      Maximum moment                   7500.00 lbf·in\n  V      Maximum shear                    250.000 lbf\n  sigma  Bending stress                   2.5 ksi\n  ratio  Stress ratio                     0.1042\n  delta  Maximum deflection               0.0078 in\n  R1     Left reaction                    250.000 lbf\n  R2     Right reaction                   250.000 lbf\n  xd     Maximum deflection's place       30.0000 in\n\nMethod status: unverified. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
 "inputs": {
 "allowable": "24.0 ksi",
 "inertia": "10.0000 in⁴",
@@ -15787,91 +15787,91 @@ null,
 "error": "Span (L) must be greater than 0 in"
 },
 "structural.simple_span_point_load|elastic|in|.|x0.01 allowable": {
-"sha256": "8cce6d48b836de4471478fdcbe5f18b96655c66e2ea87cad4f824ee27b182f8d"
+"sha256": "1554187fe0e88d1f54300dba4d301e59df848ced22efb3b054da622a37b94de3"
 },
 "structural.simple_span_point_load|elastic|in|.|x0.01 inertia": {
-"sha256": "6f771f2b8951c99639958f3b568611987b1d8170cb534ebb21379d62d87c49c9"
+"sha256": "f51d57a183001194ae774225af49f5ca9d766e3916ab3a6921d314be1a14d941"
 },
 "structural.simple_span_point_load|elastic|in|.|x0.01 load": {
-"sha256": "cc91226eafecebdb69f6ce6326e8d264b91bf46594beb72a777bbc551d4dc049"
+"sha256": "77c29bd3392109e1defc08b6305650f94326f0087397885591bb30cc8c52a1d6"
 },
 "structural.simple_span_point_load|elastic|in|.|x0.01 modulus": {
-"sha256": "a6905532267fbdc91b70df8ff17817a56dad32b885e7d387c043b52125d595a6"
+"sha256": "37a7b67efd3a7c03294f627bcb759463c3ddffaf705827c1a88422246f105e8a"
 },
 "structural.simple_span_point_load|elastic|in|.|x0.01 position": {
-"sha256": "7cff0793e7e0d07ee550799e03254482cbf9f2429d37f1b31c759445d74497b5"
+"sha256": "8bd905507bb7287069b9115ca7a33fb97c7b3250aa635f89484b19a1775acef2"
 },
 "structural.simple_span_point_load|elastic|in|.|x0.01 section_modulus": {
-"sha256": "42494a69d54727b7301ef8ad2cdd94652729f7673ffd59e4ab5f781dd75bb348"
+"sha256": "afb09ed8d419e3bc8181e6e38aec717c028c5e84dfaca5eac0aef6135febb768"
 },
 "structural.simple_span_point_load|elastic|in|.|x0.01 span": {
 "sha256": "8a45ddf3a691fbde3383f2bb266cca11d267b19388f3dc34b004956e99df55b1"
 },
 "structural.simple_span_point_load|elastic|in|.|x0.1 allowable": {
-"sha256": "3c59065d479a7dc1cb6cb45876a01146afa2f9fb219d703b6e01431f2f47bdb4"
+"sha256": "7c9b61eb1b1a72b0c4d3de1445f5256977b820f1753d1a51ce48761a4381d55c"
 },
 "structural.simple_span_point_load|elastic|in|.|x0.1 inertia": {
-"sha256": "57ddb91f6787da5df25d9d7c63367633d11db32235eb3b578621eed0a7f2c4f7"
+"sha256": "cc1cea5738c1108e36cf87d53f5c13611333c410cc8d6720319863cce1123377"
 },
 "structural.simple_span_point_load|elastic|in|.|x0.1 load": {
-"sha256": "fda865db80dd2a264297bf0358c91ce92ce53f41e700af5d19ce2120f10c7b5b"
+"sha256": "6b0ffdce76a19a9a2ffc2f16ae03b6bd07b3f6c1cb7cddf23eeb3ad1436f0a94"
 },
 "structural.simple_span_point_load|elastic|in|.|x0.1 modulus": {
-"sha256": "3be2b548fe3af39b98270acb14161d79c8c6561163f907670add04b186cf3875"
+"sha256": "eac1972ff6eeaea4427756519e04b4c45e18c75a2c0c360b5fd61808406fdb51"
 },
 "structural.simple_span_point_load|elastic|in|.|x0.1 position": {
-"sha256": "1dc7869afb4cdee327418ceeca6714d582de934073c794174421ccb096497475"
+"sha256": "cf7f0651806dc4c6ad9dba64c05afafa3320545cad32611175bae2d2ae66f902"
 },
 "structural.simple_span_point_load|elastic|in|.|x0.1 section_modulus": {
-"sha256": "8cd397966063de532c871689c63cfeb075faa4d3330504f2e62a1d453006f00c"
+"sha256": "d0023cfd4203401802bcdea2552b0108a44d0b8d82b40d04c30c8033e930b19b"
 },
 "structural.simple_span_point_load|elastic|in|.|x0.1 span": {
 "sha256": "8a45ddf3a691fbde3383f2bb266cca11d267b19388f3dc34b004956e99df55b1"
 },
 "structural.simple_span_point_load|elastic|in|.|x10.0 allowable": {
-"sha256": "2e3e87c5d739560160f2fa3b7b84237b90db6884dd7629801a8d8dd2d6f47348"
+"sha256": "b8b9f01115b7c7ee581063cc53b68c7c50f4347affe626f708dd463293193908"
 },
 "structural.simple_span_point_load|elastic|in|.|x10.0 inertia": {
-"sha256": "be5650083f1f70c80bd6f62e6faeea6a9be24e3ff3fcd22f6fe28df18b788ea9"
+"sha256": "ca43263901dd781821443750e6021ccd562404439bf027a77a47d7741d44a6a3"
 },
 "structural.simple_span_point_load|elastic|in|.|x10.0 load": {
-"sha256": "45367016c7f14578674e5fca6ae5897c46b7746453be75b277489c90cdf75974"
+"sha256": "72e35b51db63c8d513c091789c540e2f18be2090c29e6a93a2123e5bcb67e637"
 },
 "structural.simple_span_point_load|elastic|in|.|x10.0 modulus": {
-"sha256": "f1631b271b783422d73a29de4795fa7a41697a6c376347f9c3e642fcbcaa98ce"
+"sha256": "89045e2f231fd4a3650efe9b118228ae98c7b0ff7cf24285a68b12cb077444d8"
 },
 "structural.simple_span_point_load|elastic|in|.|x10.0 position": {
 "sha256": "8a45ddf3a691fbde3383f2bb266cca11d267b19388f3dc34b004956e99df55b1"
 },
 "structural.simple_span_point_load|elastic|in|.|x10.0 section_modulus": {
-"sha256": "67cda1810558ade90a6f6f9c8743ab47daba0eb2e337afcac2c328e9f7b0d02d"
+"sha256": "8085525cb2cd2160d7323569f2c74c134e7ddc4f5372efcdf1b1194b31d3f8e0"
 },
 "structural.simple_span_point_load|elastic|in|.|x10.0 span": {
-"sha256": "b5c3a41f91b36f58fd6b021dd658d855e3840d1a279f9d97ba0c7bbf7f876bed"
+"sha256": "f97890b419f1b40522fe099944877dfd22868164b37ae34ade000136ddfe1809"
 },
 "structural.simple_span_point_load|elastic|in|.|x100.0 allowable": {
-"sha256": "f0e8306541cf1cb30f199d14a51aa8541eb5ea1ece5019be60acb7dc48b79f87"
+"sha256": "db4412d9a51fa8cb7264bcad5f2ab2eb25dbde8b58808fccdc233169fbd2463b"
 },
 "structural.simple_span_point_load|elastic|in|.|x100.0 inertia": {
-"sha256": "8173a778c66dd3a59577685a73b5976078dd4517400ded4bdd5fe2dc68ada747"
+"sha256": "0f7eabaa2b5463709398c45f4d9df14ffe877fc1a4cb9ac1bafaea5eb446aedc"
 },
 "structural.simple_span_point_load|elastic|in|.|x100.0 load": {
-"sha256": "6b7beca9c1241a94e111cacb9d517cd1b2457b9d7fd309db29813329d61cd028"
+"sha256": "6c74bc3bc29cb5f72dfae5f0851033a09d9c00d7a75435e35340621b4c7e9943"
 },
 "structural.simple_span_point_load|elastic|in|.|x100.0 modulus": {
-"sha256": "bfb940d6b91fae58e11052139a5a30dce6e105dbea247b4f295c193357328cd2"
+"sha256": "d0fa32ff0b0030a6e52e70c725db56137dc1a32942d9fe25d2e0ffcb8a9398a9"
 },
 "structural.simple_span_point_load|elastic|in|.|x100.0 position": {
 "sha256": "8a45ddf3a691fbde3383f2bb266cca11d267b19388f3dc34b004956e99df55b1"
 },
 "structural.simple_span_point_load|elastic|in|.|x100.0 section_modulus": {
-"sha256": "f366b274e8770bac7b4e416a8294023d13d5e4874a1e3cd83461aaed0c99c6e2"
+"sha256": "d0740583490faddc4f3d2247ca6c0c7caff1c8a6d73cc39b0ffc475bc4175348"
 },
 "structural.simple_span_point_load|elastic|in|.|x100.0 span": {
-"sha256": "3c65c7b1b2e18d1496030a05cab15d232ea232c85b589f6cefdc3cb36397db5b"
+"sha256": "1f644c0d79039c76a62353a81567ff4fc5eb6e22c71e23999da6f5e4c6569c40"
 },
 "structural.simple_span_point_load|elastic|mm|.|defaults": {
-"cli": "Simple span, point load - Elastic, small deflection\n\nInputs\n  L      Span                             1524.0000 mm  (default)\n  P      Point load                       2224.11 N  (default)\n  a      Load position                    762.0000 mm  (default)\n  E      Elastic modulus                  199948.0 MPa  (default)\n  I      Second moment of area            4162310 mm⁴  (default)\n  S      Section modulus                  49161.2 mm³  (default)\n  Fa     Allowable stress                 165.5 MPa  (default)\n\nWork\n  b = L - a\n    = 1524.0000 - 762.0000\n    = 762.0000 mm\n  R1 = P·b/L\n     = 2224.11·762.0000/1524.0000\n     = 1112.06 N\n  R2 = P·a/L\n     = 2224.11·762.0000/1524.0000\n     = 1112.06 N\n  V = max(R1, R2)\n    = max(1112.06, 1112.06)\n    = 1112.06 N\n  M = P·a·b/L\n    = 2224.11·762.0000·762.0000/1524.0000\n    = 847386 N·mm\n  sigma = M/S\n        = 847386/49161.2\n        = 17.2 MPa\n  ratio = sigma/Fa\n        = 17.2/165.5\n        = 0.1042\n  bs = min(a, b)\n     = min(762.0000, 762.0000)\n     = 762.0000 mm\n  delta = P·bs·(L^2 - bs^2)^1.5/(9·√(3)·E·I·L)\n        = 2224.11·762.0000·(1524.0000^2 - 762.0000^2)^1.5/(9·√(3)·199948.0·4162310·1524.0000)\n        = 0.1971 mm\n  xs = √((L^2 - bs^2)/3)\n     = √((1524.0000^2 - 762.0000^2)/3)\n     = 762.0000 mm\n  xd = xs\n     = 762.0000\n     = 762.0000 mm\n\nResults\n  M      Maximum moment                   847386 N·mm\n  V      Maximum shear                    1112.06 N\n  sigma  Bending stress                   17.2 MPa\n  ratio  Stress ratio                     0.1042\n  delta  Maximum deflection               0.1971 mm\n  R1     Left reaction                    1112.06 N\n  R2     Right reaction                   1112.06 N\n  xd     Maximum deflection's place       762.0000 mm\n\nMethod status: unverified. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
+"cli": "Simple span, point load - Elastic, small deflection\n\nInputs\n  L      Span                             1524.0000 mm  (default)\n  P      Point load                       2224.11 N  (default)\n  a      Load position                    762.0000 mm  (default)\n  E      Elastic modulus                  199948.0 MPa  (entered)\n  I      Second moment of area            4162310 mm⁴  (default)\n  S      Section modulus                  49161.2 mm³  (default)\n  Fa     Allowable stress                 165.5 MPa  (entered)\n\nWork\n  b = L - a\n    = 1524.0000 - 762.0000\n    = 762.0000 mm\n  R1 = P·b/L\n     = 2224.11·762.0000/1524.0000\n     = 1112.06 N\n  R2 = P·a/L\n     = 2224.11·762.0000/1524.0000\n     = 1112.06 N\n  V = max(R1, R2)\n    = max(1112.06, 1112.06)\n    = 1112.06 N\n  M = P·a·b/L\n    = 2224.11·762.0000·762.0000/1524.0000\n    = 847386 N·mm\n  sigma = M/S\n        = 847386/49161.2\n        = 17.2 MPa\n  ratio = sigma/Fa\n        = 17.2/165.5\n        = 0.1042\n  bs = min(a, b)\n     = min(762.0000, 762.0000)\n     = 762.0000 mm\n  delta = P·bs·(L^2 - bs^2)^1.5/(9·√(3)·E·I·L)\n        = 2224.11·762.0000·(1524.0000^2 - 762.0000^2)^1.5/(9·√(3)·199948.0·4162310·1524.0000)\n        = 0.1971 mm\n  xs = √((L^2 - bs^2)/3)\n     = √((1524.0000^2 - 762.0000^2)/3)\n     = 762.0000 mm\n  xd = xs\n     = 762.0000\n     = 762.0000 mm\n\nResults\n  M      Maximum moment                   847386 N·mm\n  V      Maximum shear                    1112.06 N\n  sigma  Bending stress                   17.2 MPa\n  ratio  Stress ratio                     0.1042\n  delta  Maximum deflection               0.1971 mm\n  R1     Left reaction                    1112.06 N\n  R2     Right reaction                   1112.06 N\n  xd     Maximum deflection's place       762.0000 mm\n\nMethod status: unverified. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
 "inputs": {
 "allowable": "165.5 MPa",
 "inertia": "4162310 mm⁴",
@@ -16052,88 +16052,88 @@ null,
 "error": "Span (L) must be greater than 0 mm"
 },
 "structural.simple_span_point_load|elastic|mm|.|x0.01 allowable": {
-"sha256": "b63ada172fbe3bd7b28acd7b5fb5656fdb43c844ef690536d426e901bb69374b"
+"sha256": "252adcd4941f1b78a12711b7ec970b9b999edfea9288aebfd66b65f0a4bb31fe"
 },
 "structural.simple_span_point_load|elastic|mm|.|x0.01 inertia": {
-"sha256": "1edaf818105ee3ff16983ebedd4d400dacd192bad90ac5fcf8735da21c216d7f"
+"sha256": "01166776748f5ffa1cd6c20078609f3ce968dfe5be6a3ed85bf382a6d23b08dd"
 },
 "structural.simple_span_point_load|elastic|mm|.|x0.01 load": {
-"sha256": "c666f5c6ad6670595a226c277d19f8b29a5dec8d34a69e6753e2281d94cbf57b"
+"sha256": "b19a32447094915d11b6a4fc9fd7be114ab583acfd5725a61de21ab6fd46f275"
 },
 "structural.simple_span_point_load|elastic|mm|.|x0.01 modulus": {
-"sha256": "b8e43885d65ca691b288de7bee75a29dd037ecaa374b5ebc1ea57c0c3b953dcb"
+"sha256": "fc21b1ba4758b91cd41fc4ae4317fa2cf244e798a96198f0ab9164b8273f4773"
 },
 "structural.simple_span_point_load|elastic|mm|.|x0.01 position": {
-"sha256": "17a1fb6f59354554718ad828d4b953c627bf36b314103c16d45b344b175b5879"
+"sha256": "36ec6971a66e3442e7b002b0f3ce7022502145a27d37ef08c83aab17c4c5d05c"
 },
 "structural.simple_span_point_load|elastic|mm|.|x0.01 section_modulus": {
-"sha256": "d5d8d92f112c55c4d1016a3e04142aaa37afebb7517dd49907b77788ae8c62fa"
+"sha256": "b0ac51cb21009622dfe50686c8a46da46d42e416838c8b0cae805afeedb08070"
 },
 "structural.simple_span_point_load|elastic|mm|.|x0.01 span": {
 "sha256": "8a45ddf3a691fbde3383f2bb266cca11d267b19388f3dc34b004956e99df55b1"
 },
 "structural.simple_span_point_load|elastic|mm|.|x0.1 allowable": {
-"sha256": "91c51d2bfb333bb3cdf93a9bb1ea6963e191623762ccc5575281b673eac1b5bd"
+"sha256": "dd21fbcbe377a2ba04ec2924805b69e7107290d0ffe6c86dd1d26262819da68d"
 },
 "structural.simple_span_point_load|elastic|mm|.|x0.1 inertia": {
-"sha256": "71f404329625224c0a1fdb393be48589f6e13b5b462b259c685de027f06c9506"
+"sha256": "5a6846863690cad34693f070c4e224019c9a2d470fb49213b27dec5b1c922d87"
 },
 "structural.simple_span_point_load|elastic|mm|.|x0.1 load": {
-"sha256": "bae3ce3cc33aeaf8c6a5ed3e321f880c545b0bd89ad446bd6bd56f4624193d2e"
+"sha256": "cb5401190612fc0fa58ada89f3be52c7e82aea1693816e3a704bdc797c94298a"
 },
 "structural.simple_span_point_load|elastic|mm|.|x0.1 modulus": {
-"sha256": "10659964c29bc0d1e26ea11e7e6d992417b5305175c81be7e82bad44882755d0"
+"sha256": "f55dbd25f19569c13993d88ba372482b00d4c254e1628462e19e605cae606a7f"
 },
 "structural.simple_span_point_load|elastic|mm|.|x0.1 position": {
-"sha256": "37df472b22e1994262320a9128d4395e00a0d41b69f322eb5bf4948dff601442"
+"sha256": "029bc442707697c27183553fdb41e77f86c94f69f6b1085dddac244f15fba7cb"
 },
 "structural.simple_span_point_load|elastic|mm|.|x0.1 section_modulus": {
-"sha256": "5912275d7ef253a8070c20d51e7a3cf48ae6a611e70c055baffc123439f43445"
+"sha256": "c2deae870e0bdf1817d01b5d3d8366847f164332c084c75c30cd74280a86dac1"
 },
 "structural.simple_span_point_load|elastic|mm|.|x0.1 span": {
 "sha256": "8a45ddf3a691fbde3383f2bb266cca11d267b19388f3dc34b004956e99df55b1"
 },
 "structural.simple_span_point_load|elastic|mm|.|x10.0 allowable": {
-"sha256": "37cd345ecb3b36c5addcd4ba89b8921d653a86fb5e6df7c43d36607b2910e8f3"
+"sha256": "f30e38beaf5cfe3c27888ce6f91183cb913fe6f44aee5b00d56bd5cf72033ba1"
 },
 "structural.simple_span_point_load|elastic|mm|.|x10.0 inertia": {
-"sha256": "c4db8f6ff48ed455ce99d9b5256abe75a4eba0afb3fb9ba7c882626a79c5a469"
+"sha256": "c60d7456b8547de23dafa9ba8375c2212df6a6cf664e03ed5ba980e8667de87d"
 },
 "structural.simple_span_point_load|elastic|mm|.|x10.0 load": {
-"sha256": "17754aa66ca992077d952af6feaaa9fb435683d5e084e9cb855d61abd4977ea6"
+"sha256": "300b16e194699271d84b0f6670469b73782b1947ca4185714f0382be604ecce4"
 },
 "structural.simple_span_point_load|elastic|mm|.|x10.0 modulus": {
-"sha256": "48ba7d68dad027efe06b8a93a89ebbe6969301ca899d012fb4d8b09627af3b53"
+"sha256": "ec3d7eae6274d729ef882b07cafe396e3a05dc7ff4f32b73dd9183ebad9a79b6"
 },
 "structural.simple_span_point_load|elastic|mm|.|x10.0 position": {
 "sha256": "8a45ddf3a691fbde3383f2bb266cca11d267b19388f3dc34b004956e99df55b1"
 },
 "structural.simple_span_point_load|elastic|mm|.|x10.0 section_modulus": {
-"sha256": "284e51fb2afa80f3e6a5dd12600fe09bac2a8c3789a8bce2d279e14bdb7428b3"
+"sha256": "e6cf5bc1c1b052866ad36858f71ae1d1f67b4c0e3e7c267f6de88daf0d8b5c1a"
 },
 "structural.simple_span_point_load|elastic|mm|.|x10.0 span": {
-"sha256": "fce4ce377a486be4f64ead49374c5cbc02696da2b190eb131025365d32a4c9b0"
+"sha256": "dfbc90274b357867d2e40fec676362b1791ba6e8e3c6ef883b76e0ab345de985"
 },
 "structural.simple_span_point_load|elastic|mm|.|x100.0 allowable": {
-"sha256": "da6357ac0d19396824f9d16b52378a6a6eb7a0042eeed576987565d782e737ac"
+"sha256": "3adc0146fe76e18eb85737a61ec40944779155f75d3e820986c824fd1457509d"
 },
 "structural.simple_span_point_load|elastic|mm|.|x100.0 inertia": {
-"sha256": "e520546f3678931243eab1aeaad2214f9f5e5d165534bb9d279c38cb319b38cf"
+"sha256": "aaadf8e327925b8f2520b8fb0a147b1510525c9dd2567a06b9a5ae0efb833276"
 },
 "structural.simple_span_point_load|elastic|mm|.|x100.0 load": {
-"sha256": "12cf9e1439d0a76f45f465dcf8f3a69013e322008eaa84ae5e55fb9201334dd9"
+"sha256": "c05b9443352eab1f6d56549474bb776ee1802c4040698cff7b8d69624f98c418"
 },
 "structural.simple_span_point_load|elastic|mm|.|x100.0 modulus": {
-"sha256": "d84c27ba34edbd5fcd7d1c85dbc781e12d38b433efd8cbb753e2780556ec7b0c"
+"sha256": "8875ec6782bb2c97c65dbf6624f37811f23ca87bc499e7a6cf824ca837b28782"
 },
 "structural.simple_span_point_load|elastic|mm|.|x100.0 position": {
 "sha256": "8a45ddf3a691fbde3383f2bb266cca11d267b19388f3dc34b004956e99df55b1"
 },
 "structural.simple_span_point_load|elastic|mm|.|x100.0 section_modulus": {
-"sha256": "650cddd9c6c012a91a6dac9cdee0b709b2be8e7f0072a9908e5dd668dd6b7646"
+"sha256": "b7fcf380d7b1d4c09b866f431a5ef2dfec234038ee6b0bca904d95ccd4d491fd"
 },
 "structural.simple_span_point_load|elastic|mm|.|x100.0 span": {
-"sha256": "62a47f2c2ce1be84139a62b8bda1aa1d0bcd78b3ec6c6a201638bbd4dc6aaf05"
+"sha256": "0df02933c966f5cfcdd1b027f5d00d8bca6bd0e2a9d8b8dd0f8c61f8db93c6eb"
 },
 "structural.simple_span_uniform_load|elastic|in|,|defaults": {
 "inputs": {
@@ -16323,7 +16323,7 @@ null,
 "sha256": "3ed5c8d3aaee4f3cc15cbd62500469b7136336a18c1f35920425a61dc6ff74be"
 },
 "structural.simple_span_uniform_load|elastic|in|.|defaults": {
-"cli": "Simple span, uniform load - Elastic, small deflection\n\nInputs\n  L      Span                             60.0000 in  (default)\n  w      Uniform load                     10.0000 lbf/in  (default)\n  E      Elastic modulus                  29000.0 ksi  (default)\n  I      Second moment of area            10.0000 in⁴  (default)\n  S      Section modulus                  3.00000 in³  (default)\n  Fa     Allowable stress                 24.0 ksi  (default)\n\nWork\n  V = w·L/2\n    = 10.0000·60.0000/2\n    = 300.000 lbf\n  M = w·L^2/8\n    = 10.0000·60.0000^2/8\n    = 4500.00 lbf·in\n  sigma = M/S\n        = 4500.00/3.00000\n        = 1.5 ksi\n  ratio = sigma/Fa\n        = 1.5/24.0\n        = 0.0625\n  delta = 5·w·L^4/(384·E·I)\n        = 5·10.0000·60.0000^4/(384·29000.0·10.0000)\n        = 0.0058 in\n\nResults\n  M      Maximum moment                   4500.00 lbf·in\n  V      Maximum shear                    300.000 lbf\n  sigma  Bending stress                   1.5 ksi\n  ratio  Stress ratio                     0.0625\n  delta  Maximum deflection               0.0058 in\n\nMethod status: verified for δ. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
+"cli": "Simple span, uniform load - Elastic, small deflection\n\nInputs\n  L      Span                             60.0000 in  (default)\n  w      Uniform load                     10.0000 lbf/in  (default)\n  E      Elastic modulus                  29000.0 ksi  (entered)\n  I      Second moment of area            10.0000 in⁴  (default)\n  S      Section modulus                  3.00000 in³  (default)\n  Fa     Allowable stress                 24.0 ksi  (entered)\n\nWork\n  V = w·L/2\n    = 10.0000·60.0000/2\n    = 300.000 lbf\n  M = w·L^2/8\n    = 10.0000·60.0000^2/8\n    = 4500.00 lbf·in\n  sigma = M/S\n        = 4500.00/3.00000\n        = 1.5 ksi\n  ratio = sigma/Fa\n        = 1.5/24.0\n        = 0.0625\n  delta = 5·w·L^4/(384·E·I)\n        = 5·10.0000·60.0000^4/(384·29000.0·10.0000)\n        = 0.0058 in\n\nResults\n  M      Maximum moment                   4500.00 lbf·in\n  V      Maximum shear                    300.000 lbf\n  sigma  Bending stress                   1.5 ksi\n  ratio  Stress ratio                     0.0625\n  delta  Maximum deflection               0.0058 in\n\nMethod status: verified for δ. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
 "inputs": {
 "allowable": "24.0 ksi",
 "inertia": "10.0000 in⁴",
@@ -16439,79 +16439,79 @@ null,
 "error": "Span (L) must be greater than 0 in"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x0.01 allowable": {
-"sha256": "9832eb320fe40e6548abfd3238dbd2a96c520a32e4e777ad4329d7d801f410fb"
+"sha256": "10d52a755de9d792a908f09a758ebc1c21ccc06e5549e2334d9e4620b3cf6327"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x0.01 inertia": {
-"sha256": "da79637fe4b962d1a7e279179749211d910490c388eea3c4f0f8936ce68fa295"
+"sha256": "81a15ac4a63e75e545ee8a2efcf09d0ccaab5405fab9ff01bb93c3169bca3536"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x0.01 load": {
-"sha256": "970a29dc439628e7bbf07f50cb4628e356af0c21488fe59f727e6d9de38b202a"
+"sha256": "bb14bf56a767e203acd46e19dbf1ecebc314f10b3f4c175e224b425355f94a2b"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x0.01 modulus": {
-"sha256": "cb05c56fc0369a761c0f8c7dfaa69c3857e9868cbe9e691f6a54f0d4ac255e12"
+"sha256": "01ed558198e6bd4f33aa88966c3dadf5ae441e5478f74379fefadd0c4a1bc907"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x0.01 section_modulus": {
-"sha256": "acdc058f4d539440d62163e5b4f8176d525019ca0147bc43a528856ae9b89a9e"
+"sha256": "466f94de012018f45b5164e6efd3aa99baaba8a98cdaf1c5bc6801f085ccabba"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x0.01 span": {
-"sha256": "468fb0f11c51de7352b874f2008744ac46d3318ca67c1032ac8b2c70d8a5c624"
+"sha256": "48d4f466861672e37f0e3778f10f92aa486983353cdc5e1b56416c281d7ebfff"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x0.1 allowable": {
-"sha256": "86b699b857e951e02cdf5cdf9e18d79c1d6f838f8b5619a00c89fa807806ea6e"
+"sha256": "364470b0aca953131af8a257c49e1cbb9842a5d3ceee551da2f3a7932a9de9be"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x0.1 inertia": {
-"sha256": "3e2b7dd6854188cca6b47384d9ab3e4d5f76a859a3f5aa963227d33a07d7f2e8"
+"sha256": "86573b92b6c08d70962e565332fbb0a3551b1973edbf600155e433f9b3c21353"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x0.1 load": {
-"sha256": "2d3611e240d2ed8f2c41dd80ab477de3f5474022649a8b82d9981ca1b63fd36f"
+"sha256": "b26b1ebb5330863dc12be2eec313421d4e93ddabb43b5a3d494a72bf5ac6cba4"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x0.1 modulus": {
-"sha256": "0700e5830e7c42b87c6f2f42b92324656ff03060403354002eff720322c20cff"
+"sha256": "f95662720d579e60951ad67ae0fbcd9e4782ab803adde1a2a9a79b561e1e7eb2"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x0.1 section_modulus": {
-"sha256": "189d4d3d7532fae665d82784b8d940941ae9fa67470887a3d95bff20df5c6c2c"
+"sha256": "4e3a2605d18a9ae0a6694224f71e4758c0bd6e3713f27ae5bf859ce2cc6c277d"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x0.1 span": {
-"sha256": "dd312deefa9ba7f7e1d2bb98fea137dfe4e243a80075916b368562461c5b54f6"
+"sha256": "8fe047c44fdd8bfa21b4799b27aedac003edb26f26848ad88136299b280794f7"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x10.0 allowable": {
-"sha256": "2b8a0730693d6cd685597738ebf3c231fcad521d341a82a2c8cd0a20532cbccb"
+"sha256": "60ccc19e1bd8caf20dbb4bc0ca1b5ba93cc9925f318e7ccfdb6b3b3a8d8b330b"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x10.0 inertia": {
-"sha256": "782cc026fb31798e9b6ab7766570c55ffdadaa837b1408597e25ed6ca725c79d"
+"sha256": "b7e542b0be7387a36507273f395ca894d18db440f5673e0bbb937bd64443d2ad"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x10.0 load": {
-"sha256": "141ba733a24f52f1395a615959ab5711fcc869c80ff472e27e7b0614a9f6b7c2"
+"sha256": "99c17da5db4cc80953ffa85cdaf737f14c56a133ac948cd418ddb1db6f4bdf6b"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x10.0 modulus": {
-"sha256": "92b6be1c8083b6ddbba0fd9576c387594b95dc5c3432c5efdcab85a11d9df460"
+"sha256": "3890e1f3f85a9de56a3dd7695c847607dd5484134ae70149a8b090d2afd1232c"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x10.0 section_modulus": {
-"sha256": "a0dfe02a28bf57c778dbe9ea507b743c03ada8bbfa25edcff81ab7cdc89906fa"
+"sha256": "1b91f52ee2ae5246b389c9e84ee4f5d5c643fcdaca9819b456fb269d188dd30f"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x10.0 span": {
-"sha256": "1df7812b3d8c6f4ba80b7d424c1d61cba1824154e77ca17618c18244d5acdaf0"
+"sha256": "d7198c9bfa0e255bb7f2ebe02591df55f97ec34d9fb8561b8a4d9f0b36b93acd"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x100.0 allowable": {
-"sha256": "d721444213a0600b36cb8158ad801ef777d3ab9544c77738d0df376041bcf0d6"
+"sha256": "1bb7a8f0df1dadadc799702831afe3fda4a80bf8a2841ef355f459f765b2f44f"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x100.0 inertia": {
-"sha256": "afcdb2ef0cc851f606c4d725caeaf10a13708b23fdd64f7a4aff7de85c3b1a75"
+"sha256": "e4ed6befc3e6b38f8cb4982614db2de0b4d56ae1f80386adc27cd6a7b2014f0b"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x100.0 load": {
-"sha256": "02069a24e55c8b41d6e35a3e9d45a3cfb28cfe1328f645b9d966e36f774ddbac"
+"sha256": "06a85c707e88d1a953c5e09dc4715e4c492740addc9ada8dac4cddb8708fe1a4"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x100.0 modulus": {
-"sha256": "fb845b791c02c64fd890ede26ba0ea377883c1722de75ea79edac9bd5ec3e44a"
+"sha256": "49e3dec31d8980e73cb0292636889b1fec67fa2d1fe72fc645b30ebd25601934"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x100.0 section_modulus": {
-"sha256": "7c7345c2af7f1d0d95fd1245f6f92975338b2aa510fef0775f460406f2fd3902"
+"sha256": "7f318ca848ddedbf0d083250c7114765b056be9fc9328a5ae3654d6f3b58e507"
 },
 "structural.simple_span_uniform_load|elastic|in|.|x100.0 span": {
-"sha256": "a9d069b57d1aaa530c5bd24c51ecb9d29216fff3ec531f5809db0334db95b5d6"
+"sha256": "37fe38be74e975067fe406a7ee99b4840d25027acaaac86477c809feebad82ae"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|defaults": {
-"cli": "Simple span, uniform load - Elastic, small deflection\n\nInputs\n  L      Span                             1524.0000 mm  (default)\n  w      Uniform load                     1.75127 N/mm  (default)\n  E      Elastic modulus                  199948.0 MPa  (default)\n  I      Second moment of area            4162310 mm⁴  (default)\n  S      Section modulus                  49161.2 mm³  (default)\n  Fa     Allowable stress                 165.5 MPa  (default)\n\nWork\n  V = w·L/2\n    = 1.75127·1524.0000/2\n    = 1334.47 N\n  M = w·L^2/8\n    = 1.75127·1524.0000^2/8\n    = 508432 N·mm\n  sigma = M/S\n        = 508432/49161.2\n        = 10.3 MPa\n  ratio = sigma/Fa\n        = 10.3/165.5\n        = 0.0625\n  delta = 5·w·L^4/(384·E·I)\n        = 5·1.75127·1524.0000^4/(384·199948.0·4162310)\n        = 0.1478 mm\n\nResults\n  M      Maximum moment                   508432 N·mm\n  V      Maximum shear                    1334.47 N\n  sigma  Bending stress                   10.3 MPa\n  ratio  Stress ratio                     0.0625\n  delta  Maximum deflection               0.1478 mm\n\nMethod status: verified for δ. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
+"cli": "Simple span, uniform load - Elastic, small deflection\n\nInputs\n  L      Span                             1524.0000 mm  (default)\n  w      Uniform load                     1.75127 N/mm  (default)\n  E      Elastic modulus                  199948.0 MPa  (entered)\n  I      Second moment of area            4162310 mm⁴  (default)\n  S      Section modulus                  49161.2 mm³  (default)\n  Fa     Allowable stress                 165.5 MPa  (entered)\n\nWork\n  V = w·L/2\n    = 1.75127·1524.0000/2\n    = 1334.47 N\n  M = w·L^2/8\n    = 1.75127·1524.0000^2/8\n    = 508432 N·mm\n  sigma = M/S\n        = 508432/49161.2\n        = 10.3 MPa\n  ratio = sigma/Fa\n        = 10.3/165.5\n        = 0.0625\n  delta = 5·w·L^4/(384·E·I)\n        = 5·1.75127·1524.0000^4/(384·199948.0·4162310)\n        = 0.1478 mm\n\nResults\n  M      Maximum moment                   508432 N·mm\n  V      Maximum shear                    1334.47 N\n  sigma  Bending stress                   10.3 MPa\n  ratio  Stress ratio                     0.0625\n  delta  Maximum deflection               0.1478 mm\n\nMethod status: verified for δ. Verify results and test according to your organization's policies or industry best practice before manufacturing.",
 "inputs": {
 "allowable": "165.5 MPa",
 "inertia": "4162310 mm⁴",
@@ -16627,75 +16627,75 @@ null,
 "error": "Span (L) must be greater than 0 mm"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x0.01 allowable": {
-"sha256": "8e8ebc700a5e56bc3c7d55a44b1aecf763687cde919e0f8164605b0a754e8f2e"
+"sha256": "87a2cfd1bd1db68a2cbdde8d870dce8f12f1c07412c55272dc7cfde65c4b102e"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x0.01 inertia": {
-"sha256": "3dee557e260f99e87360d1806c14bf05f2675a133942c05ce483525ce45fbdf4"
+"sha256": "36145fc0b17e240d46c484a695ab15f0b1368e43f456aeb75b252600744f2b7b"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x0.01 load": {
-"sha256": "991c557f920747be6ca5236766134a2403666bfe2876495028ac956ff04947e2"
+"sha256": "45c0da2d4748eeb25e88a694106fc16fa1e2309ab59761fe088848e1cdaf6d24"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x0.01 modulus": {
-"sha256": "54ec987ba1cf353b1fa69dfab4a432a8cc8fc6e1598b4cc716071c9066cf8f81"
+"sha256": "2a137f9a01aed2703fe36bb9d5e472966d3f72f35839143997513c9370d9332d"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x0.01 section_modulus": {
-"sha256": "271782e5889fd5e7a8d0ce815951c25a46d2975c77694f840dc5eff6e06b6fc9"
+"sha256": "6536fca421cd7797049710b82bcf5f35f7e7445168b799ecbe8f70be56f92aa6"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x0.01 span": {
-"sha256": "0ed98572a49d6f05d739f5572c434ceb258077c5401389e5293be159bf6c9312"
+"sha256": "b9aac2b6406c48ba8793d3837b68e30033d2a996f134fc068d93a18881da292f"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x0.1 allowable": {
-"sha256": "fe467a2c2f06d7efd57087fd64148fd86e5f8978cb201b91ef2d86e1e126c9d4"
+"sha256": "fe74eba0226aa0b0fe55a785d4224da548474f456d30b0c9c42d9f0504a79fb0"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x0.1 inertia": {
-"sha256": "4437d3d6ff7759a53c67ed783e018a14ea5d5a15294a20a957bac05cfe655a03"
+"sha256": "0f8c133821800742d1e917e8d0162d00d1753d24c3c3df067a55329c631607eb"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x0.1 load": {
-"sha256": "355310797e30a0b33e6438068c04a16beb88f1d9f0983216a318c632b6cb4c58"
+"sha256": "f5372043896e318d1a4fb8fd0d685f79881dd2b1bebfcf2eb50bd55d882be9e4"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x0.1 modulus": {
-"sha256": "9209c19c75f0d1f376cd238bdd5ba6922721287b93f349a58245853e6dc23659"
+"sha256": "a2ca33ec7c3d2d409a6445efa3a33f86d038c49f8014fd214c8e9f8efef479c9"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x0.1 section_modulus": {
-"sha256": "537e0322a42c4309efc124bd9746c2444c0cc382aa23c0e014ea64fde021b63c"
+"sha256": "2cebdf62e0e111e3d6db09871032e6ac604d2adea2e934cccc48dd3d9982fdd4"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x0.1 span": {
-"sha256": "af63a6745ce5ab0a159e2c3f849d0d92f08908edd7413e00e8dc91323ffb491d"
+"sha256": "f31801b7df3ad76a63d0fe0f9778ebfde3c9419f9f4ca841374cdba6640a0da4"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x10.0 allowable": {
-"sha256": "0d600b4f71e4c5f3cee3180936b1ccbeecfbd9ad782ead86f1337226ac9c0bbf"
+"sha256": "1b52e1919509bb254fca5daf3cfcb8edf5958658836db64a584d1be23c109eee"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x10.0 inertia": {
-"sha256": "c1f7a7ca37a6ecc8e1c7b5bd32d920aa7a2d5d9989df804a52b7cfd682232bd1"
+"sha256": "525a22f23e3a0334ddd81be6e60a12e06a126cb705a97bdf97dce34678f631cf"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x10.0 load": {
-"sha256": "dcf9d184924d307aee7b3f7dfee63da43e5f17236f5fd41f48b4c1b11899d1b9"
+"sha256": "b4fcbd20f4221342eba322edb36aafa4cedb4b67f49b84fe2656de79180101f9"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x10.0 modulus": {
-"sha256": "2268002865251ef69d2fbc80ffb9c8d8c757e84942201896567802aa927411dd"
+"sha256": "21cad171a216c25429d986076173532d3c3e74cf6e994b22277170e2b9bea7db"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x10.0 section_modulus": {
-"sha256": "c86015179fceba8c8cca70a9e81570171399fb08f78f62e0ad7336e5db848e90"
+"sha256": "d59f895f57036dd70355b88cfdbbc15e58da8a8332974cac3f88a38869f0e1e6"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x10.0 span": {
-"sha256": "106e3405ddffd903411d2c160ff30d9a3422d5c7b0a62283d98ca63470472187"
+"sha256": "3351e5e7601573a116de677dcd468a81a943efd5cb7cdb2f523a51b574003fe5"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x100.0 allowable": {
-"sha256": "27c3b72bb622125fb52f92de44f4dc36e31130d18eb3107d3e5aba4d3aeceec5"
+"sha256": "c5a62a28f2a0db3c2d169280aa810c37f7b758095c24b19154ccb1b1796f16f4"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x100.0 inertia": {
-"sha256": "2c68a6162ee28578e3f1e1f7743158b6cb4131b8f2b685605ffded66be8785eb"
+"sha256": "4a1ffc10135f12e89e2b17dbfd5386afbc9ba20553c596a12250b7547943a400"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x100.0 load": {
-"sha256": "1c0c432c8c666f6cdea594768c001ca60811f819d85dc384319c50fe6ad5af72"
+"sha256": "810b354f8c19ce913c5ad9a7b7187ca2f1a700e689a9a77862eb1d177f30947e"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x100.0 modulus": {
-"sha256": "ee4ba9fd5889f0160fc63c2d367c9fbc7da9b7e7501f57ba91a0e8af51948d22"
+"sha256": "7c14ec8e07ffaa8711de16d6dc9a26685db80dfbbd72b11d0593bbe83b1edd5a"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x100.0 section_modulus": {
-"sha256": "920976f68880d682a982377b8ffa8c2ca6c5de46db32c93efc87604c219a0db7"
+"sha256": "e71ee44ab48cc515c57c505fa958ba75694a3b7a0b712e8ff9b7fd702b430f8e"
 },
 "structural.simple_span_uniform_load|elastic|mm|.|x100.0 span": {
-"sha256": "c73327bef2fe28a449b17f6f893164fcd69034986e7c2659ddde20ce8a39a6d4"
+"sha256": "d0040553c1213e570e6dc7810702f13f5e87083ace289a0fb05bd8c4f5ee414b"
 }
 }

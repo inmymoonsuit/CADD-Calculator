@@ -12,6 +12,7 @@ from caddcalc.cli import main
 from caddcalc.core import Dimension, TypedValue
 from caddcalc.core.formatting import DisplayPrefs, ShownUnits, choice_unit, result_json
 from caddcalc.core.units import BASE_UNITS, from_base, get_unit
+from tests.helpers import required_inputs
 
 INCH = 25.4
 BEND = "sheet_metal.bend_allowance"
@@ -143,7 +144,7 @@ def test_every_key_of_schema_1_is_there_with_its_type(calc_id: str, method: str)
     first = calc.params_for(method)[0]
     unit = choice_unit(first.default_choice or "", first.dimension).symbol
     entry = TypedValue.parse(first.default or "1", first.dimension, unit)
-    result = calc.run({first.key: entry.value}, method)
+    result = calc.run({**required_inputs(calc, method), first.key: entry.value}, method)
     from caddcalc.cli import _output_units
 
     units = _output_units(calc, None, [], {first.key: entry})

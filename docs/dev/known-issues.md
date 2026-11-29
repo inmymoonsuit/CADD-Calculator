@@ -9,6 +9,20 @@ or missing safeguard. **Low** means a limitation or cosmetic problem.
 
 ## Open
 
+### KI-035: A beam's E and allowable carry no source in the result (Medium)
+
+* **What.** ADR-0026 §3 has E and the allowable stress entered "each with its source".
+  A beam check takes both as numbers: the result, its work and its JSON give them as
+  entered, with no record of the handbook, code or report they came from.
+* **Why it matters.** An engineer reading a beam check can't tell where its E and its
+  allowable came from, and the stress ratio is only as good as the allowable.
+* **For now.** Neither has a default, so a run waits for the user's own; the fields' help
+  and the method's notes say to take each from a cited source, and the user guide says to
+  note it beside the result.
+* **Fix.** Whether to record the source, and how, is the maintainer's call. The slot it
+  would use is `InputSource.label` (ADR-0013 §5); wind's seven coefficients (ADR-0026 §4)
+  need the same.
+
 ### KI-034: Qt finds no plugins under a folder whose name has a comma (Low, worked around)
 
 * **Symptom.** Under `H:\_01_Work, Projects, and Development\…`, every start of Qt showed

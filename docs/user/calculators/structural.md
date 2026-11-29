@@ -111,8 +111,12 @@ measured from the left support. Its load position must be between the supports.
 
 **You enter the section and the material:** the span, the load, E, I, S, and the
 allowable stress, each from a source you cite, such as a section calculator above for I
-and S, and your code or a materials reference for E and the allowable. For an
-unsymmetric section, run it once with each face's S. **The stress ratio is a number,
+and S, and your code or a materials reference for E and the allowable. **E and the
+allowable have no default:** the result waits until you enter both, so the ratio never
+compares against a value nobody gave. The span, load and section start with illustrative
+values only. The smaller S gives the greatest stress; for an unsymmetric section, run it
+once with each face's S. The result doesn't yet record where E and the allowable came
+from, so note your sources beside it (KI-035). **The stress ratio is a number,
 never a verdict:** it compares σ with the allowable you gave, and says nothing about
 whether the member is adequate. That's a licensed engineer's call.
 

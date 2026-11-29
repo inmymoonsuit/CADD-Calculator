@@ -47,6 +47,17 @@ def _positive(key: str, symbol: str, label: str, dim: Dimension, default: str, h
     )
 
 
+def _yours(key: str, symbol: str, label: str, help: str) -> Param:
+    """A material or code value with no default: the run waits for the user's own.
+
+    A shipped E or allowable would be a value nobody gave, and the ratio would compare
+    against it (ADR-0026, amendments; ADR-0014's on allowables).
+    """
+    return Param(
+        key, symbol, label, STRESS, unit="ksi", minimum=0.0, min_inclusive=False, help=help
+    )
+
+
 SPAN = dimension(
     "span", "L", "Span", "60 in", "The beam's length between supports, or its overhang."
 )
@@ -55,13 +66,11 @@ UNIFORM_LOAD = _positive(
     "load", "w", "Uniform load", FORCE_PER_LENGTH, "10 lbf/in", "The load along the whole span."
 )
 SECTION = (
-    _positive(
+    _yours(
         "modulus",
         "E",
         "Elastic modulus",
-        STRESS,
-        "29000 ksi",
-        "The material's modulus of elasticity, from a source you cite.",
+        "The material's modulus of elasticity, from a source you cite. It has no default.",
     ),
     _positive(
         "inertia",
@@ -77,15 +86,15 @@ SECTION = (
         "Section modulus",
         VOLUME,
         "3 in³",
-        "At the face whose stress you want; for an unsymmetric section, run each face's.",
+        "At the face whose stress you want: the smaller S gives the greatest stress. For an "
+        "unsymmetric section, run each face's.",
     ),
-    _positive(
+    _yours(
         "allowable",
         "Fa",
         "Allowable stress",
-        STRESS,
-        "24 ksi",
-        "The allowable or yield stress your code or source gives, which the ratio compares.",
+        "The allowable or yield stress your code or source gives, which the ratio compares. "
+        "It has no default.",
     ),
 )
 

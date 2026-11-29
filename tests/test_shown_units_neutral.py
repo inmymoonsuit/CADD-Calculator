@@ -42,18 +42,20 @@ from caddcalc.core.formatting import (
     spoken_value,
     value_parts,
 )
+from tests.helpers import required_inputs
 
 GOLDEN = Path(__file__).parent / "data" / "e3_neutrality.json"
 
 
 def _runs(calc: Calculator, method: str) -> Iterator[tuple[str, dict[str, float]]]:
-    yield "defaults", {}
+    given = required_inputs(calc, method)  # an input with no default takes an example's
+    yield "defaults", given
     for p in calc.params_for(method):  # each input out of range, for its error message
-        yield f"low {p.key}", {p.key: -1e9}
-    defaults = calc.run({}, method).inputs
+        yield f"low {p.key}", {**given, p.key: -1e9}
+    defaults = calc.run(given, method).inputs
     for p in calc.params_for(method):  # each input scaled, for the notes it raises
         for scale in (0.01, 0.1, 10.0, 100.0):
-            yield f"x{scale} {p.key}", {p.key: defaults[p.key] * scale}
+            yield f"x{scale} {p.key}", {**given, p.key: defaults[p.key] * scale}
 
 
 def _texts() -> dict[str, Any]:

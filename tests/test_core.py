@@ -46,6 +46,7 @@ from caddcalc.core.formatting import (
     unit_suffix,
 )
 from caddcalc.core.units import BASE_UNITS, get_unit, to_base, units_for
+from tests.helpers import required_inputs
 
 L, A, R, S = Dimension.LENGTH, Dimension.ANGLE, Dimension.RATIO, Dimension.STRESS
 IN, MM = ShownUnits.generated("in"), ShownUnits.generated("mm")
@@ -583,7 +584,7 @@ BUILTINS = list(default_registry(load_plugins=False))
 @pytest.mark.parametrize("calc", BUILTINS, ids=lambda c: c.id)
 def test_every_method_runs_on_defaults_and_renders(calc: Calculator) -> None:
     for method in calc.methods:
-        result = calc.run(method=method.key)
+        result = calc.run(required_inputs(calc, method.key), method=method.key)
         for step in result.steps:
             render_step(step, result, IN, DisplayPrefs())
         for key, value in result.outputs.items():
@@ -595,8 +596,9 @@ def test_every_method_gives_the_same_result_with_no_settings_set(calc: Calculato
     """ADR-0013: unset domain settings must never change a result."""
     unset = DomainValues(calc.domain, "Domain settings", {})
     for method in calc.methods:
-        plain = calc.run(method=method.key)
-        with_unset = calc.run(method=method.key, settings=unset)
+        given = required_inputs(calc, method.key)
+        plain = calc.run(given, method=method.key)
+        with_unset = calc.run(given, method=method.key, settings=unset)
         assert with_unset.outputs == plain.outputs
         assert with_unset.input_sources == plain.input_sources
 

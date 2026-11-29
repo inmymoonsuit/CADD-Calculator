@@ -7,6 +7,7 @@ from typing import Any
 import pytest
 
 from caddcalc.core.formatting import POINT, DisplayPrefs, ShownUnits, output_parts
+from tests.helpers import EXAMPLE_INPUTS, required_inputs
 from tests.qt_helpers import open_window, results_text, settle, show_in, type_into
 
 pytestmark = [pytest.mark.gui, pytest.mark.usefixtures("qt")]
@@ -18,6 +19,8 @@ def test_every_calculator_gets_one_field_per_output_in_order() -> None:
     window = open_window()
     for calc in window.registry:
         window.select_calculator(calc.id)
+        for key in required_inputs(calc):  # an input with no default waits for the user's
+            type_into(window.fields[key][1], f"{EXAMPLE_INPUTS[key][0]:g}")
         fields = window.results.fields
         assert list(fields) == [o.key for o in calc.outputs], calc.id
         for output in calc.outputs:
