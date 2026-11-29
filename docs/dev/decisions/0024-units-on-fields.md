@@ -1623,10 +1623,10 @@ ADR-0025 is accepted. Nothing in this ADR changes with it:
 * **The command line** never follows a saved preference (ADR-0025 M1): `--unit`,
   `--output-set` and `--output-unit` stay the way to choose.
 
-### 2026-11-29: units on fields for structural members and loads (ADR-0026, proposed)
+### 2026-11-29: units on fields for structural members and loads (ADR-0026)
 
-Once ADR-0026 is accepted, its six dimensions (ADR-0019, amendments) take this ADR's
-rules unchanged:
+With ADR-0026 accepted (2026-11-29), its six dimensions (ADR-0019, amendments) take
+this ADR's rules unchanged:
 
 * **Each field gets its picker** for its dimension, and each calculator declares its
   default units by §6's rule: the units of its primary source's worked example (inches

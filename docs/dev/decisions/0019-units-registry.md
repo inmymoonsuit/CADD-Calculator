@@ -502,10 +502,10 @@ an entered value's typed unit should count instead goes with E-3.
 * **U3, "input accepts all the common forms":** in a GUI field, it's the ft-in picker's
   grammar (ADR-0024 D7); the forms listed stay for the command line.
 
-### 2026-11-29: six new dimensions for structural members and loads (ADR-0026, proposed)
+### 2026-11-29: six new dimensions for structural members and loads (ADR-0026)
 
-Once ADR-0026 is accepted, §5's closed set gains six dimensions, each a reviewed core
-change landing with the first calculator that uses it (ADR-0026 §6):
+With ADR-0026 accepted (2026-11-29), §5's closed set gains six dimensions, each a
+reviewed core change landing with the first calculator that uses it (ADR-0026 §6):
 
 * **Volume (L³) and length to the fourth power (L⁴):** `Derivation(LENGTH, 3)` and
   `(LENGTH, 4)`, shown in the cube and fourth power of the chosen length, as area is in

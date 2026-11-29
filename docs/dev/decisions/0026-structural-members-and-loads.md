@@ -1,9 +1,9 @@
 # ADR-0026: Structural members and loads: section properties, beam checks and ASCE 7 wind
 
-* **Status:** **Proposed, questions answered** (2026-11-29). The maintainer approved
-  starting the structural calculators, ADR first, and answered Q1 to Q4 the same day
-  (both relayed by PM). Its amendments to ADR-0014, ADR-0019 and ADR-0024 take effect
-  when it's accepted.
+* **Status:** **Accepted; not yet built** (maintainer, 2026-11-29). The maintainer
+  approved starting the structural calculators, ADR first, answered Q1 to Q4, and
+  accepted it the same day (relayed by PM). Its amendments to ADR-0014, ADR-0019 and
+  ADR-0024 took effect on acceptance.
 * **Date:** 2026-11-29
 * **Deciders:** the maintainer (Q1–Q4); PM's working answers, recorded below as S1–S5
 * **Drafted by:** Calculator Engine, from Support & Review's research (2026-11-29)

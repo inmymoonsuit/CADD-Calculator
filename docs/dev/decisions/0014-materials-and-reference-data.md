@@ -1179,9 +1179,9 @@ one file, its preferences: how the app looks and behaves, never a family setting
 material, a gauge or a table (ADR-0025 M3). User or shop tables, even read-only, remain
 a separate decision, as §1 says.
 
-### 2026-11-29: one materials library for every domain (ADR-0026, proposed)
+### 2026-11-29: one materials library for every domain (ADR-0026)
 
-Once ADR-0026 is accepted:
+With ADR-0026 accepted (2026-11-29):
 
 * **The materials table is the app's, not Sheet Metal's.** Its entries are materials;
   each domain reads the properties it uses. Structural members (ADR-0026) is its second
