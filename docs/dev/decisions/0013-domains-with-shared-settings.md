@@ -418,3 +418,12 @@ and inputs stay session-only (ADR-0025 M3, relayed by PM). With ADR-0025 accepte
   different. It holds preferences, not settings; it's JSON through the standard library,
   with no `tomli-w` or `platformdirs`; and it lives in a preferences layer, not a
   services layer (ADR-0025 C1 to C3).
+
+### 2026-11-29: library values in the derived slot (ADR-0027, proposed)
+
+Once ADR-0027 is accepted, §4's "derived" slot is fed by the shared libraries too, not only
+by Sheet Metal's own tables: a family's choice (a material and its conditions) resolves a
+library value into a shared setting, with its `InputSource` `DERIVED` and the table, its
+version and the value's source in `reference` (§5), so the result cites the library's
+version. An explicit value still wins, and a material with no value for a property a
+method reads gives §6's `no_applicable_value` note, the field taking an entered value.

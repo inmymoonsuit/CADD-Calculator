@@ -7,6 +7,9 @@ All notable changes are recorded here. The format follows
 ## [Unreleased]
 
 ### Added
+- ADR-0027 (shared reference libraries, in their own layer), proposed, is in
+  `docs/dev/decisions/`, with amendments to ADR-0003, ADR-0006, ADR-0013, ADR-0014 and
+  ADR-0026. Nothing is built yet.
 - **Beam checks** (ADR-0026 §3), in the Structural members family: a cantilever with an end
   load or a uniform load, and a simple span with a point load anywhere or a uniform load.
   Each gives the greatest moment and shear, the bending stress, the deflection and where

@@ -120,3 +120,17 @@ kept 0.3119 under the new method, a stale result again.
 * Plugin code that formatted with `DisplayPrefs.length_unit`, `entry_unit` or
   `display_unit` moves to `core.formatting.ShownUnits`. A plugin may declare its own
   output sets (`Calculator.output_sets`), including one in a finer feet-and-inches form.
+
+### 2026-11-29: libraries as plugins (ADR-0027, proposed)
+
+Once ADR-0027 is accepted:
+
+* **A third entry-point group, `caddcalc.libraries`,** names a plugin's table specs and its
+  property and condition definitions. Libraries are registered first, before domains and
+  calculators, so a calculator's `Method.reads` can be checked against them.
+* **A plugin's ids carry its namespace,** `<name>/<key>`, and so do its definitions. Built-in
+  ids have none.
+* **No shadowing:** a plugin may add items and its own sourced values for an existing
+  item, but redefining a built-in id, value or definition is refused, naming both, as a
+  unit symbol's collision is (ADR-0019 §5). A bad entry is recorded in `plugin_errors`, as
+  the other groups' are.
