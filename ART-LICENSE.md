@@ -11,6 +11,10 @@ doesn't apply to this file.
 
 * **Redistribute it as part of CADD Calculator:** in official builds, and in copies,
   clones and forks of this repository, unmodified.
+* **Ship it inside CADD Calculator as another project's dependency:** a project that
+  installs or bundles the unmodified `caddcalc` package, for example to use its libraries,
+  may carry this file with it. That project still can't show or use the art in its own
+  interface or materials.
 * **Show it to talk about the project:** screenshots of the app, reviews, articles,
   lessons and talks about CADD Calculator, crediting it as below.
 
